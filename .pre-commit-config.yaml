@@ -32,3 +32,17 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
         args: [--maxkb=5120]
+
+  # The config spec, read as Mods Config FO4 VR reads it, against the config FRIK ships: what the menu would report,
+  # a missing key, and a value that is not its setting's default. The framework carries the checker
+  # (external/FO4-CommonFramework/tools/config-spec-check/); it runs on Windows, so the Linux CI skips it and the build
+  # runs it.
+  - repo: local
+    hooks:
+      - id: config-spec-check
+        name: config spec matches the config
+        entry: external/FO4-CommonFramework/tools/config-spec-check/ModsConfigSpecCheck.exe data/mod/ModsConfigFO4/Config/FRIK --data data/mod --file config=data/config/FRIK.toml
+        # a path from the repository's root, which "system" does not find on Windows
+        language: script
+        pass_filenames: false
+        files: ^data/(mod|config)/

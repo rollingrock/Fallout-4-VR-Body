@@ -126,4 +126,5 @@ FRIK builds on years of Fallout VR and Skyrim VR modding work.
 
 ## License
 
-[GPL-3.0](LICENSE) © 2021 Jason Pharis
+[GPL-3.0](LICENSE) WITH [Modding Exception AND GPL-3.0 Linking Exception (with Corresponding Source)](EXCEPTIONS.md) © 2021 Jason Pharis.
+Specifically, the Modded Code is Fallout 4 VR, and the Modding Libraries are [F4SEVR](https://f4se.silverlock.org/) and Windows.
