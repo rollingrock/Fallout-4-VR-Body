@@ -1,6 +1,7 @@
 #include "ConfigUIStyle.h"
 
 #include "Config.h"
+#include "core/common/Texts.h"
 #include "vr/vrui/UITextPanel.h"
 
 using namespace vrui;
@@ -71,8 +72,8 @@ namespace frik
         label->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color, .padding = UIPadding::all(0.0f) });
         label->setTextHeight(CONFIG_FOOTER_TEXT_HEIGHT);
         label->setContent([](std::vector<TextRow>& rows) {
-            rows.emplace_back("TOGGLE");
-            rows.emplace_back("SELFIE");
+            rows.emplace_back(common::text("frikText.selfie.top"));
+            rows.emplace_back(common::text("frikText.selfie.bottom"));
         });
 
         const auto button = std::make_shared<UITextPanel>("Button");

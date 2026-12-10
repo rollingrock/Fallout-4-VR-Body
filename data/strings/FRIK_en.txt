@@ -1,0 +1,168 @@
+; FRIK's English texts, which the build writes into Data\Interface\Translations as FRIK_en.txt, with the framework's.
+; A translation is a copy named FRIK_<language>.txt, the text after each tab changed.
+; Each line is a $ token, a tab and the text; a line that is not one, as this one, is skipped. {} is a value FRIK
+; puts in, and \n a line break.
+; The keys start with "frikText.": F4SE loads FRIK_<language>.txt into the game's one table for FRIK.esp, beside every
+; other mod's texts, and "frik." is taken by FRIK's hand pose tags.
+
+; The words several config screens share: the line under a config button, and the save, reset, exit and back buttons
+$frikText.common.config	CONFIG
+$frikText.common.save	SAVE
+$frikText.common.reset	RESET
+$frikText.common.exit	EXIT
+$frikText.common.back	BACK
+
+; The footers' words in front of the controller icons: what the sticks do, and what holding a button turns them to.
+; A space or two follows each in the footer, before its icon.
+$frikText.footer.adjust	ADJUST:
+$frikText.footer.rotation	+ROTATION:
+$frikText.footer.scale	+SCALE:
+$frikText.footer.pitch	+PITCH:
+$frikText.footer.modsConfigSave	CHANGES GO TO MODS CONFIG: SAVE THERE
+
+; The box beside a footer telling how to toggle selfie mode, on two lines, the button's icon to their right
+$frikText.selfie.top	TOGGLE
+$frikText.selfie.bottom	SELFIE
+
+; The main config: its title, its buttons' lines over and under their icons, and its footer, the binding's icon after
+; its second line
+$frikText.main.title	FRIK: CONFIGURATION
+$frikText.main.body	BODY
+$frikText.main.dampenHands.top	DAMPEN
+$frikText.main.dampenHands.bottom	HANDS
+$frikText.main.gripMode.top	2 HANDED
+$frikText.main.gripMode.bottom	GRIP MODE {}
+$frikText.main.pipboy	PIPBOY
+$frikText.main.weapon	WEAPON
+$frikText.main.open	OPEN
+$frikText.main.configFile	CONFIG FILE
+$frikText.main.helpWiki	HELP WIKI
+$frikText.main.tip.top	TIP: OPEN THIS CONFIG
+$frikText.main.tip.with	WITH
+
+; The main config's HUD messages: what a two-handed grip mode does, picked on its button, and what opened on the PC
+$frikText.notify.gripMode1	Mode 1: Offhand automatically snaps to the barrel when in range, move hand quickly to let go
+$frikText.notify.gripMode2	Mode 2: Offhand automatically snaps to the barrel when in range, press grip button to let go
+$frikText.notify.gripMode3	Mode 3: Hold grip button to snap to the barrel, release grip button to let go
+$frikText.notify.gripMode4	Mode 4: Press grip button to snap to the barrel, press grip button again to let go
+$frikText.notify.configFileOpened	Config file opened in Notepad on your PC.\nSwitch to your monitor to edit advanced settings.\nSaved changes apply live.
+$frikText.notify.helpWikiOpened	FRIK help wiki opened in your browser.\nSwitch to your monitor to read it.
+
+; The body adjustment: its title and its buttons' lines over and under their icons
+$frikText.body.title	FRIK: BODY ADJUSTMENT
+$frikText.body.playSeated.top	PLAY
+$frikText.body.playSeated.bottom	SEATED
+$frikText.body.hideHead.top	HIDE
+$frikText.body.hideHead.bottom	HEAD GEAR
+$frikText.body.height.top	HMD / BODY
+$frikText.body.height.bottom	UP / DOWN
+$frikText.body.forward.top	BODY
+$frikText.body.forward.bottom	IN / OUT
+$frikText.body.armsLength.top	ARMS
+$frikText.body.armsLength.bottom	LENGTH
+$frikText.body.vrScale.top	VR
+$frikText.body.vrScale.bottom	SCALE
+
+; The values the height adjustment changes, each followed by its number
+$frikText.body.value.hmdHeight	HMD HEIGHT
+$frikText.body.value.bodyOffset	BODY OFFSET
+$frikText.body.value.legSlack	LEG SLACK
+
+; The body adjustment's footer, by the adjustment selected: with none, three lines; with one, what the stick moves
+; (its icon after it), and how to set it
+$frikText.body.footer.none1	BODY ADJUSTMENTS ARE SAVED SEPARATELY
+$frikText.body.footer.none2	FOR SEATED / STANDING MODE
+$frikText.body.footer.none3	AND IN / OUT OF POWER ARMOR
+$frikText.body.footer.hmdUpDown	HMD UP / DOWN:
+$frikText.body.footer.bodyUpDown	BODY UP / DOWN:
+$frikText.body.footer.height1	ADJUST BODY SO FEET ARE ON THE GROUND
+$frikText.body.footer.height2	THEN ADJUST HMD TO BE AT PLAYER EYE LEVEL
+$frikText.body.footer.forward	MOVE BODY FORWARD / BACKWARDS:
+$frikText.body.footer.forward1	SET THE BODY JUST UNDER YOU
+$frikText.body.footer.forward2	TRY HIDE HEAD GEAR TO REMOVE CLIPPING
+$frikText.body.footer.armsLength	ADJUST ARMS LENGTH:
+$frikText.body.footer.vrScale	ADJUST VR SCALE:
+$frikText.body.footer.vrScale1	AFFECTS THE GAME VR SCALE
+$frikText.body.footer.vrScale2	MAKING THE WORLD BIGGER / SMALLER
+
+; The body adjustment's HUD messages
+$frikText.notify.body.saved	Saved all body adjustment configs
+$frikText.notify.body.reset.height	Reset height body adjustment config
+$frikText.notify.body.reset.forward	Reset forward body adjustment config
+$frikText.notify.body.reset.armsLength	Reset arms length body adjustment config
+$frikText.notify.body.reset.vrScale	Reset VR Scale body adjustment config
+$frikText.notify.body.reset.none	Please select body adjustment to reset
+$frikText.notify.body.headGearHidden	Player head equipment is now hidden
+$frikText.notify.body.headGearInSelfie	Note: The head equipment is NOT hidden in selfie mode!
+
+; The Pip-Boy config: its title, its buttons' lines over and under their icons, and the dampen button's modes
+$frikText.pipboy.title	FRIK: PIPBOY CONFIGURATION
+$frikText.pipboy.adjustScreen.top	ADJUST
+$frikText.pipboy.adjustScreen.bottom	SCREEN
+$frikText.pipboy.scaleModel.top	SCALE
+$frikText.pipboy.scaleModel.bottom	MODEL
+$frikText.pipboy.swapModel.top	SWAP
+$frikText.pipboy.swapModel.bottom	MODEL
+$frikText.pipboy.openLookAt.top	OPEN
+$frikText.pipboy.openLookAt.bottom	LOOK AT
+$frikText.pipboy.closeLookAway.top	CLOSE
+$frikText.pipboy.closeLookAway.bottom	LOOK AWAY
+$frikText.pipboy.dampen.top	DAMPEN SCREEN
+$frikText.pipboy.dampen.off	OFF
+$frikText.pipboy.dampen.smooth	SMOOTH
+$frikText.pipboy.dampen.hold	HOLD
+$frikText.pipboy.notOnWrist	ENABLE PIPBOY ON-WRIST FOR FULL EXPERIENCE
+
+; The Pip-Boy config's footer before an adjustment is selected, on two lines
+$frikText.pipboy.footer.none1	SELECT ADJUST SCREEN
+$frikText.pipboy.footer.none2	OR SCALE MODEL TO BEGIN
+
+; The Pip-Boy config's HUD messages; {} is the delay in seconds, as 1.5
+$frikText.notify.pipboy.savedScreen	Saved Pipboy screen position
+$frikText.notify.pipboy.savedScale	Saved Pipboy model scale
+$frikText.notify.pipboy.resetScreen	Reset Pipboy screen position to default
+$frikText.notify.pipboy.resetScale	Reset Pipboy model scale to default
+$frikText.notify.pipboy.openLookAt	Pipboy will open automatically after looking at it for {} seconds
+$frikText.notify.pipboy.closeLookAway	Pipboy will close automatically after looking away for {} seconds
+$frikText.notify.pipboy.dampenSmooth	Dampen Pipboy screen by smoothing the movement
+$frikText.notify.pipboy.dampenHold	Dampen Pipboy screen by holding it in place where opened.\nHold Pipboy hand grip to move the screen with the arm.
+
+; The weapon adjustment: its title, its buttons' lines over and under their icons, and the boxes in place of the buttons
+; while there is nothing to adjust, on two and three lines
+$frikText.weapon.title	FRIK: WEAPON ADJUSTMENT
+$frikText.weapon.weapon.top	WEAPON
+$frikText.weapon.weapon.bottom	OFFSET
+$frikText.weapon.primaryHand.top	PRIMARY
+$frikText.weapon.primaryHand.bottom	HAND GRIP
+$frikText.weapon.offhand.top	OFFHAND
+$frikText.weapon.offhand.bottom	GRIP
+$frikText.weapon.throwable.top	THROWABLE
+$frikText.weapon.throwable.bottom	OFFSET
+$frikText.weapon.backOfHand.top	BACK OF
+$frikText.weapon.backOfHand.bottom	HAND UI
+$frikText.weapon.betterScopes.top	BETTER
+$frikText.weapon.betterScopes.bottom	SCOPES VR
+$frikText.weapon.emptyHands.top	EQUIP WEAPON
+$frikText.weapon.emptyHands.bottom	TO ADJUST
+$frikText.weapon.throwableNotHeld.top	PRIME & HOLD
+$frikText.weapon.throwableNotHeld.middle	THROWABLE
+$frikText.weapon.throwableNotHeld.bottom	TO ADJUST
+$frikText.weapon.footer.cancelThrow	TIP: OPEN "PAUSE" MENU TO CANCEL THROW
+
+; The weapon adjustment's HUD messages, by what is adjusted
+$frikText.notify.weapon.reset.weapon	Reset Weapon Position to Default
+$frikText.notify.weapon.saved.weapon	Successfully saved Weapon Position
+$frikText.notify.weapon.failed.weapon	Failed to save Weapon Position - see FRIK.log
+$frikText.notify.weapon.reset.primaryHand	Reset Primary Hand Position to Default
+$frikText.notify.weapon.saved.primaryHand	Successfully saved Primary Hand Position
+$frikText.notify.weapon.failed.primaryHand	Failed to save Primary Hand Position - see FRIK.log
+$frikText.notify.weapon.reset.offhand	Reset Offhand Position to Default
+$frikText.notify.weapon.saved.offhand	Successfully saved Offhand Position
+$frikText.notify.weapon.failed.offhand	Failed to save Offhand Position - see FRIK.log
+$frikText.notify.weapon.reset.throwable	Reset Throwable Weapon Position to Default
+$frikText.notify.weapon.saved.throwable	Successfully saved Throwable Weapon Position
+$frikText.notify.weapon.failed.throwable	Failed to save Throwable Weapon Position - see FRIK.log
+$frikText.notify.weapon.reset.backOfHand	Reset Back of Hand UI Position to Default
+$frikText.notify.weapon.saving.backOfHand	Saving Back of Hand UI Position
+$frikText.notify.weapon.reset.betterScopes	Reset BetterScopesVR Scope Offset to Default
+$frikText.notify.weapon.saving.betterScopes	Saving BetterScopesVR Scopes Offset

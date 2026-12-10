@@ -2,6 +2,7 @@
 
 #include "ConfigUIStyle.h"
 #include "FRIK.h"
+#include "core/common/Texts.h"
 #include "core/perf/Perf.h"
 #include "vr/input/VRControllersHaptic.h"
 #include "vr/input/VRControllersManager.h"
@@ -133,17 +134,17 @@ namespace frik
     void MainConfigMode::createMainConfigUI()
     {
         const auto openBodyConfigBtn = std::make_shared<UIButtonPanel>("BodyConfig");
-        openBodyConfigBtn->setTopText("BODY");
+        openBodyConfigBtn->setTopText(text("frikText.main.body"));
         openBodyConfigBtn->setImage("vrui\\main\\body-config.dds");
-        openBodyConfigBtn->setBottomText("CONFIG");
+        openBodyConfigBtn->setBottomText(text("frikText.common.config"));
         openBodyConfigBtn->setOnPressHandler([this](UIButtonPanel*) {
             openBodyAdjustmentSubConfigUI();
         });
 
         const auto dampenHandsBtn = std::make_shared<UIToggleButtonPanel>("DampenHands");
-        dampenHandsBtn->setTopText("DAMPEN");
+        dampenHandsBtn->setTopText(text("frikText.main.dampenHands.top"));
         dampenHandsBtn->setImage("vrui\\main\\dampen-hands.dds");
-        dampenHandsBtn->setBottomText("HANDS");
+        dampenHandsBtn->setBottomText(text("frikText.main.dampenHands.bottom"));
         dampenHandsBtn->setToggleState(g_config.dampenHands);
         dampenHandsBtn->setOnToggleHandler([this](UIToggleButtonPanel*, const bool enabled) {
             g_config.saveDampenHands(enabled);
@@ -156,14 +157,16 @@ namespace frik
         // two-handed grip mode is part of weapon positioning, hide it when that feature is disabled via API
         if (g_frik.isWeaponPositionEnabled()) {
             // one icon for every mode; the bottom line names it
-            const auto gripMode = [](const char* mode) {
-                return UIButtonPanelContent{ .topText = "2 HANDED", .bottomText = mode, .image = "vrui\\main\\grip-mode.dds" };
+            const auto gripMode = [](const int mode) {
+                return UIButtonPanelContent{ .topText = text("frikText.main.gripMode.top"),
+                    .bottomText = formatText("frikText.main.gripMode.bottom", mode),
+                    .image = "vrui\\main\\grip-mode.dds" };
             };
             const auto twoHandedGripModeBtn = std::make_shared<UIMultiStateToggleButtonPanel<TwoHandedGripMode>>("TwoHandedGripMode",
-                std::map<TwoHandedGripMode, UIButtonPanelContent>{ { TwoHandedGripMode::Mode1, gripMode("GRIP MODE 1") },
-                    { TwoHandedGripMode::Mode2, gripMode("GRIP MODE 2") },
-                    { TwoHandedGripMode::Mode3, gripMode("GRIP MODE 3") },
-                    { TwoHandedGripMode::Mode4, gripMode("GRIP MODE 4") } });
+                std::map<TwoHandedGripMode, UIButtonPanelContent>{ { TwoHandedGripMode::Mode1, gripMode(1) },
+                    { TwoHandedGripMode::Mode2, gripMode(2) },
+                    { TwoHandedGripMode::Mode3, gripMode(3) },
+                    { TwoHandedGripMode::Mode4, gripMode(4) } });
             twoHandedGripModeBtn->setState(g_config.twoHandedGripMode);
             twoHandedGripModeBtn->setOnStateChangedHandler([this](UIMultiStateToggleButtonPanel<TwoHandedGripMode>*, const TwoHandedGripMode mode) {
                 updateTwoHandedGripMode(mode);
@@ -178,9 +181,9 @@ namespace frik
         // hide a sub-config button when its feature is disabled via API as its config is not relevant
         if (g_frik.isPipboyEnabled()) {
             const auto openPipboyConfigBtn = std::make_shared<UIButtonPanel>("PipboyConfig");
-            openPipboyConfigBtn->setTopText("PIPBOY");
+            openPipboyConfigBtn->setTopText(text("frikText.main.pipboy"));
             openPipboyConfigBtn->setImage("vrui\\main\\pipboy-config.dds");
-            openPipboyConfigBtn->setBottomText("CONFIG");
+            openPipboyConfigBtn->setBottomText(text("frikText.common.config"));
             openPipboyConfigBtn->setOnPressHandler([this](UIButtonPanel*) {
                 openPipboyConfigUI();
             });
@@ -188,9 +191,9 @@ namespace frik
         }
         if (g_frik.isWeaponPositionEnabled()) {
             const auto openWeaponAdjustConfigBtn = std::make_shared<UIButtonPanel>("WeaponConfig");
-            openWeaponAdjustConfigBtn->setTopText("WEAPON");
+            openWeaponAdjustConfigBtn->setTopText(text("frikText.main.weapon"));
             openWeaponAdjustConfigBtn->setImage("vrui\\main\\weapon-config.dds");
-            openWeaponAdjustConfigBtn->setBottomText("CONFIG");
+            openWeaponAdjustConfigBtn->setBottomText(text("frikText.common.config"));
             openWeaponAdjustConfigBtn->setOnPressHandler([this](UIButtonPanel*) {
                 openWeaponAdjustConfigUI();
             });
@@ -204,7 +207,7 @@ namespace frik
             });
             const auto openExtModConfigBtn = std::make_shared<UIButtonPanel>("ExtModConfig_" + buttonData.callbackReceiverName);
             openExtModConfigBtn->setTopText(modName);
-            openExtModConfigBtn->setBottomText("CONFIG");
+            openExtModConfigBtn->setBottomText(text("frikText.common.config"));
             openExtModConfigBtn->setOnPressHandler([this, buttonData](UIButtonPanel*) {
                 openExternalModConfig(buttonData);
             });
@@ -212,24 +215,24 @@ namespace frik
         }
 
         const auto advancedConfigBtn = std::make_shared<UIButtonPanel>("AdvancedConfig");
-        advancedConfigBtn->setTopText("OPEN");
+        advancedConfigBtn->setTopText(text("frikText.main.open"));
         advancedConfigBtn->setImage("f4cf\\vrui\\advanced-config.DDS");
-        advancedConfigBtn->setBottomText("CONFIG FILE");
+        advancedConfigBtn->setBottomText(text("frikText.main.configFile"));
         advancedConfigBtn->setOnPressHandler([](UIButtonPanel*) {
             openAdvancedConfig();
         });
 
         const auto helpWikiBtn = std::make_shared<UIButtonPanel>("HelpWiki");
-        helpWikiBtn->setTopText("OPEN");
+        helpWikiBtn->setTopText(text("frikText.main.open"));
         helpWikiBtn->setImage("f4cf\\vrui\\help-wiki.DDS");
-        helpWikiBtn->setBottomText("HELP WIKI");
+        helpWikiBtn->setBottomText(text("frikText.main.helpWiki"));
         helpWikiBtn->setOnPressHandler([](UIButtonPanel*) {
             openHelpWiki();
         });
 
         const auto exitBtn = std::make_shared<UIButtonPanel>("Exit");
         exitBtn->setImage("f4cf\\vrui\\exit.DDS");
-        exitBtn->setBottomText("EXIT");
+        exitBtn->setBottomText(text("frikText.common.exit"));
         exitBtn->setOnPressHandler([this](UIButtonPanel*) {
             closeConfigMode();
         });
@@ -248,8 +251,8 @@ namespace frik
             footer->setStyle(F4CF_PANEL_STYLE);
             footer->setTextHeight(CONFIG_FOOTER_TEXT_HEIGHT);
             footer->setContent([](std::vector<TextRow>& rows) {
-                rows.emplace_back("TIP: OPEN THIS CONFIG");
-                rows.push_back({ .spans = { { .text = "WITH  " } } });
+                rows.emplace_back(text("frikText.main.tip.top"));
+                rows.push_back({ .spans = { { .text = text("frikText.main.tip.with") + "  " } } });
                 appendBindingPrompt(rows.back().spans, g_config.openMainConfigBinding, CONFIG_FOOTER_PROMPT_STYLE);
             });
             messagesContainer->addElement(footer);
@@ -260,7 +263,7 @@ namespace frik
         header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
         header->setContent([](std::vector<TextRow>& rows) {
-            rows.emplace_back("FRIK: CONFIGURATION", std::nullopt, render::TextDecoration::Underline);
+            rows.emplace_back(text("frikText.main.title"), std::nullopt, render::TextDecoration::Underline);
         });
 
         _configUI = std::make_shared<UIContainer>("MainConfig", UIContainerLayout::VerticalUp, 0.35f, 1.8f);
@@ -342,16 +345,16 @@ namespace frik
     {
         switch (mode) {
         case TwoHandedGripMode::Mode1:
-            game::showNotification("Mode 1: Offhand automatically snap to the barrel when in range, move hand quickly to let go");
+            game::showNotification(text("frikText.notify.gripMode1"));
             break;
         case TwoHandedGripMode::Mode2:
-            game::showNotification("Mode 2: Offhand automatically snap to the barrel when in range, press grip button to let go");
+            game::showNotification(text("frikText.notify.gripMode2"));
             break;
         case TwoHandedGripMode::Mode3:
-            game::showNotification("Mode 3: Hold grip button to snap to the barrel, release grib button to let go");
+            game::showNotification(text("frikText.notify.gripMode3"));
             break;
         case TwoHandedGripMode::Mode4:
-            game::showNotification("Mode 4: Press grip button to snap to the barrel, press grib button again to let go");
+            game::showNotification(text("frikText.notify.gripMode4"));
             break;
         }
         g_config.setTwoHandedGripMode(mode);
@@ -382,7 +385,7 @@ namespace frik
     void MainConfigMode::openAdvancedConfig()
     {
         logger::info("Open advanced config (FRIK.toml) on PC...");
-        game::showNotification("Config file opened in Notepad on your PC.\nSwitch to your monitor to edit advanced settings.\nSaved changes apply live.");
+        game::showNotification(text("frikText.notify.configFileOpened"));
         Config::openInNotepad();
     }
 
@@ -392,7 +395,7 @@ namespace frik
     void MainConfigMode::openHelpWiki()
     {
         logger::info("Open help wiki on PC...");
-        game::showNotification("FRIK help wiki opened in your browser.\nSwitch to your monitor to read it.");
+        game::showNotification(text("frikText.notify.helpWikiOpened"));
         // Launch the URL via explorer.exe rather than passing it directly to ShellExecute: in the game process the shell's
         // protocol-association lookup needs COM initialized on this thread and fails silently, but a direct exe launch works.
         ShellExecuteA(nullptr, "open", "explorer.exe", "https://github.com/rollingrock/Fallout-4-VR-Body/blob/main/docs/README.md", nullptr, SW_SHOWNORMAL);

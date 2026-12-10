@@ -8,8 +8,10 @@
 #include "api/FRIKApiV2.h"
 #include "api/RecoilControllerRuntime.h"
 #include "config-mode/PipboyConfigMode.h"
+#include "core/common/Texts.h"
 #include "core/devbench/DevBench.h"
 #include "core/game/DebugDump.h"
+#include "core/game/GameTranslations.h"
 #include "core/game/GameUtils.h"
 #include "core/modsconfig/ModsConfigFO4Api.h"
 #include "core/perf/Perf.h"
@@ -182,6 +184,9 @@ namespace frik
      */
     void FRIK::onGameLoaded()
     {
+        // the texts of the in-VR configs and HUD messages, Interface\Translations\FRIK_<language>.txt (data/strings/)
+        common::Texts::get().load(Version::PROJECT, game::gameLanguage());
+
         initForFalloutLondonVR();
 
         // FRIK poses the hands itself, where the framework would point a hand through FRIK's own API

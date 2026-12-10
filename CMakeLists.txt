@@ -197,7 +197,7 @@ endif()
 
 # >>> Copy the DLL and data/mod into the game on each build, as CMakeUserPresets.json sets it
 # (POST_BUILD_COPY_PLUGIN, COPY_PLUGIN_BASE_PATH, COPY_PLUGIN_CONFIGURATIONS), see external/FO4-CommonFramework/cmake/copy-to-game.cmake
-f4cf_copy_to_game(${PROJECT_NAME} DATA_DIRS "${ROOT_DIR}/data/mod")
+f4cf_copy_to_game(${PROJECT_NAME} DATA_DIRS "${ROOT_DIR}/data/mod" STRINGS "${ROOT_DIR}/data/strings/${PROJECT_NAME}_en.txt")
 
 # >>> Target to package the mod into a versioned .7z file in build/package/, see cmake/package.cmake
 # Not part of a normal build, build it explicitly: `cmake --build build --config Release --target package_mod`
@@ -209,6 +209,7 @@ add_custom_target(package_mod
           "-DPROJECT_VERSION=${PROJECT_VERSION}"
           "-DROOT_DIR=${ROOT_DIR}"
           "-DBUILD_DIR=${BUILD_DIR}"
+          "-DFRAMEWORK_DIR=${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}"
           "-DTARGET_FILE=$<TARGET_FILE:${PROJECT_NAME}>"
           "-DTARGET_PDB_FILE=$<TARGET_PDB_FILE:${PROJECT_NAME}>"
           "-DCONFIG=$<CONFIG>"
