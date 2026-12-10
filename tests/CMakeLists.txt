@@ -47,6 +47,7 @@ f4cf_discover_tests_by_folder(FRIK_tests PREFIX FRIK)
 # that calls the game fails with an access violation.
 add_executable(FRIK_linked_tests
   linked/ConfigTests.cpp
+  linked/TextsTests.cpp
   # FRIK's sources under test
   ${SOURCE_DIR}/Config.cpp
   ${SOURCE_DIR}/weapon-position/GripMode.cpp
@@ -60,7 +61,12 @@ target_compile_definitions(FRIK_linked_tests PRIVATE _UNICODE)
 target_include_directories(FRIK_linked_tests PRIVATE ${BUILD_DIR}/include ${SOURCE_DIR})
 target_precompile_headers(FRIK_linked_tests PRIVATE ${SOURCE_DIR}/PCH.h)
 target_compile_options(FRIK_linked_tests PRIVATE /utf-8 /permissive- /W4 /external:anglebrackets /external:W0)
-target_link_libraries(FRIK_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game delayimp)
+target_link_libraries(FRIK_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game F4CF::test_texts delayimp)
+# the texts checks read FRIK's English and translations, its sources and its config spec where they are in the repository
+target_compile_definitions(FRIK_linked_tests PRIVATE
+  FRIK_STRINGS_EN="${ROOT_DIR}/data/strings/FRIK_en.txt"
+  FRIK_SOURCE_DIR="${SOURCE_DIR}"
+  FRIK_SPEC_DIR="${ROOT_DIR}/data/mod/ModsConfigFO4/Config/FRIK")
 
 # openvr_api.dll is in the game's folder and not here, and the executable would not start without it. So it is
 # loaded on its first call, which no test makes. Release drops the unused import whole, hence the ignored warning.
