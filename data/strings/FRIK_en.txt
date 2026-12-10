@@ -1,9 +1,9 @@
 ; FRIK's English texts, which the build writes into Data\Interface\Translations as FRIK_en.txt, with the framework's.
-; A translation is a copy named FRIK_<language>.txt, the text after each tab changed.
+; A translation is a copy named FRIK_<language>.txt, the text after each tab changed (docs/translating.md).
 ; Each line is a $ token, a tab and the text; a line that is not one, as this one, is skipped. {} is a value FRIK
 ; puts in, and \n a line break.
-; The keys start with "frikText.": F4SE loads FRIK_<language>.txt into the game's one table for FRIK.esp, beside every
-; other mod's texts, and "frik." is taken by FRIK's hand pose tags.
+; The keys start with "frikText.": F4SE loads a UTF-16 FRIK_<language>.txt into the game's one table for FRIK.esp,
+; beside every other mod's texts, and "frik." is taken by FRIK's hand pose tags. A UTF-8 one F4SE skips.
 
 ; The words several config screens share: the line under a config button, and the save, reset, exit and back buttons
 $frikText.common.config	CONFIG

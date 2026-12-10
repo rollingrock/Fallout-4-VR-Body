@@ -21,6 +21,7 @@ FRIK brings the full player body to life in VR! Inspired by VRIK from Skyrim VR,
 - [FAQ and Troubleshooting](faq.md)
 - [In-Game Configuration Guide](in-game-configuration-guide.md)
 - [Weapon Adjustment Guide](weapon-adjustment-guide.md)
+- [Translating FRIK](translating.md)
 - [Screenshots and Videos](screenshots-videos.md)
 - [Changelog](changelog.md)
 - [FRIK API v2 (for mod developers)](frik-api-v2.md)
