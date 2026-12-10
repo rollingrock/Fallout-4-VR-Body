@@ -11,6 +11,9 @@ permissions:
 jobs:
   maintenance:
     runs-on: ubuntu-latest
+    # the config spec checker is a Windows exe of the framework, which this job does not check out: the build runs it
+    env:
+      SKIP: config-spec-check
     steps:
       - name: Checkout pull request branch
         if: github.event_name == 'pull_request'
