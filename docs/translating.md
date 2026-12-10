@@ -3,6 +3,11 @@
 One file translates FRIK's page in Mods Config FO4 VR, FRIK's in-VR configs and its HUD messages:
 `FRIK_<language>.txt`.
 
+FRIK ships German (`de`), French (`fr`), Spanish (`es`), Italian (`it`), Polish (`pl`), Brazilian Portuguese (`ptbr`),
+Russian (`ru`), Japanese (`ja`), Korean (`ko`), Simplified Chinese (`zhhans`) and Traditional Chinese (`cn`). They are
+translated by machine, so a better wording of one is welcome: start from its file, as `FRIK_de.txt` for German, and
+keep its name.
+
 ## Make the File
 
 1. Copy `FRIK_en.txt`, which FRIK installs in `Data\Interface\Translations`, to `FRIK_<language>.txt`. `<language>` is

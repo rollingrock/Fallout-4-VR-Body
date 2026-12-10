@@ -1,0 +1,485 @@
+; FRIK's Traditional Chinese texts (繁體中文), translated by machine from its English: a better wording is welcome, on
+; GitHub (https://github.com/rollingrock/Fallout-4-VR-Body/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The words several config screens share: the line under a config button, and the save, reset, exit and back buttons
+$frikText.common.config	設定
+$frikText.common.save	儲存
+$frikText.common.reset	重設
+$frikText.common.exit	離開
+$frikText.common.back	返回
+
+; The footers' words in front of the controller icons: what the sticks do, and what holding a button turns them to.
+; A space or two follows each in the footer, before its icon.
+$frikText.footer.adjust	調整：
+$frikText.footer.rotation	+旋轉：
+$frikText.footer.scale	+縮放：
+$frikText.footer.pitch	+俯仰：
+$frikText.footer.modsConfigSave	變更會交由 MODS CONFIG：請在該處儲存
+
+; The box beside a footer telling how to toggle selfie mode, on two lines, the button's icon to their right
+$frikText.selfie.top	切換
+$frikText.selfie.bottom	自拍
+
+; The main config: its title, its buttons' lines over and under their icons, and its footer, the binding's icon after
+; its second line
+$frikText.main.title	FRIK：設定
+$frikText.main.body	身體
+$frikText.main.dampenHands.top	手部
+$frikText.main.dampenHands.bottom	穩定
+$frikText.main.gripMode.top	雙手握持
+$frikText.main.gripMode.bottom	模式 {}
+$frikText.main.pipboy	嗶嗶小子
+$frikText.main.weapon	武器
+$frikText.main.open	開啟
+$frikText.main.configFile	設定檔
+$frikText.main.helpWiki	說明維基
+$frikText.main.tip.top	提示：開啟此設定
+$frikText.main.tip.with	請按
+
+; The main config's HUD messages: what a two-handed grip mode does, picked on its button, and what opened on the PC
+$frikText.notify.gripMode1	模式 1：副手進入範圍時自動握住槍管，快速移開手即可放開
+$frikText.notify.gripMode2	模式 2：副手進入範圍時自動握住槍管，按下握把鍵即可放開
+$frikText.notify.gripMode3	模式 3：按住握把鍵以握住槍管，放開握把鍵即可放開
+$frikText.notify.gripMode4	模式 4：按下握把鍵以握住槍管，再按一次握把鍵即可放開
+$frikText.notify.configFileOpened	已在你電腦上的記事本中開啟設定檔。\n請切換到螢幕以編輯進階設定。\n儲存的變更會即時生效。
+$frikText.notify.helpWikiOpened	已在你的瀏覽器中開啟 FRIK 說明維基。\n請切換到螢幕閱讀。
+
+; The body adjustment: its title and its buttons' lines over and under their icons
+$frikText.body.title	FRIK：身體調整
+$frikText.body.playSeated.top	坐姿
+$frikText.body.playSeated.bottom	遊玩
+$frikText.body.hideHead.top	隱藏
+$frikText.body.hideHead.bottom	頭部裝備
+$frikText.body.height.top	頭顯/身體
+$frikText.body.height.bottom	上/下
+$frikText.body.forward.top	身體
+$frikText.body.forward.bottom	前/後
+$frikText.body.armsLength.top	手臂
+$frikText.body.armsLength.bottom	長度
+$frikText.body.vrScale.top	VR
+$frikText.body.vrScale.bottom	比例
+
+; The values the height adjustment changes, each followed by its number
+$frikText.body.value.hmdHeight	頭顯高度
+$frikText.body.value.bodyOffset	身體偏移
+$frikText.body.value.legSlack	腿部鬆弛
+
+; The body adjustment's footer, by the adjustment selected: with none, three lines; with one, what the stick moves
+; (its icon after it), and how to set it
+$frikText.body.footer.none1	身體調整會依以下情況分別儲存：
+$frikText.body.footer.none2	坐姿／站姿模式
+$frikText.body.footer.none3	以及穿著／未穿動力裝甲
+$frikText.body.footer.hmdUpDown	頭顯上／下：
+$frikText.body.footer.bodyUpDown	身體上／下：
+$frikText.body.footer.height1	調整身體，讓雙腳踩在地面上
+$frikText.body.footer.height2	再調整頭顯，使其位於玩家眼睛高度
+$frikText.body.footer.forward	身體前後移動：
+$frikText.body.footer.forward1	將身體設在你的正下方
+$frikText.body.footer.forward2	可試著隱藏頭部裝備以避免穿模
+$frikText.body.footer.armsLength	調整手臂長度：
+$frikText.body.footer.vrScale	調整 VR 比例：
+$frikText.body.footer.vrScale1	影響遊戲的 VR 比例
+$frikText.body.footer.vrScale2	讓世界變大／變小
+
+; The body adjustment's HUD messages
+$frikText.notify.body.saved	已儲存所有身體調整設定
+$frikText.notify.body.reset.height	已重設身體高度調整
+$frikText.notify.body.reset.forward	已重設身體前後調整
+$frikText.notify.body.reset.armsLength	已重設手臂長度調整
+$frikText.notify.body.reset.vrScale	已重設 VR 比例調整
+$frikText.notify.body.reset.none	請選擇要重設的身體調整
+$frikText.notify.body.headGearHidden	玩家的頭部裝備現已隱藏
+$frikText.notify.body.headGearInSelfie	注意：自拍模式中不會隱藏頭部裝備！
+
+; The Pip-Boy config: its title, its buttons' lines over and under their icons, and the dampen button's modes
+$frikText.pipboy.title	FRIK：嗶嗶小子設定
+$frikText.pipboy.adjustScreen.top	調整
+$frikText.pipboy.adjustScreen.bottom	螢幕
+$frikText.pipboy.scaleModel.top	縮放
+$frikText.pipboy.scaleModel.bottom	模型
+$frikText.pipboy.swapModel.top	切換
+$frikText.pipboy.swapModel.bottom	模型
+$frikText.pipboy.openLookAt.top	注視
+$frikText.pipboy.openLookAt.bottom	開啟
+$frikText.pipboy.closeLookAway.top	移開視線
+$frikText.pipboy.closeLookAway.bottom	關閉
+$frikText.pipboy.dampen.top	螢幕穩定
+$frikText.pipboy.dampen.off	關
+$frikText.pipboy.dampen.smooth	平滑
+$frikText.pipboy.dampen.hold	固定
+$frikText.pipboy.notOnWrist	將嗶嗶小子設在手腕上以獲得完整體驗
+
+; The Pip-Boy config's footer before an adjustment is selected, on two lines
+$frikText.pipboy.footer.none1	選擇「調整螢幕」
+$frikText.pipboy.footer.none2	或「縮放模型」以開始
+
+; The Pip-Boy config's HUD messages; {} is the delay in seconds, as 1.5
+$frikText.notify.pipboy.savedScreen	已儲存嗶嗶小子螢幕位置
+$frikText.notify.pipboy.savedScale	已儲存嗶嗶小子模型縮放
+$frikText.notify.pipboy.resetScreen	已將嗶嗶小子螢幕位置重設為預設值
+$frikText.notify.pipboy.resetScale	已將嗶嗶小子模型縮放重設為預設值
+$frikText.notify.pipboy.openLookAt	注視嗶嗶小子 {} 秒後會自動開啟
+$frikText.notify.pipboy.closeLookAway	視線移開嗶嗶小子 {} 秒後會自動關閉
+$frikText.notify.pipboy.dampenSmooth	以平滑移動來穩定嗶嗶小子螢幕
+$frikText.notify.pipboy.dampenHold	將嗶嗶小子螢幕固定在開啟時的位置來穩定它。\n按住戴嗶嗶小子那隻手的握把，即可讓螢幕隨手臂移動。
+
+; The weapon adjustment: its title, its buttons' lines over and under their icons, and the boxes in place of the buttons
+; while there is nothing to adjust, on two and three lines
+$frikText.weapon.title	FRIK：武器調整
+$frikText.weapon.weapon.top	武器
+$frikText.weapon.weapon.bottom	偏移
+$frikText.weapon.primaryHand.top	主手
+$frikText.weapon.primaryHand.bottom	握持
+$frikText.weapon.offhand.top	副手
+$frikText.weapon.offhand.bottom	握持
+$frikText.weapon.throwable.top	投擲物
+$frikText.weapon.throwable.bottom	偏移
+$frikText.weapon.backOfHand.top	手背
+$frikText.weapon.backOfHand.bottom	介面
+$frikText.weapon.betterScopes.top	BETTER
+$frikText.weapon.betterScopes.bottom	SCOPES VR
+$frikText.weapon.emptyHands.top	請裝備武器
+$frikText.weapon.emptyHands.bottom	以進行調整
+$frikText.weapon.throwableNotHeld.top	請預備並握住
+$frikText.weapon.throwableNotHeld.middle	投擲物
+$frikText.weapon.throwableNotHeld.bottom	以進行調整
+$frikText.weapon.footer.cancelThrow	提示：開啟「暫停」選單即可取消投擲
+
+; The weapon adjustment's HUD messages, by what is adjusted
+$frikText.notify.weapon.reset.weapon	已將武器位置重設為預設值
+$frikText.notify.weapon.saved.weapon	已成功儲存武器位置
+$frikText.notify.weapon.failed.weapon	武器位置儲存失敗 - 請查看 FRIK.log
+$frikText.notify.weapon.reset.primaryHand	已將主手位置重設為預設值
+$frikText.notify.weapon.saved.primaryHand	已成功儲存主手位置
+$frikText.notify.weapon.failed.primaryHand	主手位置儲存失敗 - 請查看 FRIK.log
+$frikText.notify.weapon.reset.offhand	已將副手位置重設為預設值
+$frikText.notify.weapon.saved.offhand	已成功儲存副手位置
+$frikText.notify.weapon.failed.offhand	副手位置儲存失敗 - 請查看 FRIK.log
+$frikText.notify.weapon.reset.throwable	已將投擲武器位置重設為預設值
+$frikText.notify.weapon.saved.throwable	已成功儲存投擲武器位置
+$frikText.notify.weapon.failed.throwable	投擲武器位置儲存失敗 - 請查看 FRIK.log
+$frikText.notify.weapon.reset.backOfHand	已將手背介面位置重設為預設值
+$frikText.notify.weapon.saving.backOfHand	正在儲存手背介面位置
+$frikText.notify.weapon.reset.betterScopes	已將 BetterScopesVR 瞄準鏡偏移重設為預設值
+$frikText.notify.weapon.saving.betterScopes	正在儲存 BetterScopesVR 瞄準鏡偏移
+
+; The Mods Config FO4 VR page (data/mod/ModsConfigFO4/Config/FRIK/spec.json). A setting is config.<its key>, its help
+; <key>.help, and an option <key>.<option>. A short text more settings share is one config.label.* key. A section's
+; help is config.section.<page>.<section>.help, as more pages have a section of the same name.
+
+; The front page: what FRIK is, the help texts, and the developer's settings
+$frikText.config.help	你在 VR 中的完整身體：它的大小和姿勢、嗶嗶小子、手電筒、雙手武器，以及平滑移動。
+$frikText.config.version	<font color='#AAAAAA' size=13>版本：{clientState:modVersion}</font>
+$frikText.config.section.about	關於
+$frikText.config.about	FRIK 為 Fallout 4 VR 帶來完整的身體。全身反向運動學依據頭戴裝置和控制器的位置移動手臂和雙腿，讓你看見自己的身體，穿著動力裝甲時也一樣。
+$frikText.config.section.help	說明
+$frikText.config.frikWiki	FRIK 維基
+$frikText.config.frikWiki.help	在瀏覽器中開啟 FRIK 維基。摘下頭戴裝置即可在螢幕上閱讀。
+$frikText.config.button.open	開啟
+$frikText.config.guide.yourBody	<font color='#10FA78'>你的身體：</font>在「身體」頁面中選擇「在遊戲中調整身體」，讓虛擬身體與頭戴裝置對齊。調整時，按下主手的 A 鍵（左手模式下為 X 鍵）即可在自拍模式中看見自己。
+$frikText.config.guide.wristPipBoy	<font color='#10FA78'>手腕嗶嗶小子：</font>將遊戲的嗶嗶小子位置設為「手腕」。看向手腕即可開啟，或在看著它時輕按副手扳機。移開視線或輕按副手握把即可關閉。
+$frikText.config.guide.weaponAlignment	<font color='#10FA78'>武器對齊：</font>拔出武器，然後在「武器」頁面中選擇「在遊戲中調整武器」，細調武器在手中的位置，以及副手握持它的位置。每把武器的設定分別儲存。
+$frikText.config.guide.twoHandedWeapons	<font color='#10FA78'>雙手武器：</font>將副手移到武器的槍管處並按住握把鍵，即可雙手瞄準。放開按鍵即可鬆手。
+$frikText.config.guide.flashlight	<font color='#10FA78'>手電筒：</font>開著燈時，將一隻手移到頭部直到感到震動，然後輕按該手的握把鍵即可拿取燈光。將它移回頭部並再次輕按握把鍵即可放回。
+$frikText.config.guide.cameraSmoothing	<font color='#10FA78'>鏡頭平滑：</font>減少走過樓梯和不平地面時的鏡頭晃動。可在「平滑移動」頁面中調整或關閉。
+$frikText.config.section.developer	開發者
+$frikText.config.logLevel	日誌等級
+$frikText.config.logLevel.help	FRIK 寫入 FRIK.log 的多寡。
+$frikText.config.logLevel.info	資訊
+$frikText.config.logLevel.info.help	基本日誌。
+$frikText.config.logLevel.debug	除錯
+$frikText.config.logLevel.debug.help	更多日誌，用於找出問題。
+$frikText.config.logLevel.trace	追蹤
+$frikText.config.logLevel.trace.help	每格畫面大量日誌。會拖慢遊戲。
+$frikText.config.vruiDevLayout	VR UI 開發配置
+$frikText.config.vruiDevLayout.help	在遊戲執行時，透過開發配置檔調整 FRIK 世界中設定介面的擺放。
+$frikText.config.openDevLayoutFile	開發配置檔
+$frikText.config.openDevLayoutFile.help	在桌面上開啟開發配置檔。摘下頭戴裝置即可編輯；儲存的變更會立即在遊戲中顯示。
+
+; The menu's quick launch entry, which opens FRIK's own config, and the answers of the page's buttons that open a
+; config in the game when it can't
+$frikText.config.quickLaunch	FRIK 設定
+$frikText.config.quickLaunch.help	在世界中開啟 FRIK 自己的設定：身體高度、手臂長度，以及武器和嗶嗶小子的位置。
+$frikText.config.openConfig.noGame	載入遊戲後才能開啟 FRIK 的設定。
+$frikText.config.openConfig.pipboyOff	FRIK 的嗶嗶小子已被其他模組關閉。
+$frikText.config.openConfig.weaponPositionOff	FRIK 的武器定位已被其他模組關閉。
+
+; The Body page
+$frikText.config.page.body	身體
+$frikText.config.page.body.help	頭戴裝置下方的身體：它的姿勢、要隱藏的部分、手臂，以及世界比例。
+$frikText.config.isPlayingSeated	坐姿遊玩
+$frikText.config.isPlayingSeated.help	使用下方的坐姿數值，取代站姿數值。坐著遊玩時請開啟。
+$frikText.config.section.posture	姿勢
+$frikText.config.section.body.posture.help	你的身體在頭戴裝置下方的位置。站姿、坐姿，以及穿著動力裝甲時的兩者，各自保有一組數值。
+$frikText.config.openBodyAdjustmentConfig	在遊戲中調整身體
+$frikText.config.openBodyAdjustmentConfig.help	在遊戲中開啟 FRIK 的身體調整，一邊看著身體，一邊設定你目前的姿勢。
+$frikText.config.section.standing	站姿
+$frikText.config.label.headsetUp	頭戴裝置上移
+$frikText.config.label.headsetUp.help	頭戴裝置高出身體多少。越高，身體在視野下方的位置越低。
+$frikText.config.label.bodyUp	身體上移
+$frikText.config.label.bodyUp.help	在頭戴裝置下方升高或降低身體。
+$frikText.config.label.legSlack	腿部鬆弛
+$frikText.config.label.legSlack.help	膝蓋彎曲的程度。越高彎得越多。
+$frikText.config.label.bodyForward	身體前移
+$frikText.config.label.bodyForward.help	將身體向前或向後移動。越低越往後，讓你不會看進自己的胸口。
+$frikText.config.section.standingInPowerArmor	站姿（動力裝甲）
+$frikText.config.section.seated	坐姿
+$frikText.config.section.seatedInPowerArmor	坐姿（動力裝甲）
+$frikText.config.section.advanced	進階
+$frikText.config.section.body.postureAdvanced.help	身體的高度、身體調整所追求的膝蓋彎曲，以及舒適潛行。
+$frikText.config.playerHeight	身體高度
+$frikText.config.playerHeight.help	你身體的高度。它會縮放骨架，因此變更後雙手會偏離武器所對齊的位置。
+$frikText.config.playerHeight.warning	武器是依預設高度對齊的。
+$frikText.config.skeletonLegSlackTarget	腿部鬆弛目標
+$frikText.config.skeletonLegSlackTarget.help	身體調整設定腿部鬆弛時所保持的膝蓋彎曲，讓雙腿永遠不會完全打直。
+$frikText.config.comfortSneakHackStaticBodyPitchAngle	舒適潛行身體俯仰
+$frikText.config.comfortSneakHackStaticBodyPitchAngle.help	舒適潛行降低你的高度時，將身體保持在此俯仰角度，讓身體和身上的物品維持原位。0 表示一般俯仰。
+$frikText.config.unit.degrees	°
+$frikText.config.label.head	頭部
+$frikText.config.section.body.head.help	頭部要隱藏或移開的部分，讓它不擋住視線。隱藏某部分不會改變你可被擊中的位置。
+$frikText.config.hidePlayerHeadEquipment	隱藏頭部裝備
+$frikText.config.hidePlayerHeadEquipment.help	依 Mesh_Hide\slots.ini 指定的欄位，隱藏你戴在頭上的物品，例如帽子和頭盔。
+$frikText.config.selfieIgnoreHideFlags	自拍模式中全部顯示
+$frikText.config.selfieIgnoreHideFlags.help	在自拍模式中，顯示本區設定所隱藏或移開的部分。
+$frikText.config.section.body.headAdvanced.help	隱藏頭部和皮膚，以及將頭部後移。
+$frikText.config.hidePlayerHead	隱藏頭部
+$frikText.config.hidePlayerHead.help	依 Mesh_Hide\face.ini 指定的部位隱藏頭部。這樣你的影子也會沒有頭：「頭部後移」則能保留它。
+$frikText.config.hidePlayerSkin	隱藏皮膚和衣物
+$frikText.config.hidePlayerSkin.help	依 Mesh_Hide\skins.ini 指定的項目隱藏皮膚和衣物。
+$frikText.config.headBackPositionOffset	頭部後移
+$frikText.config.headBackPositionOffset.help	將頭部向後移，讓它不擋住視線。與隱藏不同，它會保留頭部的影子。
+$frikText.config.section.arms	手臂
+$frikText.config.section.body.arms.help	手臂的長度、手肘彎曲的方式，以及肩膀如何跟隨手部。
+$frikText.config.armLength	手臂長度
+$frikText.config.armLength.help	手臂的長度。設定到你自己的手臂伸直時，遊戲中的手臂也剛好伸直。
+$frikText.config.section.body.armsAdvanced.help	手臂解算器如何彎曲手肘、移動肩膀，以及扭轉前臂。
+$frikText.config.armElbowMinFlexionDeg	手肘最小彎曲
+$frikText.config.armElbowMinFlexionDeg.help	完全伸展時手肘至少保持這個彎曲，讓手臂打直時手肘不會亂轉。建議 6 到 14。
+$frikText.config.armElbowMaxFlexionDeg	手肘最大彎曲
+$frikText.config.armElbowMaxFlexionDeg.help	手靠近肩膀時，手肘最多彎曲這麼多。超過後上臂會縮短，讓手臂不會翻轉。
+$frikText.config.armTwistWindowMinDeg	手肘扭轉範圍
+$frikText.config.armTwistWindowMinDeg.help	手腕扭轉帶動手肘的範圍的最小寬度，讓低持槍或裝填彈藥時仍然有效。
+$frikText.config.armSmoothBlends	平滑過渡
+$frikText.config.armSmoothBlends.help	在手肘規則切換之處混合過渡，讓它不會跳動。
+$frikText.config.armShoulderReachFraction	肩膀伸展
+$frikText.config.armShoulderReachFraction.help	完全伸展時肩膀朝手部移動多遠，以手臂長度的比例計。0.08 為原始值，0.225 為 Skyrim VRIK 的值。
+$frikText.config.armShoulderDownwardDamp	肩膀向下伸展
+$frikText.config.armShoulderDownwardDamp.help	縮放肩膀朝手部向下移動的距離。1 為原始值，0.4 為 Skyrim VRIK 的值。
+$frikText.config.armUpperTwistSplit	上臂扭轉分配
+$frikText.config.armUpperTwistSplit.help	實驗性：將上臂滾轉的一部分移到肩膀的扭轉骨骼。除非你在測試它，否則請保持 0。
+$frikText.config.armUpperTwistSplit.warning	實驗性：可能干擾其他模組讀取的身體資料。
+$frikText.config.armForearmTwistWeight1	手肘處前臂扭轉
+$frikText.config.armForearmTwistWeight1.help	手肘處骨骼承擔的前臂滾轉比例。從手肘起逐漸遞增，例如 0.1、0.35、0.55，能讓皮膚扭轉得更均勻。
+$frikText.config.armForearmTwistWeight2	前臂中段扭轉
+$frikText.config.armForearmTwistWeight2.help	中段骨骼承擔的前臂滾轉比例。
+$frikText.config.armForearmTwistWeight3	手腕處前臂扭轉
+$frikText.config.armForearmTwistWeight3.help	手腕處骨骼承擔的前臂滾轉比例。
+$frikText.config.armFrameRateIndependentSmoothing	不受影格率影響的平滑
+$frikText.config.armFrameRateIndependentSmoothing.help	手部穩定和手肘平滑在任何影格率下感覺都相同。關閉時，重投影讓影格率減半時延遲會更明顯。
+$frikText.config.label.worldScale	世界比例
+$frikText.config.section.body.worldScale.help	世界在你眼中的大小，由 FRIK 在遊戲啟動時設定。
+$frikText.config.setScale	設定世界比例
+$frikText.config.setScale.help	在遊戲啟動時套用下方的世界比例。關閉時，fVrScale 維持 Fallout4Custom.ini 中的設定。
+$frikText.config.vrScale.help	世界看起來的大小，即 fVrScale。越高，世界看起來越小。
+$frikText.config.section.other	其他
+$frikText.config.section.body.other.help	自拍模式和動力裝甲 HUD。
+$frikText.config.selfieOutFrontDistance	自拍距離
+$frikText.config.selfieOutFrontDistance.help	自拍模式中你的身體在你前方多遠。
+$frikText.config.showPAHUD	動力裝甲 HUD
+$frikText.config.showPAHUD.help	顯示動力裝甲的 HUD。關閉時隱藏。
+
+; The Pip-Boy page
+$frikText.config.page.pipBoy	嗶嗶小子
+$frikText.config.page.pipBoy.help	手腕上的嗶嗶小子：它的模型和螢幕、開啟和關閉的方式，以及如何操作它。
+$frikText.config.section.wristModel	手腕模型
+$frikText.config.section.pipBoy.wristModel.help	手腕上的嗶嗶小子模型。
+$frikText.config.pipboyScale	模型縮放
+$frikText.config.pipboyScale.help	手腕上嗶嗶小子模型的大小。
+$frikText.config.section.pipBoy.wristModelAdvanced.help	隱藏模型，以及搭配全像螢幕時保留的模型。
+$frikText.config.hidePipboy	隱藏模型
+$frikText.config.hidePipboy.help	隱藏手腕上的嗶嗶小子模型。
+$frikText.config.holoPipBoyKeepWristModel	保留一般模型
+$frikText.config.holoPipBoyKeepWristModel.help	使用全像螢幕時，在手腕上保留一般的嗶嗶小子模型，取代全像投射器。全像螢幕仍會開啟。
+$frikText.config.gamePipBoyLocation	遊戲的嗶嗶小子位置
+$frikText.config.gamePipBoyLocation.help	嗶嗶小子開啟的位置。這是遊戲本身的 VR 設定，在此為你設定。FRIK 的嗶嗶小子是手腕上的那一個。
+$frikText.config.gamePipBoyLocation.wrist	手腕
+$frikText.config.gamePipBoyLocation.wrist.help	在你的手腕上，搭配 FRIK 的螢幕、手指操作和下方的設定。
+$frikText.config.gamePipBoyLocation.inFront	前方
+$frikText.config.gamePipBoyLocation.inFront.help	整個嗶嗶小子在你前方開啟。
+$frikText.config.gamePipBoyLocation.projected	投影
+$frikText.config.gamePipBoyLocation.projected.help	只有嗶嗶小子的螢幕在你前方開啟。
+$frikText.config.gamePipBoyLocation.note	FRIK 的嗶嗶小子設定適用於手腕上的嗶嗶小子。將位置設為「手腕」即可變更。
+$frikText.config.section.screen	螢幕
+$frikText.config.section.pipBoy.screen.help	嗶嗶小子開啟時螢幕的位置。
+$frikText.config.holoPipBoyEnabled	螢幕類型
+$frikText.config.holoPipBoyEnabled.help	「一般」是嗶嗶小子上的螢幕。「全像」是浮在手腕上方的較大螢幕。
+$frikText.config.holoPipBoyEnabled.regular	一般
+$frikText.config.holoPipBoyEnabled.holo	全像
+$frikText.config.openPipboyScreenAdjustmentConfig	在遊戲中調整螢幕
+$frikText.config.openPipboyScreenAdjustmentConfig.help	在遊戲中開啟 FRIK 的嗶嗶小子設定，以移動螢幕和縮放模型。請先開啟手腕上的嗶嗶小子。
+$frikText.config.section.openingAndClosing	開啟與關閉
+$frikText.config.section.pipBoy.openingAndClosing.help	嗶嗶小子何時開啟和關閉：在你看向它時，或用按鍵。
+$frikText.config.pipBoyOpenWhenLookAt	注視時開啟
+$frikText.config.pipBoyOpenWhenLookAt.help	看向手腕上的嗶嗶小子時開啟它。
+$frikText.config.pipBoyCloseWhenLookAway	移開視線時關閉
+$frikText.config.pipBoyCloseWhenLookAway.help	視線離開嗶嗶小子時關閉它。
+$frikText.config.pipBoyOpenWithButtonOnlyWhenLookingAt	開啟鍵僅在注視時有效
+$frikText.config.pipBoyOpenWithButtonOnlyWhenLookingAt.help	開啟鍵只在你看著嗶嗶小子時有效，避免意外開啟。
+$frikText.config.allowMovementWhenNotLookingAtPipboy	移動時關閉
+$frikText.config.allowMovementWhenNotLookingAtPipboy.help	沒有看著嗶嗶小子時移動，會立即將它關閉，不等關閉延遲。
+$frikText.config.section.pipBoy.openingAndClosingAdvanced.help	要多直接、多久地看著嗶嗶小子，它才會開啟和關閉。
+$frikText.config.pipBoyLookAtThreshold	注視臨界值
+$frikText.config.pipBoyLookAtThreshold.help	要多直接地看著嗶嗶小子，它才會開啟。越高需要看得越直接。
+$frikText.config.pipBoyLookAwayThreshold	移開視線臨界值
+$frikText.config.pipBoyLookAwayThreshold.help	視線要從嗶嗶小子移開多遠，它才會關閉。越低需要移得越遠。
+$frikText.config.pipBoyOnDelay	開啟延遲
+$frikText.config.pipBoyOnDelay.help	看著嗶嗶小子多久後它才會開啟。
+$frikText.config.unit.ms	ms
+$frikText.config.pipBoyOffDelay	關閉延遲
+$frikText.config.pipBoyOffDelay.help	視線移開嗶嗶小子多久後它才會關閉。
+$frikText.config.pipBoyButtonLookAtThreshold	開啟鍵注視臨界值
+$frikText.config.pipBoyButtonLookAtThreshold.help	要多直接地看著嗶嗶小子，開啟鍵才會有效。請保持低於「注視臨界值」。
+$frikText.config.section.screenDampening	螢幕穩定
+$frikText.config.section.pipBoy.screenDampening.help	讓嗶嗶小子的螢幕不隨手臂晃動。
+$frikText.config.dampenPipboyScreenMode	模式
+$frikText.config.dampenPipboyScreenMode.help	穩定螢幕的方式。
+$frikText.config.dampenPipboyScreenMode.off	關閉
+$frikText.config.dampenPipboyScreenMode.off.help	螢幕隨手腕移動，連同晃動。
+$frikText.config.dampenPipboyScreenMode.smooth	平滑
+$frikText.config.dampenPipboyScreenMode.smooth.help	螢幕跟隨手腕，但晃動較少。
+$frikText.config.dampenPipboyScreenMode.holdInPlace	固定原位
+$frikText.config.dampenPipboyScreenMode.holdInPlace.help	螢幕停在開啟時的位置。按住「固定鍵」即可移動它。
+$frikText.config.dampenPipboyThreshold	跳躍距離
+$frikText.config.dampenPipboyThreshold.help	嗶嗶小子在一格畫面內移動超過此距離時，螢幕會直接跳到它的位置，而不是落後跟隨。
+$frikText.config.dampenPipboyMultiplier	強度
+$frikText.config.dampenPipboyMultiplier.help	螢幕移動的平滑程度。越高越穩定，但延遲也越多。
+$frikText.config.section.operating	操作
+$frikText.config.section.pipBoy.operating.help	用主手操作嗶嗶小子：用它的控制器，或用手指。
+$frikText.config.pipboyUIPrimaryController	主手控制器
+$frikText.config.pipboyUIPrimaryController.help	用主手的控制器在嗶嗶小子中捲動和選擇。副手在兩種情況下都能使用。
+$frikText.config.holsterWeaponForOperation	收起武器以用手指操作
+$frikText.config.holsterWeaponForOperation.help	手指在範圍內時看向嗶嗶小子，會收起武器。關閉時，需自己收起武器，且不必看著它。
+$frikText.config.holsterWeaponForOperation.warning	有玩家回報武器會意外收起，戰鬥中也會發生。
+$frikText.config.pipboyOperationFingerDetectionRange	手指偵測範圍
+$frikText.config.pipboyOperationFingerDetectionRange.help	主手要多靠近嗶嗶小子，才會伸出手指觸碰它。0 表示關閉。
+
+; The Weapons page
+$frikText.config.page.weapons	武器
+$frikText.config.page.weapons.help	武器在你手中的位置、雙手握持武器、手部穩定，以及瞄準鏡。
+$frikText.config.openWeaponAdjustmentConfig	在遊戲中調整武器
+$frikText.config.openWeaponAdjustmentConfig.help	在遊戲中開啟 FRIK 的武器調整，設定你手中武器的位置，以及副手握持它的位置。每把武器各自保有其位置。請先拔出武器。
+$frikText.config.section.twoHandedGrip	雙手握持
+$frikText.config.section.weapons.twoHandedGrip.help	用副手握住武器的槍管。
+$frikText.config.label.enabled	啟用
+$frikText.config.enableOffHandGripping.help	用副手握住武器，以雙手瞄準。
+$frikText.config.twoHandedGripMode	握持模式
+$frikText.config.twoHandedGripMode.help	副手如何握住槍管，以及如何放開。
+$frikText.config.twoHandedGripMode.mode1	1：自動／移開
+$frikText.config.twoHandedGripMode.mode1.help	手靠近槍管時自動握住。快速移開手即可放開。
+$frikText.config.twoHandedGripMode.mode2	2：自動／按下
+$frikText.config.twoHandedGripMode.mode2.help	手靠近槍管時自動握住。按下握把鍵即可放開。
+$frikText.config.twoHandedGripMode.mode3	3：按住／放開
+$frikText.config.twoHandedGripMode.mode3.help	按住握把鍵以握住槍管。放開按鍵即可放開。
+$frikText.config.twoHandedGripMode.mode4	4：按下／按下
+$frikText.config.twoHandedGripMode.mode4.help	按下握把鍵以握住槍管。再按一次即可放開。
+$frikText.config.gripLetGoThreshold	放開臨界值
+$frikText.config.gripLetGoThreshold.help	手要以多快的速度離開槍管才會放開。越高需要移動得越快。
+$frikText.config.section.dampenHands	手部穩定
+$frikText.config.section.weapons.dampenHands.help	穩定你的雙手，讓武器晃動較少。
+$frikText.config.dampenHands.help	穩定雙手的移動。
+$frikText.config.dampenHandsInVanillaScope	瞄準鏡中也穩定
+$frikText.config.dampenHandsInVanillaScope.help	在遊戲的瞄準鏡中也穩定雙手。但這時較難精確瞄準。
+$frikText.config.section.weapons.dampenHandsAdvanced.help	在瞄準鏡外和瞄準鏡中雙手穩定的強度。0 表示不穩定。
+$frikText.config.dampenHandsRotation	旋轉
+$frikText.config.dampenHandsRotation.help	雙手轉動的穩定強度。越高越穩定，但延遲也越多。
+$frikText.config.dampenHandsTranslation	移動
+$frikText.config.dampenHandsTranslation.help	雙手移動的穩定強度。越高越穩定，但延遲也越多。
+$frikText.config.dampenHandsRotationInVanillaScope	瞄準鏡中旋轉
+$frikText.config.dampenHandsRotationInVanillaScope.help	在遊戲的瞄準鏡中，雙手轉動的穩定強度。
+$frikText.config.dampenHandsTranslationInVanillaScope	瞄準鏡中移動
+$frikText.config.dampenHandsTranslationInVanillaScope.help	在遊戲的瞄準鏡中，雙手移動的穩定強度。
+$frikText.config.section.scopes	瞄準鏡
+$frikText.config.section.weapons.scopes.help	透過遊戲本身的瞄準鏡觀看。
+$frikText.config.hideBodyInVanillaScope	瞄準鏡中隱藏身體
+$frikText.config.hideBodyInVanillaScope.help	透過遊戲的瞄準鏡觀看時隱藏你的身體。會保持顯示身體的瞄準鏡模組（例如 True Scopes）會覆蓋此設定。
+$frikText.config.scopeAdjustDistance	BetterScopesVR 縮放距離
+$frikText.config.scopeAdjustDistance.help	副手要多靠近瞄準鏡，A 或 X 鍵才能變更其倍率。
+
+; The Flashlight page
+$frikText.config.page.flashlight	手電筒
+$frikText.config.page.flashlight.help	FRIK 的手電筒：是否使用，以及它在你身上的位置。
+$frikText.config.removeFlashlight	移除 FRIK 的手電筒
+$frikText.config.removeFlashlight.help	關閉 FRIK 的手電筒，改用遊戲本身的或其他手電筒模組。
+$frikText.config.flashlightLocation	位置
+$frikText.config.flashlightLocation.help	手電筒所在的位置。在遊戲中，將手靠近頭頂並按下握把，即可將它移到那隻手。
+$frikText.config.flashlightLocation.leftArm	左臂
+$frikText.config.flashlightLocation.rightArm	右臂
+
+; The Smooth movement page
+$frikText.config.page.smoothMovement	平滑移動
+$frikText.config.page.smoothMovement.help	平滑你移動時鏡頭的頓挫，包括上下和左右。
+$frikText.config.disableSmoothMovement	關閉平滑移動
+$frikText.config.disableSmoothMovement.help	鏡頭直接跟隨遊戲的移動，不做平滑。
+$frikText.config.section.upAndDown	上下
+$frikText.config.section.smoothMovement.upAndDown.help	平滑你的高度變化，例如在樓梯和不平的地面上。
+$frikText.config.label.smoothing	平滑
+$frikText.config.smoothAmount.help	越高越能掩蓋頓挫，但回到你的高度所需的時間也越長。
+$frikText.config.label.damping	阻尼
+$frikText.config.damping.help	越高，回到你的高度所需的時間越長。
+$frikText.config.label.stopping	停止
+$frikText.config.stoppingMultiplier.help	停下時回到你的高度的速度。越低越快。
+$frikText.config.label.offIndoors	室內關閉
+$frikText.config.disableInteriorSmoothing.help	在室內關閉，部分玩家在室內會看到更多抖動。
+$frikText.config.section.sideToSide	左右
+$frikText.config.section.smoothMovement.sideToSide.help	左右移動時的平滑。
+$frikText.config.smoothAmountHorizontal.help	越高越能掩蓋頓挫，但側移時的滑動也越多。
+$frikText.config.dampingHorizontal.help	越高，回到原本路線所需的時間越長。0 表示關閉左右平滑。
+$frikText.config.stoppingMultiplierHorizontal.help	停下時回到原本路線的速度。越低越快。
+$frikText.config.disableInteriorSmoothingHorizontal.help	在室內關閉。
+
+; The Fallout London VR page
+$frikText.config.page.falloutLondonVr	Fallout London VR
+$frikText.config.page.falloutLondonVr.help	使用 Fallout London VR 時，FRIK 將設定保存在 FRIK_FOLVR.toml 中，這裡的頁面會編輯該檔案。「忽略 Fallout London VR」仍保存在 FRIK.toml 中。
+$frikText.config.ignoreFalloutLondonVR	忽略 Fallout London VR
+$frikText.config.ignoreFalloutLondonVR.help	以 Fallout 4 的方式遊玩：FRIK 的嗶嗶小子可以使用，且 FRIK 讀取 FRIK.toml，而非 FRIK_FOLVR.toml。此設定保存在 FRIK.toml 中。
+$frikText.config.frikAttaboyActivationSphere	Attaboy 抓取
+$frikText.config.frikAttaboyActivationSphere.help	將手伸向腰帶上的 Attaboy，以開啟和關閉嗶嗶小子。
+$frikText.config.grabButton	抓取鍵
+$frikText.config.grabButton.help	手在區域內時按下，以開啟或關閉嗶嗶小子。關閉時，在任何位置按開啟鍵都能開啟 Attaboy。
+
+; The Input bindings page: the controller buttons
+$frikText.config.page.inputBindings	按鍵綁定
+$frikText.config.page.inputBindings.help	FRIK 所偵測的控制器按鍵。
+$frikText.config.section.inputBindings.pipBoy.help	開啟、關閉和設定手腕上的嗶嗶小子。
+$frikText.config.pipboyOpenButton	開啟鍵
+$frikText.config.pipboyOpenButton.help	開啟嗶嗶小子。
+$frikText.config.pipboyCloseButton	關閉鍵
+$frikText.config.pipboyCloseButton.help	關閉嗶嗶小子。
+$frikText.config.holdPipboyScreenButton	固定鍵
+$frikText.config.holdPipboyScreenButton.help	「螢幕穩定」將螢幕固定原位時，按住此鍵即可移動螢幕。
+$frikText.config.section.inputBindings.twoHandedGrip.help	用副手握住武器的槍管。
+$frikText.config.gripButton	握把鍵
+$frikText.config.gripButton.help	按下以握住槍管，在握持模式 2 和 4 中也用來放開。
+$frikText.config.gripHoldButton	握持按住鍵
+$frikText.config.gripHoldButton.help	在握持模式 3 中按住以保持握持。
+$frikText.config.section.inputBindings.flashlight.help	在頭部和手之間移動手電筒。
+$frikText.config.switchTorchLeftButton	用左手移動
+$frikText.config.switchTorchLeftButton.help	左手靠近頭部時按下，在頭部和左手之間移動手電筒。
+$frikText.config.switchTorchRightButton	用右手移動
+$frikText.config.switchTorchRightButton.help	右手靠近頭部時按下，在頭部和右手之間移動手電筒。
+$frikText.config.section.inputBindings.other.help	開啟 FRIK 的設定，以及自拍模式。
+$frikText.config.openConfigButton	設定鍵
+$frikText.config.openConfigButton.help	在遊戲中開啟 FRIK 自己的設定。安裝了 Mods Config FO4 VR 時，此按鍵由它接管。
+$frikText.config.toggleSelfieButton	自拍鍵
+$frikText.config.toggleSelfieButton.help	在 FRIK 自己的設定開啟且嗶嗶小子關閉時，開啟或關閉自拍模式。
+
+; The framework's own texts
+$f4cf.switcher.off	關
+$f4cf.switcher.on	開
+$f4cf.keyboard.space	空格
+$f4cf.keyboard.clear	清除
+$f4cf.keyboard.done	完成
+$f4cf.wrist.restore	恢復
+$f4cf.wrist.exit	離開
