@@ -4,6 +4,7 @@
 #include "FRIK.h"
 #include "config-mode/ConfigUIStyle.h"
 #include "core/common/MatrixUtils.h"
+#include "core/common/Texts.h"
 #include "skeleton/Skeleton.h"
 #include "utils.h"
 #include "vr/game/VRPlayerNodes.h"
@@ -69,7 +70,7 @@ namespace
      */
     void appendAdjustRow(std::vector<TextRow>& rows, const bool bothSticks)
     {
-        rows.push_back({ .spans = { { .text = "ADJUST:  " } } });
+        rows.push_back({ .spans = { { .text = common::text("frikText.footer.adjust") + "  " } } });
         appendBindingPrompt(rows.back().spans, stick(input::Hand::Primary), frik::CONFIG_FOOTER_PROMPT_STYLE);
         if (bothSticks) {
             rows.back().spans.push_back({ .text = " / " });
@@ -83,12 +84,12 @@ namespace
      */
     void appendRotationRow(std::vector<TextRow>& rows, const bool withScale)
     {
-        rows.push_back({ .spans = { { .text = "+ROTATION: " } } });
+        rows.push_back({ .spans = { { .text = common::text("frikText.footer.rotation") + " " } } });
         appendBindingPrompt(rows.back().spans,
             { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
             frik::CONFIG_FOOTER_PROMPT_STYLE);
         if (withScale) {
-            rows.back().spans.push_back({ .text = "  +SCALE: " });
+            rows.back().spans.push_back({ .text = "  " + common::text("frikText.footer.scale") + " " });
             appendBindingPrompt(rows.back().spans,
                 { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_A },
                 frik::CONFIG_FOOTER_PROMPT_STYLE);
@@ -471,7 +472,7 @@ namespace frik
 
     void WeaponPositionConfigMode::resetWeaponConfig() const
     {
-        game::showNotification("Reset Weapon Position to Default");
+        game::showNotification(text("frikText.notify.weapon.reset.weapon"));
         _adjuster->_weaponOffsetTransform = game::isMeleeWeaponDrawn() ? getMeleeWeaponDefaultAdjustment(_adjuster->_weaponOriginalTransform) : _adjuster->_weaponOriginalTransform;
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), WeaponOffsetsMode::Weapon, _adjuster->_equippedWeapon.inPowerArmor(), true);
     }
@@ -482,12 +483,12 @@ namespace frik
             _adjuster->_weaponOffsetTransform,
             WeaponOffsetsMode::Weapon,
             _adjuster->_equippedWeapon.inPowerArmor());
-        game::showNotification(success ? "Successfully saved Weapon Position" : "Failed to save Weapon Position - see FRIK.log");
+        game::showNotification(text(success ? "frikText.notify.weapon.saved.weapon" : "frikText.notify.weapon.failed.weapon"));
     }
 
     void WeaponPositionConfigMode::resetPrimaryHandConfig() const
     {
-        game::showNotification("Reset Primary Hand Position to Default");
+        game::showNotification(text("frikText.notify.weapon.reset.primaryHand"));
         _adjuster->_primaryHandOffsetRot = MatrixUtils::getIdentityMatrix();
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), WeaponOffsetsMode::PrimaryHand, _adjuster->_equippedWeapon.inPowerArmor(), true);
     }
@@ -500,12 +501,12 @@ namespace frik
         transform.rotate = _adjuster->_primaryHandOffsetRot;
         const bool success =
             g_config.saveWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), transform, WeaponOffsetsMode::PrimaryHand, _adjuster->_equippedWeapon.inPowerArmor());
-        game::showNotification(success ? "Successfully saved Primary Hand Position" : "Failed to save Primary Hand Position - see FRIK.log");
+        game::showNotification(text(success ? "frikText.notify.weapon.saved.primaryHand" : "frikText.notify.weapon.failed.primaryHand"));
     }
 
     void WeaponPositionConfigMode::resetOffhandConfig() const
     {
-        game::showNotification("Reset Offhand Position to Default");
+        game::showNotification(text("frikText.notify.weapon.reset.offhand"));
         _adjuster->_offhandOffsetRot = MatrixUtils::getIdentityMatrix();
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), WeaponOffsetsMode::OffHand, _adjuster->_equippedWeapon.inPowerArmor(), true);
     }
@@ -518,12 +519,12 @@ namespace frik
         transform.rotate = _adjuster->_offhandOffsetRot;
         const bool success =
             g_config.saveWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), transform, WeaponOffsetsMode::OffHand, _adjuster->_equippedWeapon.inPowerArmor());
-        game::showNotification(success ? "Successfully saved Offhand Position" : "Failed to save Offhand Position - see FRIK.log");
+        game::showNotification(text(success ? "frikText.notify.weapon.saved.offhand" : "frikText.notify.weapon.failed.offhand"));
     }
 
     void WeaponPositionConfigMode::resetThrowableConfig() const
     {
-        game::showNotification("Reset Throwable Weapon Position to Default");
+        game::showNotification(text("frikText.notify.weapon.reset.throwable"));
         _adjuster->_throwableWeaponOffsetTransform = _adjuster->_throwableWeaponOriginalTransform;
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.throwableName(), WeaponOffsetsMode::Throwable, _adjuster->_equippedWeapon.inPowerArmor(), true);
     }
@@ -534,12 +535,12 @@ namespace frik
             _adjuster->_throwableWeaponOffsetTransform,
             WeaponOffsetsMode::Throwable,
             _adjuster->_equippedWeapon.inPowerArmor());
-        game::showNotification(success ? "Successfully saved Throwable Weapon Position" : "Failed to save Throwable Weapon Position - see FRIK.log");
+        game::showNotification(text(success ? "frikText.notify.weapon.saved.throwable" : "frikText.notify.weapon.failed.throwable"));
     }
 
     void WeaponPositionConfigMode::resetBackOfHandUIConfig() const
     {
-        game::showNotification("Reset Back of Hand UI Position to Default");
+        game::showNotification(text("frikText.notify.weapon.reset.backOfHand"));
         _adjuster->_backOfHandUIOffsetTransform = getBackOfHandUIDefaultAdjustment(_adjuster->_backOfHandUIOffsetTransform, _adjuster->_equippedWeapon.inPowerArmor());
         WeaponPositionAdjuster::getBackOfHandUINode()->local = _adjuster->_backOfHandUIOffsetTransform;
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), WeaponOffsetsMode::BackOfHandUI, _adjuster->_equippedWeapon.inPowerArmor(), true);
@@ -547,7 +548,7 @@ namespace frik
 
     void WeaponPositionConfigMode::saveBackOfHandUIConfig() const
     {
-        game::showNotification("Saving Back of Hand UI Position");
+        game::showNotification(text("frikText.notify.weapon.saving.backOfHand"));
         g_config.saveWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(),
             _adjuster->_backOfHandUIOffsetTransform,
             WeaponOffsetsMode::BackOfHandUI,
@@ -556,14 +557,14 @@ namespace frik
 
     void WeaponPositionConfigMode::resetBetterScopesConfig()
     {
-        game::showNotification("Reset BetterScopesVR Scope Offset to Default");
+        game::showNotification(text("frikText.notify.weapon.reset.betterScopes"));
         RE::NiPoint3 msgData(0.f, 0.f, 0.f);
         g_frik.dispatchMessageToExternalMod(BETTER_SCOPES_VR_MOD_NAME, 17, &msgData, sizeof(RE::NiPoint3*));
     }
 
     void WeaponPositionConfigMode::saveBetterScopesConfig()
     {
-        game::showNotification("Saving BetterScopesVR Scopes Offset");
+        game::showNotification(text("frikText.notify.weapon.saving.betterScopes"));
         RE::NiPoint3 msgData(0.f, 1, 0.f);
         g_frik.dispatchMessageToExternalMod(BETTER_SCOPES_VR_MOD_NAME, 17, &msgData, sizeof(RE::NiPoint3*));
     }
@@ -573,28 +574,28 @@ namespace frik
      */
     void WeaponPositionConfigMode::createConfigUI()
     {
-        _weaponModeButton = createModeButton("Weapon", "WEAPON", "weapon", "OFFSET");
+        _weaponModeButton = createModeButton("Weapon", text("frikText.weapon.weapon.top"), "weapon", text("frikText.weapon.weapon.bottom"));
         _weaponModeButton->setToggleState(true);
         _weaponModeButton->setOnToggleHandler([this](UIToggleButtonPanel*, bool) {
             _repositionTarget = RepositionTarget::Weapon;
         });
 
-        _primaryHandModeButton = createModeButton("PrimaryHand", "PRIMARY", "primary-hand", "HAND GRIP");
+        _primaryHandModeButton = createModeButton("PrimaryHand", text("frikText.weapon.primaryHand.top"), "primary-hand", text("frikText.weapon.primaryHand.bottom"));
         _primaryHandModeButton->setOnToggleHandler([this](UIToggleButtonPanel*, bool) {
             _repositionTarget = RepositionTarget::PrimaryHand;
         });
 
-        _offhandModeButton = createModeButton("Offhand", "OFFHAND", "offhand", "GRIP");
+        _offhandModeButton = createModeButton("Offhand", text("frikText.weapon.offhand.top"), "offhand", text("frikText.weapon.offhand.bottom"));
         _offhandModeButton->setOnToggleHandler([this](UIToggleButtonPanel*, bool) {
             _repositionTarget = RepositionTarget::Offhand;
         });
 
-        _throwableUIButton = createModeButton("Throwable", "THROWABLE", "throwable", "OFFSET");
+        _throwableUIButton = createModeButton("Throwable", text("frikText.weapon.throwable.top"), "throwable", text("frikText.weapon.throwable.bottom"));
         _throwableUIButton->setOnToggleHandler([this](UIToggleButtonPanel*, bool) {
             _repositionTarget = RepositionTarget::Throwable;
         });
 
-        const auto backOfHandUIButton = createModeButton("BackOfHandUI", "BACK OF", "back-of-hand-ui", "HAND UI");
+        const auto backOfHandUIButton = createModeButton("BackOfHandUI", text("frikText.weapon.backOfHand.top"), "back-of-hand-ui", text("frikText.weapon.backOfHand.bottom"));
         backOfHandUIButton->setOnToggleHandler([this](UIToggleButtonPanel*, bool) {
             _repositionTarget = RepositionTarget::BackOfHandUI;
         });
@@ -607,14 +608,14 @@ namespace frik
         firstRowContainerInner->addElement(backOfHandUIButton);
 
         if (g_frik.isBetterScopesVRLoaded()) {
-            _betterScopesModeButton = createModeButton("BetterScopes", "BETTER", "better-scopes-vr", "SCOPES VR");
+            _betterScopesModeButton = createModeButton("BetterScopes", text("frikText.weapon.betterScopes.top"), "better-scopes-vr", text("frikText.weapon.betterScopes.bottom"));
             _betterScopesModeButton->setOnToggleHandler([this](UIToggleButtonPanel*, bool) {
                 _repositionTarget = RepositionTarget::BetterScopes;
             });
             firstRowContainerInner->addElement(_betterScopesModeButton);
         }
 
-        _emptyHandsMessageBox = createMessageBox("EmptyHandsMsg", "EQUIP WEAPON", "", "TO ADJUST");
+        _emptyHandsMessageBox = createMessageBox("EmptyHandsMsg", text("frikText.weapon.emptyHands.top"), "", text("frikText.weapon.emptyHands.bottom"));
 
         const auto firstRowContainer = std::make_shared<UIContainer>("Row1", UIContainerLayout::HorizontalCenter, 0.3f);
         firstRowContainer->addElement(_emptyHandsMessageBox);
@@ -622,26 +623,29 @@ namespace frik
 
         _saveButton = std::make_shared<UIButtonPanel>("Save");
         _saveButton->setImage("f4cf\\vrui\\save.DDS");
-        _saveButton->setBottomText("SAVE");
+        _saveButton->setBottomText(text("frikText.common.save"));
         _saveButton->setOnPressHandler([this](UIButtonPanel*) {
             saveConfig();
         });
 
         _resetButton = std::make_shared<UIButtonPanel>("Reset");
         _resetButton->setImage("f4cf\\vrui\\reset.DDS");
-        _resetButton->setBottomText("RESET");
+        _resetButton->setBottomText(text("frikText.common.reset"));
         _resetButton->setOnPressHandler([this](UIButtonPanel*) {
             resetConfig();
         });
 
         const auto exitButton = std::make_shared<UIButtonPanel>("Exit");
         exitButton->setImage("f4cf\\vrui\\exit.DDS");
-        exitButton->setBottomText("EXIT");
+        exitButton->setBottomText(text("frikText.common.exit"));
         exitButton->setOnPressHandler([this](UIButtonPanel*) {
             _adjuster->toggleWeaponRepositionMode();
         });
 
-        _throwableNotEquippedMessageBox = createMessageBox("ThrowableNotEquippedMsg", "PRIME & HOLD", "THROWABLE", "TO ADJUST");
+        _throwableNotEquippedMessageBox = createMessageBox("ThrowableNotEquippedMsg",
+            text("frikText.weapon.throwableNotHeld.top"),
+            text("frikText.weapon.throwableNotHeld.middle"),
+            text("frikText.weapon.throwableNotHeld.bottom"));
 
         const auto secondRowContainer = std::make_shared<UIContainer>("Row2", UIContainerLayout::HorizontalCenter, 0.3f);
         secondRowContainer->addElement(_saveButton);
@@ -653,7 +657,7 @@ namespace frik
         header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
         header->setContent([](std::vector<TextRow>& rows) {
-            rows.emplace_back("FRIK: WEAPON ADJUSTMENT", std::nullopt, render::TextDecoration::Underline);
+            rows.emplace_back(text("frikText.weapon.title"), std::nullopt, render::TextDecoration::Underline);
         });
 
         // the footers name the controls each target's handle*Reposition reads; showHideUIElements shows the one that applies
@@ -664,13 +668,13 @@ namespace frik
         _throwableAdjustFooter = createFooter("ThrowableAdjustFooter", [](std::vector<TextRow>& rows) {
             appendAdjustRow(rows, true);
             appendRotationRow(rows, true);
-            rows.emplace_back("TIP: OPEN \"PAUSE\" MENU TO CANCEL THROW");
+            rows.emplace_back(text("frikText.weapon.footer.cancelThrow"));
         });
         // shared by the hands and BetterScopes; the primary hand's grip also turns the stick to pitching the hand
         _simpleAdjustFooter = createFooter("SimpleAdjustFooter", [this](std::vector<TextRow>& rows) {
             appendAdjustRow(rows, false);
             if (_repositionTarget == RepositionTarget::PrimaryHand) {
-                rows.push_back({ .spans = { { .text = "+PITCH: " } } });
+                rows.push_back({ .spans = { { .text = text("frikText.footer.pitch") + " " } } });
                 appendBindingPrompt(rows.back().spans,
                     { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
                     CONFIG_FOOTER_PROMPT_STYLE);

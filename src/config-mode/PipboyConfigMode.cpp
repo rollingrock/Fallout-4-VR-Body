@@ -4,6 +4,7 @@
 #include "ConfigUIStyle.h"
 #include "FRIK.h"
 #include "core/common/MatrixUtils.h"
+#include "core/common/Texts.h"
 #include "core/game/GameUtils.h"
 #include "core/perf/Perf.h"
 #include "skeleton/Skeleton.h"
@@ -208,14 +209,14 @@ namespace frik
         switch (_adjustTarget) {
         case PipboyAdjustTarget::ScreenAdjust:
             g_config.savePipboyOffset(game::getVRPlayerNodes()->screenNode->local);
-            game::showNotification("Saved Pipboy screen position");
+            game::showNotification(text("frikText.notify.pipboy.savedScreen"));
             return true;
         case PipboyAdjustTarget::ModelScale:
             // 3rd person Pipboy is null for Fallout London as there is no Pipboy on the arm
             if (const auto pipboyModel = getPipboyModelNode()) {
                 g_config.savePipboyScale(pipboyModel->local.scale);
             }
-            game::showNotification("Saved Pipboy model scale");
+            game::showNotification(text("frikText.notify.pipboy.savedScale"));
             return true;
         case PipboyAdjustTarget::None:
             return false;
@@ -231,11 +232,11 @@ namespace frik
     {
         switch (_adjustTarget) {
         case PipboyAdjustTarget::ScreenAdjust:
-            game::showNotification("Reset Pipboy screen position to default");
+            game::showNotification(text("frikText.notify.pipboy.resetScreen"));
             game::getVRPlayerNodes()->screenNode->local = g_config.getDefaultPipboyOffset();
             break;
         case PipboyAdjustTarget::ModelScale:
-            game::showNotification("Reset Pipboy model scale to default");
+            game::showNotification(text("frikText.notify.pipboy.resetScale"));
             if (const auto pipboyModel = getPipboyModelNode()) {
                 setModelScale(pipboyModel, 1.0f);
             }
@@ -252,7 +253,7 @@ namespace frik
     {
         g_config.togglePipBoyOpenWhenLookAt();
         if (on) {
-            game::showNotification(std::format("Pipboy will open automatically after looking at it for {:.1f} seconds", g_config.pipBoyOnDelay / 1000.f));
+            game::showNotification(formatText("frikText.notify.pipboy.openLookAt", std::format("{:.1f}", g_config.pipBoyOnDelay / 1000.f)));
         }
     }
 
@@ -263,7 +264,7 @@ namespace frik
     {
         g_config.togglePipBoyCloseWhenLookAway();
         if (on) {
-            game::showNotification(std::format("Pipboy will close automatically after looking away for {:.1f} seconds", g_config.pipBoyOffDelay / 1000.f));
+            game::showNotification(formatText("frikText.notify.pipboy.closeLookAway", std::format("{:.1f}", g_config.pipBoyOffDelay / 1000.f)));
         }
     }
 
@@ -273,9 +274,9 @@ namespace frik
     void PipboyConfigMode::onDampenScreenModeChanged()
     {
         if (g_config.dampenPipboyScreenMode == DampenPipboyScreenMode::Movement) {
-            game::showNotification("Dampen Pipboy screen by smoothing the movement");
+            game::showNotification(text("frikText.notify.pipboy.dampenSmooth"));
         } else if (g_config.dampenPipboyScreenMode == DampenPipboyScreenMode::HoldInPlace) {
-            game::showNotification("Dampen Pipboy screen by holding it in place where opened.\nHold Pipboy hand grip to move the screen with the arm.");
+            game::showNotification(text("frikText.notify.pipboy.dampenHold"));
         }
     }
 
@@ -293,28 +294,28 @@ namespace frik
 
         switch (_adjustTarget) {
         case PipboyAdjustTarget::None:
-            rows.emplace_back("SELECT ADJUST SCREEN");
-            rows.emplace_back("OR SCALE MODEL TO BEGIN");
+            rows.emplace_back(text("frikText.pipboy.footer.none1"));
+            rows.emplace_back(text("frikText.pipboy.footer.none2"));
             break;
         case PipboyAdjustTarget::ScreenAdjust:
-            rows.push_back({ .spans = { { .text = "ADJUST:  " } } });
+            rows.push_back({ .spans = { { .text = text("frikText.footer.adjust") + "  " } } });
             appendBindingPrompt(rows.back().spans, { stick(input::Hand::Primary, input::Direction::Any) }, CONFIG_FOOTER_PROMPT_STYLE);
             rows.back().spans.push_back({ .text = " / " });
             appendBindingPrompt(rows.back().spans, { stick(input::Hand::Offhand, input::Direction::Any) }, CONFIG_FOOTER_PROMPT_STYLE);
-            rows.push_back({ .spans = { { .text = "+ROTATION: " } } });
+            rows.push_back({ .spans = { { .text = text("frikText.footer.rotation") + " " } } });
             appendBindingPrompt(rows.back().spans,
                 { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
                 CONFIG_FOOTER_PROMPT_STYLE);
-            rows.back().spans.push_back({ .text = "  +SCALE: " });
+            rows.back().spans.push_back({ .text = "  " + text("frikText.footer.scale") + " " });
             appendBindingPrompt(rows.back().spans,
                 { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_A },
                 CONFIG_FOOTER_PROMPT_STYLE);
             break;
         case PipboyAdjustTarget::ModelScale:
-            rows.push_back({ .spans = { { .text = "ADJUST:  " } } });
+            rows.push_back({ .spans = { { .text = text("frikText.footer.adjust") + "  " } } });
             appendBindingPrompt(rows.back().spans, { stick(input::Hand::Primary, input::Direction::UpDown) }, CONFIG_FOOTER_PROMPT_STYLE);
             if (g_config.isEditingForModsConfig()) {
-                rows.emplace_back("CHANGES GO TO MODS CONFIG: SAVE THERE");
+                rows.emplace_back(text("frikText.footer.modsConfigSave"));
             }
             break;
         }
@@ -338,17 +339,17 @@ namespace frik
         // Row of mutually-exclusive adjustment-mode toggles; the selected one drives the thumbstick in handleAdjustment().
         // Screen move/rotate/scale are all done from the single "Adjust Screen" mode via stick + button combinations.
         _adjustScreenBtn = std::make_shared<UIToggleButtonPanel>("AdjustScreen");
-        _adjustScreenBtn->setTopText("ADJUST");
+        _adjustScreenBtn->setTopText(text("frikText.pipboy.adjustScreen.top"));
         _adjustScreenBtn->setImage("vrui\\pipboy\\adjust-screen.dds");
-        _adjustScreenBtn->setBottomText("SCREEN");
+        _adjustScreenBtn->setBottomText(text("frikText.pipboy.adjustScreen.bottom"));
         _adjustScreenBtn->setOnToggleHandler([this](UIToggleButtonPanel*, const bool on) {
             _adjustTarget = on ? PipboyAdjustTarget::ScreenAdjust : PipboyAdjustTarget::None;
         });
 
         const auto scaleModelBtn = std::make_shared<UIToggleButtonPanel>("ScaleModel");
-        scaleModelBtn->setTopText("SCALE");
+        scaleModelBtn->setTopText(text("frikText.pipboy.scaleModel.top"));
         scaleModelBtn->setImage("vrui\\pipboy\\scale-model.dds");
-        scaleModelBtn->setBottomText("MODEL");
+        scaleModelBtn->setBottomText(text("frikText.pipboy.scaleModel.bottom"));
         scaleModelBtn->setOnToggleHandler([this](UIToggleButtonPanel*, const bool on) {
             _adjustTarget = on ? PipboyAdjustTarget::ModelScale : PipboyAdjustTarget::None;
         });
@@ -361,9 +362,9 @@ namespace frik
         scaleModelBtn->setUnToggleAllowed(true);
 
         _swapModelBtn = std::make_shared<UIButtonPanel>("SwapModel");
-        _swapModelBtn->setTopText("SWAP");
+        _swapModelBtn->setTopText(text("frikText.pipboy.swapModel.top"));
         _swapModelBtn->setImage("vrui\\pipboy\\swap-model.dds");
-        _swapModelBtn->setBottomText("MODEL");
+        _swapModelBtn->setBottomText(text("frikText.pipboy.swapModel.bottom"));
         _swapModelBtn->setOnPressHandler([this](UIButtonPanel*) {
             if (!g_config.isFalloutLondonVR) {
                 g_frik.swapPipboyModel();
@@ -378,7 +379,7 @@ namespace frik
         _notOnWristMsg->setStyle(F4CF_PANEL_STYLE);
         _notOnWristMsg->setTextHeight(0.2f);
         _notOnWristMsg->setContent([](std::vector<TextRow>& rows) {
-            rows.emplace_back("ENABLE PIPBOY ON-WRIST FOR FULL EXPERIENCE");
+            rows.emplace_back(text("frikText.pipboy.notOnWrist"));
         });
         _notOnWristMsg->setVisibility(false);
 
@@ -390,31 +391,31 @@ namespace frik
 
         // Row of independent toggles.
         const auto glanceBtn = std::make_shared<UIToggleButtonPanel>("OpenWhenLookAt");
-        glanceBtn->setTopText("OPEN");
+        glanceBtn->setTopText(text("frikText.pipboy.openLookAt.top"));
         glanceBtn->setImage("vrui\\pipboy\\open-look-at.dds");
-        glanceBtn->setBottomText("LOOK AT");
+        glanceBtn->setBottomText(text("frikText.pipboy.openLookAt.bottom"));
         glanceBtn->setToggleState(g_config.pipboyOpenWhenLookAt);
         glanceBtn->setOnToggleHandler([](UIToggleButtonPanel*, const bool on) {
             onOpenWhenLookAtToggled(on);
         });
 
         const auto closeLookAwayBtn = std::make_shared<UIToggleButtonPanel>("CloseWhenLookAway");
-        closeLookAwayBtn->setTopText("CLOSE");
+        closeLookAwayBtn->setTopText(text("frikText.pipboy.closeLookAway.top"));
         closeLookAwayBtn->setImage("vrui\\pipboy\\close-look-away.dds");
-        closeLookAwayBtn->setBottomText("LOOK AWAY");
+        closeLookAwayBtn->setBottomText(text("frikText.pipboy.closeLookAway.bottom"));
         closeLookAwayBtn->setToggleState(g_config.pipboyCloseWhenLookAway);
         closeLookAwayBtn->setOnToggleHandler([](UIToggleButtonPanel*, const bool on) {
             onCloseWhenLookAwayToggled(on);
         });
 
         // one icon for every state; the bottom line names the mode
-        const auto dampenState = [](const char* mode) {
-            return UIButtonPanelContent{ .topText = "DAMPEN SCREEN", .bottomText = mode, .image = "vrui\\pipboy\\dampen-screen.dds" };
+        const auto dampenState = [](const std::string_view modeKey) {
+            return UIButtonPanelContent{ .topText = text("frikText.pipboy.dampen.top"), .bottomText = text(modeKey), .image = "vrui\\pipboy\\dampen-screen.dds" };
         };
         const auto dampenBtn = std::make_shared<UIMultiStateToggleButtonPanel<DampenPipboyScreenMode>>("DampenScreen",
-            std::map<DampenPipboyScreenMode, UIButtonPanelContent>{ { DampenPipboyScreenMode::None, dampenState("OFF") },
-                { DampenPipboyScreenMode::Movement, dampenState("SMOOTH") },
-                { DampenPipboyScreenMode::HoldInPlace, dampenState("HOLD") } });
+            std::map<DampenPipboyScreenMode, UIButtonPanelContent>{ { DampenPipboyScreenMode::None, dampenState("frikText.pipboy.dampen.off") },
+                { DampenPipboyScreenMode::Movement, dampenState("frikText.pipboy.dampen.smooth") },
+                { DampenPipboyScreenMode::HoldInPlace, dampenState("frikText.pipboy.dampen.hold") } });
         dampenBtn->setState(g_config.dampenPipboyScreenMode);
         dampenBtn->setOnStateChangedHandler([](UIMultiStateToggleButtonPanel<DampenPipboyScreenMode>*, const DampenPipboyScreenMode) {
             g_config.toggleDampenPipboyScreen();
@@ -430,7 +431,7 @@ namespace frik
         // (toggled each frame in onFrameUpdate); exit is always available.
         _saveBtn = std::make_shared<UIButtonPanel>("Save");
         _saveBtn->setImage("f4cf\\vrui\\save.DDS");
-        _saveBtn->setBottomText("SAVE");
+        _saveBtn->setBottomText(text("frikText.common.save"));
         _saveBtn->setOnPressHandler([this](UIButtonPanel*) {
             saveConfig();
         });
@@ -438,7 +439,7 @@ namespace frik
 
         _resetBtn = std::make_shared<UIButtonPanel>("Reset");
         _resetBtn->setImage("f4cf\\vrui\\reset.DDS");
-        _resetBtn->setBottomText("RESET");
+        _resetBtn->setBottomText(text("frikText.common.reset"));
         _resetBtn->setOnPressHandler([this](UIButtonPanel*) {
             resetConfig();
         });
@@ -446,7 +447,7 @@ namespace frik
 
         const auto exitBtn = std::make_shared<UIButtonPanel>("Exit");
         exitBtn->setImage("f4cf\\vrui\\exit.DDS");
-        exitBtn->setBottomText("EXIT");
+        exitBtn->setBottomText(text("frikText.common.exit"));
         exitBtn->setOnPressHandler([this](UIButtonPanel*) {
             exitPBConfig();
         });
@@ -460,7 +461,7 @@ namespace frik
         header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
         header->setContent([](std::vector<TextRow>& rows) {
-            rows.emplace_back("FRIK: PIPBOY CONFIGURATION", std::nullopt, render::TextDecoration::Underline);
+            rows.emplace_back(text("frikText.pipboy.title"), std::nullopt, render::TextDecoration::Underline);
         });
 
         // One footer whose rows follow the current adjust target. Its rows are only asked for while the UI
