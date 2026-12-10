@@ -65,6 +65,7 @@ See the **[documentation](docs/README.md)** for shortcuts, body and Pip-Boy conf
 - [FAQ and Troubleshooting](docs/faq.md)
 - [In-Game Configuration Guide](docs/in-game-configuration-guide.md)
 - [Weapon Adjustment Guide](docs/weapon-adjustment-guide.md)
+- [Translating FRIK](docs/translating.md)
 - [Screenshots and Videos](docs/screenshots-videos.md)
 - [Changelog](docs/changelog.md)
 - [FRIK API v2 for mod developers](docs/frik-api-v2.md)

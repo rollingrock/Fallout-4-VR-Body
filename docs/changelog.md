@@ -1,6 +1,11 @@
 ## v0.80.4
 
-- Translations: FRIK's in-VR configs, HUD messages and Mods Config FO4 VR page are translatable, and ship in German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Korean and Chinese (Simplified and Traditional), translated by machine. They follow the game's language, or the one picked in Mods Config FO4 VR. To translate FRIK, see [Translating FRIK](translating.md).
+- Translations: FRIK speaks your language. Every text it shows is translatable: the in-VR configs (main, body adjustment, Pip-Boy and weapon adjustment), its HUD messages, and its pages, help lines and quick launch entry in Mods Config FO4 VR. FRIK ships in English, German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Korean and Chinese (Simplified and Traditional); every language but English is a machine translation, and corrections are welcome.
+- Translations: FRIK uses the game's language, or the menu language picked in Mods Config FO4 VR, and switches as soon as it changes there. A text missing from a translation shows in English.
+- Translations: The texts are plain files in `Interface\Translations` (`FRIK_<language>.txt`), so a language can be fixed or added without a new FRIK build. See [Translating FRIK](translating.md).
+- Config menu: Another mod's button in FRIK's main config shows that mod's name, since the config panels can't draw the icon it registers.
+- Dev: Built on FO4-CommonFramework 0.8, now at `external/FO4-CommonFramework`. A build copies `data/mod` and the texts into the mod folder along with the DLL.
+- Dev: Tests check that every text the code and the config spec show is in the English file, that every English text is used, and that each translation has every text with the same placeholders, line breaks and tags. Pre-commit and the CI build check the Mods Config spec against `FRIK.toml`, with its texts resolved.
 
 ## v0.80.2
 
