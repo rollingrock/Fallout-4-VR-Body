@@ -34,4 +34,4 @@ jobs:
 
       # the pre-commit hook's check of the config spec, which the maintenance job skips (.pre-commit-config.yaml)
       - name: Check the config spec
-        run: ./external/FO4-CommonFramework/tools/config-spec-check/ModsConfigSpecCheck.exe data/mod/ModsConfigFO4/Config/FRIK --data data/mod --file config=data/config/FRIK.toml
+        run: cmake -P cmake/check-config-spec.cmake
