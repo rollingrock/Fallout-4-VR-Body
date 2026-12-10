@@ -6,7 +6,7 @@ This file provides guidance to OpenAI Codex when working with code in this repos
 
 FRIK (Fallout 4 VR Body) is a Fallout 4 VR mod that adds full-body IK, weapon repositioning, an in-VR Pipboy, and hand-pose / finger control. It builds as an F4SE plugin DLL (`FRIK.dll`).
 
-The project is built on top of [F4VR-CommonFramework](external/F4VR-CommonFramework/CLAUDE.md), which is included as a git submodule and provides the plugin lifecycle (`ModBase`), config base (`ConfigBase`), VR controller framework (`vrcf`), VR UI widgets (`vrui`), and game/skeleton helpers (`f4vr`, `f4sevr`). Reading the framework's `CLAUDE.md` is the fastest way to understand the namespaces (`f4cf::`, `f4cf::f4vr`, `f4cf::vrcf`, `f4cf::vrui`, `f4cf::common`) and the `ModBase` lifecycle hooks.
+The project is built on top of [FO4-CommonFramework](external/FO4-CommonFramework/CLAUDE.md), which is included as a git submodule and provides the plugin lifecycle (`ModBase`), config base (`ConfigBase`), VR controller framework (`vrcf`), VR UI widgets (`vrui`), and game/skeleton helpers (`f4vr`, `f4sevr`). Reading the framework's `CLAUDE.md` is the fastest way to understand the namespaces (`f4cf::`, `f4cf::game`, `f4cf::input`, `f4cf::vrui`, `f4cf::common`) and the `ModBase` lifecycle hooks.
 
 ## Build
 
@@ -21,9 +21,9 @@ The project is built on top of [F4VR-CommonFramework](external/F4VR-CommonFramew
 cmake --preset default        # uses vs2026 by default
 ```
 For local development, copy `CMakeUserPresets.json.template` → `CMakeUserPresets.json` and set:
-- `POST_BUILD_COPY_PLUGIN: true` and `COPY_PLUGIN_BASE_PATH` to your MO2 mod folder(s) (semicolon-separated for multiple) — this auto-copies `FRIK.dll` + `.pdb` to `<path>/F4SE/Plugins/` after every build.
-- `COPY_PLUGIN_CONFIGURATIONS` to limit that copy to some build configurations: `all` (default) or a `;` list such as `Release` or `Debug;RelWithDebInfo` (case-insensitive, unknown names fail at configure). Resolved per configuration with `$<CONFIG:...>` in `CMakeLists.txt`, so it holds for build presets, `cmake --build` and the VS IDE alike. Set it to `Release;Tracy` to keep a debugging build from landing on a test rig.
-- `F4VR_COMMON_FRAMEWORK_PATH` to point to a sibling checkout of F4VR-CommonFramework if you want to develop against it instead of the submodule.
+- `POST_BUILD_COPY_PLUGIN: true` and `COPY_PLUGIN_BASE_PATH` to your MO2 mod folder(s) (semicolon-separated for multiple) — this auto-copies `FRIK.dll` + `.pdb` to `<path>/F4SE/Plugins/` after every build, and `data/mod`'s changed files to `<path>/` on every build, even when the DLL is up to date (the framework's `f4cf_copy_to_game`).
+- `COPY_PLUGIN_CONFIGURATIONS` to limit that copy to some build configurations: `all` (default) or a `;` list such as `Release` or `Debug;RelWithDebInfo` (case-insensitive, unknown names fail at configure). Resolved per configuration with `$<CONFIG:...>` in the framework's `cmake/copy-to-game.cmake`, so it holds for build presets, `cmake --build` and the VS IDE alike. Set it to `Release;Tracy` to keep a debugging build from landing on a test rig.
+- `F4VR_COMMON_FRAMEWORK_PATH` to point to a sibling checkout of FO4-CommonFramework if you want to develop against it instead of the submodule.
 
 **Build (and ALWAYS check the output before reporting done):**
 ```
@@ -31,7 +31,7 @@ cmake --build build --config Release 2>&1 | tee build_output.txt
 ```
 Then read `build_output.txt`. The solution is multi-config, so without `--config Release` you get a Debug build, which is copied to the mod folder only if `COPY_PLUGIN_CONFIGURATIONS` includes Debug. A normal build does not package: build the `package_mod` target (`cmake --build build --config Release --target package_mod`, or a build preset with `"targets": ["package_mod"]`) to build the plugin if needed and write a versioned `.7z` to `build/package/`. A non-Release package has the configuration in its file name.
 
-The `Tracy` configuration (build preset `tracy`, or `custom-tracy` from the user template) is the Release build plus the Tracy profiler client, copied to the mod folder like any other build. The framework adds it; anything `CMakeLists.txt` gives Release only it gives `$<CONFIG:Release,Tracy>`. See the framework's [perf README](external/F4VR-CommonFramework/src/perf/README.md#tracy).
+The `Tracy` configuration (build preset `tracy`, or `custom-tracy` from the user template) is the Release build plus the Tracy profiler client, copied to the mod folder like any other build. The framework adds it; anything `CMakeLists.txt` gives Release only it gives `$<CONFIG:Release,Tracy>`. See the framework's [perf README](external/FO4-CommonFramework/src/core/perf/README.md#tracy).
 
 **Tests:** `ctest --test-dir build -C Release` after a build runs the Catch2 unit tests for pure logic with no game dependency: FRIK's own in [tests/](tests/) and the framework's in its `tests/`, which FRIK turns on (`F4CF_BUILD_TESTS`) so a normal build builds both. `-DFRIK_BUILD_TESTS=OFF` drops both. A test of framework code belongs in the framework.
 
@@ -56,7 +56,7 @@ The `Tracy` configuration (build preset `tracy`, or `custom-tracy` from the user
 4. `PlayerControlsHandler::onFrameUpdate` — enable/disable player movement based on UI state
 5. `WeaponPositionAdjuster::onFrameUpdate` — weapon offsets, offhand grip, reposition mode
 6. `Pipboy::onFrameUpdate` — wrist Pipboy logic, finger interaction, flashlight
-7. `vrui::g_uiManager->onFrameUpdate` — VR UI widgets (driven by `FrameUpdateContext` adapter that exposes the offhand index-finger tip and hand-pointing pose)
+7. `vrui::uiManager().onFrameUpdate` — VR UI widgets (driven by `FrameUpdateContext` adapter that exposes the offhand index-finger tip and hand-pointing pose)
 8. `MainConfigMode` + `PipboyConfigMode` — config UI rendering
 9. `updateWorldFinal` — three engine-level scene-graph updates (`BSFadeNode_MergeWorldBounds`, `BSFlattenedBoneTree_UpdateBoneArray`, `BSFadeNode_UpdateGeomArray`) needed for cull geometry, finger position, and Pipboy interaction to work correctly
 
@@ -64,7 +64,7 @@ The `Tracy` configuration (build preset `tracy`, or `custom-tracy` from the user
 
 **Frame phases.** External mods run at fixed points of this sequence through `FramePhase` callbacks (`src/FramePhaseRegistry.h`, registry `g_framePhases` in `ApiCore.cpp`, invoked via `api::core::invokeFramePhase`): `NativeGraphOutput` fires from the detour at 0xF2F0A0 (`GameHooks.cpp`, earlier in the game frame), `BodyPlaced`/`LegsSolved`/`BeforeArmSolve`/`AfterArmSolve`/`AfterHandPose` from `Skeleton::onFrameUpdate`, `AfterWeaponPosition`/`BeforeWorldFinal`/`AfterWorldFinal` from `FRIK::onFrameUpdateInner`, and `FrameBegin`/`FrameEnd` from `FRIK::onFrameUpdate` around it, every frame, with or without a skeleton. Tracked hands are refreshed (`updateHandTarget`) before `BeforeArmSolve`, so a hand transform published there is solved in the same frame. `broadcastScopeEvents` runs before step 1. Each callback is timed as a perf site labelled `Phase:tag` (`AfterArmSolve:ROCK`), under the site open when its phase runs.
 
-**Timing.** Every step of the frame is an [`f4cf::perf`](external/F4VR-CommonFramework/src/perf/README.md) site, nested by where it runs. Read them with the devbench `frik` tool's `perf` action (`format: "text"` for a table), or without devbench through `[Debug] aDumpDataOnce`: `perf_reset` starts a window, `perf` logs the table to `FRIK.log`. Give new per-frame code `F4CF_PERF_FUNCTION()` or `F4CF_PERF_SCOPE("label")`. Code the engine calls outside FRIK's frame shows as a root of its own on the game thread: the `NativeGraphOutput` phase, and `Skeleton::repairEngineArmPlacementForCarry` (twice a frame while a left carry needs it). `hookUpdate1stPersonArm` itself has no site, since it has to stay a tail call. In the `Tracy` build every site is also a Tracy zone, so the Tracy viewer shows the same steps on a timeline, frame by frame and thread by thread, with FRIK's devbench events as messages.
+**Timing.** Every step of the frame is an [`f4cf::perf`](external/FO4-CommonFramework/src/core/perf/README.md) site, nested by where it runs. Read them with the devbench `frik` tool's `perf` action (`format: "text"` for a table), or without devbench through `[Debug] aDumpDataOnce`: `perf_reset` starts a window, `perf` logs the table to `FRIK.log`. Give new per-frame code `F4CF_PERF_FUNCTION()` or `F4CF_PERF_SCOPE("label")`. Code the engine calls outside FRIK's frame shows as a root of its own on the game thread: the `NativeGraphOutput` phase, and `Skeleton::repairEngineArmPlacementForCarry` (twice a frame while a left carry needs it). `hookUpdate1stPersonArm` itself has no site, since it has to stay a tail call. In the `Tracy` build every site is also a Tracy zone, so the Tracy viewer shows the same steps on a timeline, frame by frame and thread by thread, with FRIK's devbench events as messages.
 
 ### Subsystem map
 
@@ -121,7 +121,7 @@ For mods that want a button in FRIK's main config menu: they call `registerOpenM
 ## Conventions
 
 - **Build verification:** Always build via `cmake --build build 2>&1 | tee build_output.txt` and read `build_output.txt` before reporting a change as done. Don't skip this step.
-- **Float comparisons:** Use `common::fEqual()` (from `F4VR-CommonFramework`'s `common/CommonUtils.h`) instead of `==` / `!= 0.0f` against floats.
+- **Float comparisons:** Use `common::fEqual()` (from `FO4-CommonFramework`'s `core/common/CommonUtils.h`) instead of `==` / `!= 0.0f` against floats.
 - **Code style:** clang-format enforced (LLVM-based, 180-col, 4-space indent, CRLF, pointer-left, namespace indentation). C++23, MSVC `/W4 /WX` (linker), `_UNICODE`, `/permissive-`, all common `/Zc:` conformance flags.
 - **PCH:** [src/PCH.h](src/PCH.h) is precompiled — `F4SE/F4SE.h`, `RE/Fallout.h`, `REL/Relocation.h`, `Logger.h`, `Version.h`, and `using namespace f4cf` are implicit in every TU.
 - **Logging:** Use `logger::trace/debug/info/warn/error` (spdlog wrappers). `logger::sample(ms, ...)` rate-limits noisy logs to once per `ms`.

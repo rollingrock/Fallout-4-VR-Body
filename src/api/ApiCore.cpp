@@ -11,9 +11,9 @@
 #include "FRIK.h"
 #include "ScopeAuthority.h"
 #include "TagBlockSet.h"
-#include "common/CommonUtils.h"
-#include "f4vr/F4VRSkelly.h"
-#include "f4vr/F4VRUtils.h"
+#include "core/common/CommonUtils.h"
+#include "core/game/GameUtils.h"
+#include "vr/game/Skelly.h"
 
 using namespace frik::skeleton::data;
 
@@ -152,7 +152,7 @@ namespace frik::api::core
             return false;
         }
         if (!g_scopeAuthority.setLookingThroughScope(*normalizedTag, lookingThrough)) {
-            logger::sample("setLookingThroughScope REJECTED tag:'{}' - not a provider with PublishesLookingThrough", *normalizedTag);
+            logger::sampleInfo("setLookingThroughScope REJECTED tag:'{}' - not a provider with PublishesLookingThrough", *normalizedTag);
             return false;
         }
         return true;
@@ -181,22 +181,22 @@ namespace frik::api::core
                 priority);
             return true;
         case FramePhaseRegistry::Result::BadTag:
-            logger::sample("registerFrameCallback REJECTED - tag is null or blank");
+            logger::sampleInfo("registerFrameCallback REJECTED - tag is null or blank");
             return false;
         case FramePhaseRegistry::Result::NullCallback:
-            logger::sample("registerFrameCallback REJECTED tag:'{}' - callback is null", *normalizedTag);
+            logger::sampleInfo("registerFrameCallback REJECTED tag:'{}' - callback is null", *normalizedTag);
             return false;
         case FramePhaseRegistry::Result::BadPhase:
-            logger::sample("registerFrameCallback REJECTED tag:'{}' - unknown phase {}", *normalizedTag, phase);
+            logger::sampleInfo("registerFrameCallback REJECTED tag:'{}' - unknown phase {}", *normalizedTag, phase);
             return false;
         case FramePhaseRegistry::Result::NegativePriority:
-            logger::sample("registerFrameCallback REJECTED tag:'{}' - priority {} is negative", *normalizedTag, priority);
+            logger::sampleInfo("registerFrameCallback REJECTED tag:'{}' - priority {} is negative", *normalizedTag, priority);
             return false;
         case FramePhaseRegistry::Result::Full:
-            logger::sample("registerFrameCallback REJECTED tag:'{}' - registry is full at {} callbacks", *normalizedTag, FramePhaseRegistry::CAPACITY);
+            logger::sampleInfo("registerFrameCallback REJECTED tag:'{}' - registry is full at {} callbacks", *normalizedTag, FramePhaseRegistry::CAPACITY);
             return false;
         case FramePhaseRegistry::Result::Reentrant:
-            logger::sample("registerFrameCallback REJECTED tag:'{}' - called from inside a frame callback", normalizedTag.value_or("?"));
+            logger::sampleInfo("registerFrameCallback REJECTED tag:'{}' - called from inside a frame callback", normalizedTag.value_or("?"));
             return false;
         }
         return false;
@@ -209,12 +209,12 @@ namespace frik::api::core
     {
         const auto normalizedTag = normalizeTag(tag);
         if (!normalizedTag) {
-            logger::sample("unregisterFrameCallback REJECTED - tag is null or blank");
+            logger::sampleInfo("unregisterFrameCallback REJECTED - tag is null or blank");
             return false;
         }
         std::size_t removed = 0;
         if (!g_framePhases.remove(*normalizedTag, &removed)) {
-            logger::sample("unregisterFrameCallback REJECTED tag:'{}' - called from inside a frame callback", *normalizedTag);
+            logger::sampleInfo("unregisterFrameCallback REJECTED tag:'{}' - called from inside a frame callback", *normalizedTag);
             return false;
         }
         if (removed > 0) {
@@ -289,14 +289,14 @@ namespace frik::api::core
     bool setOffHandGripping(const std::string_view tag, const bool active, const bool supportIsLeft, const RE::NiTransform* supportWorld)
     {
         if (!g_frik.getSkeleton()) {
-            logger::sample("setOffHandGripping REJECTED tag:'{}' - skeleton not ready", tag);
+            logger::sampleInfo("setOffHandGripping REJECTED tag:'{}' - skeleton not ready", tag);
             return false;
         }
         if (!g_externalAuthority.setOffHandGrip(tag, active, supportIsLeft, supportWorld)) {
-            logger::sample("setOffHandGripping REJECTED tag:'{}' - empty tag or non-finite support transform", tag);
+            logger::sampleInfo("setOffHandGripping REJECTED tag:'{}' - empty tag or non-finite support transform", tag);
             return false;
         }
-        logger::sample(1000, "setOffHandGripping tag:'{}' active:{} support:{}", tag, active, supportIsLeft ? "left" : "right");
+        logger::sampleInfo(1000, "setOffHandGripping tag:'{}' active:{} support:{}", tag, active, supportIsLeft ? "left" : "right");
         return true;
     }
 
@@ -307,7 +307,7 @@ namespace frik::api::core
     bool setWeaponNodeParentHand(const std::string_view tag, const bool isLeft)
     {
         if (!g_externalAuthority.setWeaponNodeParentHand(tag, isLeft)) {
-            logger::sample("setWeaponNodeParentHand REJECTED - tag is null or blank");
+            logger::sampleInfo("setWeaponNodeParentHand REJECTED - tag is null or blank");
             return false;
         }
         logger::info("setWeaponNodeParentHand tag:'{}' hand:{}", tag, isLeft ? "left" : "right");
@@ -318,7 +318,7 @@ namespace frik::api::core
     {
         const auto normalizedTag = normalizeTag(tag);
         if (!normalizedTag || !g_externalAuthority.clearWeaponNodeParentHand(*normalizedTag)) {
-            logger::sample("clearWeaponNodeParentHand REJECTED - tag is null or blank");
+            logger::sampleInfo("clearWeaponNodeParentHand REJECTED - tag is null or blank");
             return false;
         }
         logger::info("clearWeaponNodeParentHand tag:'{}'", *normalizedTag);
@@ -491,7 +491,7 @@ namespace frik::api::core
         if (!section || !key || !value) {
             return false;
         }
-        logger::sample("setConfigValueOverride caller:'{}' {}.{} = '{}'", caller ? caller : "?", section, key, value);
+        logger::sampleInfo("setConfigValueOverride caller:'{}' {}.{} = '{}'", caller ? caller : "?", section, key, value);
         return g_config.setConfigOverride(caller && *caller ? caller : "FRIKApi", section, key, value).has_value();
     }
 
@@ -503,7 +503,7 @@ namespace frik::api::core
         if (!section || !key) {
             return false;
         }
-        logger::sample("clearConfigValueOverride caller:'{}' {}.{}", caller ? caller : "?", section, key);
+        logger::sampleInfo("clearConfigValueOverride caller:'{}' {}.{}", caller ? caller : "?", section, key);
         return g_config.clearConfigOverride(caller && *caller ? caller : "FRIKApi", section, key);
     }
 
@@ -545,7 +545,7 @@ namespace frik::api::core
 
     RE::NiPoint3 getIndexFingerTipPosition(const Hand hand)
     {
-        return f4vr::Skelly::getIndexFingerTipWorldPosition(static_cast<vrcf::Hand>(hand));
+        return game::Skelly::getIndexFingerTipWorldPosition(static_cast<input::Hand>(hand));
     }
 
     HandPoseOverrideTagState getHandPoseSetTagState(const std::string_view tag, const bool isLeft)
@@ -579,14 +579,14 @@ namespace frik::api::core
         // back a bare false that a client cannot tell apart. Sampled rather than logged outright
         // because a client that registers too early typically retries every frame.
         if (!g_frik.isSkeletonReady()) {
-            logger::sample("setHandWorldTransform REJECTED tag:'{}' - skeleton not ready, publish after kSkeletonReady", tag);
+            logger::sampleInfo("setHandWorldTransform REJECTED tag:'{}' - skeleton not ready, publish after kSkeletonReady", tag);
             return false;
         }
 
         // Tag and priority were validated by the version shim, so a refusal here is the transform.
         bool inserted = false;
         if (!g_externalAuthority.setHandWorldTransform(tag, isLeft, worldTransform, priority, &inserted)) {
-            logger::sample("setHandWorldTransform REJECTED tag:'{}' - world transform is not finite", tag);
+            logger::sampleInfo("setHandWorldTransform REJECTED tag:'{}' - world transform is not finite", tag);
             return false;
         }
 
@@ -620,7 +620,7 @@ namespace frik::api::core
         const std::uint16_t enabledMask, const int priority)
     {
         if (!HandPose::setHandPoseOverrideLocalTransforms(isLeft, tag, localTransforms, enabledMask, priority)) {
-            logger::sample("setHandPoseCustomLocalTransforms REJECTED tag:'{}' - tag holds no pose override, set one with a setHandPose* call first", tag);
+            logger::sampleInfo("setHandPoseCustomLocalTransforms REJECTED tag:'{}' - tag holds no pose override, set one with a setHandPose* call first", tag);
             return false;
         }
         return true;

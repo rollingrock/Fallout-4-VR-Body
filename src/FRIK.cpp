@@ -8,20 +8,21 @@
 #include "api/FRIKApiV2.h"
 #include "api/RecoilControllerRuntime.h"
 #include "config-mode/PipboyConfigMode.h"
-#include "devbench/DevBench.h"
+#include "core/devbench/DevBench.h"
+#include "core/game/DebugDump.h"
+#include "core/game/GameUtils.h"
+#include "core/modsconfig/ModsConfigFO4Api.h"
+#include "core/perf/Perf.h"
 #include "devbench/FrikDevBench.h"
-#include "f4vr/DebugDump.h"
-#include "f4vr/F4VRSkelly.h"
-#include "f4vr/F4VRUtils.h"
-#include "modsconfig/ModsConfigFO4Api.h"
-#include "perf/Perf.h"
 #include "pipboy/Pipboy.h"
 #include "skeleton/HandPose.h"
 #include "skeleton/Skeleton.h"
 #include "smooth-movement/SmoothMovementVR.h"
 #include "utils.h"
-#include "vrcf/VRControllersManager.h"
-#include "vrui/UIManager.h"
+#include "vr/game/Skelly.h"
+#include "vr/game/VRPlayerNodes.h"
+#include "vr/input/VRControllersManager.h"
+#include "vr/vrui/UIManager.h"
 
 using namespace common;
 
@@ -32,13 +33,13 @@ extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Query(const F4SE::QueryInterface* a
         return false;
     }
 
-    return g_mod->onF4SEPluginQuery(a_skse, a_info);
+    return ModBase::get().onF4SEPluginQuery(a_skse, a_info);
 }
 
 // This is the entry point to the mod.
 extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* a_f4se)
 {
-    return g_mod->onF4SEPluginLoad(a_f4se);
+    return ModBase::get().onF4SEPluginLoad(a_f4se);
 }
 
 namespace frik
@@ -184,7 +185,7 @@ namespace frik
         initForFalloutLondonVR();
 
         // FRIK poses the hands itself, where the framework would point a hand through FRIK's own API
-        vrui::g_uiManager->setHandPointingHandler([](const bool primaryHand, const bool toPoint) {
+        vrui::uiManager().setHandPointingHandler([](const bool primaryHand, const bool toPoint) {
             HandPose::setForceHandPointingPose(primaryHand, toPoint);
         });
 
@@ -296,9 +297,9 @@ namespace frik
 
         if (_skelly) {
             if (!isRootNodeValid()) {
-                logger::warn("Root node released, reset skelly... PowerArmorChange?({})", _inPowerArmor != f4vr::isInPowerArmor());
+                logger::warn("Root node released, reset skelly... PowerArmorChange?({})", _inPowerArmor != game::isInPowerArmor());
                 releaseSkeleton();
-            } else if (_inPowerArmor != f4vr::isInPowerArmor()) {
+            } else if (_inPowerArmor != game::isInPowerArmor()) {
                 if (++_powerArmorChangeFrames >= kPowerArmorChangeConfirmFrames) {
                     logger::info("Power Armor state changed for {} frames, reset skeleton...", _powerArmorChangeFrames);
                     releaseSkeleton();
@@ -354,7 +355,7 @@ namespace frik
         _pipboy->onFrameUpdate();
 
         // run here, in place of the framework's own call after this update, so the UI is laid out before the config modes and the final world update
-        vrui::g_uiManager->onFrameUpdate();
+        vrui::uiManager().onFrameUpdate();
 
         _mainConfigMode.onFrameUpdate();
 
@@ -392,25 +393,25 @@ namespace frik
     {
         F4CF_PERF_FUNCTION();
 
-        _inPowerArmor = f4vr::isInPowerArmor();
+        _inPowerArmor = game::isInPowerArmor();
         _powerArmorChangeFrames = 0;
         _skeletonInitDelayFrames = 0;
         ++_skeletonGeneration;
 
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         logger::info("Initialize Skeleton ({}) ; Nodes: Player={}, Data={}, Root={}, Skeleton={}, Common={}",
             _inPowerArmor ? "PowerArmor" : "Regular",
             static_cast<const void*>(player),
             static_cast<const void*>(player->loadedData),
             static_cast<const void*>(player->loadedData->data3D.get()),
-            static_cast<const void*>(f4vr::getRootNode()),
-            static_cast<const void*>(f4vr::getCommonNode()));
+            static_cast<const void*>(game::getRootNode()),
+            static_cast<const void*>(game::getCommonNode()));
 
         // init skeleton
-        _workingRootNode = f4vr::getRootNode();
+        _workingRootNode = game::getRootNode();
         _skeletonReadyPublished = false;
 
-        auto skelly = Skeleton::create(f4vr::getRootNode(), _inPowerArmor);
+        auto skelly = Skeleton::create(game::getRootNode(), _inPowerArmor);
         if (!skelly) {
             logger::warn("Skeleton initialization failed after readiness checks; retrying later.");
             _workingRootNode = nullptr;
@@ -432,7 +433,7 @@ namespace frik
      */
     bool FRIK::isGameReadyForSkeletonInitialization()
     {
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         if (!player) {
             return false;
         }
@@ -443,16 +444,16 @@ namespace frik
         }
 
         const auto playerRootNode = playerData->data3D.get();
-        const auto rootNode = f4vr::getRootNode();
-        const auto worldRootNode = f4vr::getWorldRootNode();
-        const auto commonNode = f4vr::getCommonNode();
-        const auto playerNodes = f4vr::getVRPlayerNodes();
+        const auto rootNode = game::getRootNode();
+        const auto worldRootNode = game::getWorldRootNode();
+        const auto commonNode = game::getCommonNode();
+        const auto playerNodes = game::getVRPlayerNodes();
         const auto flattenedTree = RE::PlayerCharacter::GetSingleton()->GetBoneTree();
-        const auto firstPersonSkeleton = f4vr::getFirstPersonSkeleton();
+        const auto firstPersonSkeleton = game::getFirstPersonSkeleton();
         const auto rightHand = firstPersonSkeleton ? RE::NiNodeUtils::FindNode(firstPersonSkeleton, "RArm_Hand") : nullptr;
         const auto leftHand = firstPersonSkeleton ? RE::NiNodeUtils::FindNode(firstPersonSkeleton, "LArm_Hand") : nullptr;
-        const auto weaponNode = f4vr::getWeaponNode();
-        const auto camera = f4vr::getPlayerCamera();
+        const auto weaponNode = game::getWeaponNode();
+        const auto camera = game::getPlayerCamera();
         const auto cameraRoot = camera && camera->cameraRoot ? camera->cameraRoot.get() : nullptr;
 
         if (!playerRootNode || !rootNode || !worldRootNode) {
@@ -492,7 +493,7 @@ namespace frik
         if (!_workingRootNode) {
             return false;
         }
-        if (_workingRootNode != f4vr::getRootNode()) {
+        if (_workingRootNode != game::getRootNode()) {
             return false;
         }
         if (_workingRootNode->parent == nullptr) {
@@ -569,10 +570,10 @@ namespace frik
     {
         F4CF_PERF_FUNCTION();
 
-        const auto worldRootNode = f4vr::getWorldRootNode();
+        const auto worldRootNode = game::getWorldRootNode();
         const auto worldRootFadeNode = static_cast<RE::BSFadeNode*>(worldRootNode);
         worldRootFadeNode->MergeWorldBounds();
-        static_cast<RE::BSFlattenedBoneTree*>(f4vr::getRootNode())->UpdateBoneArray();
+        static_cast<RE::BSFlattenedBoneTree*>(game::getRootNode())->UpdateBoneArray();
         // just in case any transforms missed because they are not in the tree do a full flat bone array update
         worldRootFadeNode->UpdateGeomArray(1);
     }
@@ -580,15 +581,15 @@ namespace frik
     void FRIK::configureGameVars()
     {
         if (g_config.setScale) {
-            logger::info("Setting VRScale from:({:.3f}) to:({:.3f})", f4vr::getIniSetting("fVrScale:VR")->GetFloat(), g_config.fVrScale);
-            f4vr::getIniSetting("fVrScale:VR", true)->SetFloat(g_config.fVrScale);
+            logger::info("Setting VRScale from:({:.3f}) to:({:.3f})", game::getIniSetting("fVrScale:VR")->GetFloat(), g_config.fVrScale);
+            game::getIniSetting("fVrScale:VR", true)->SetFloat(g_config.fVrScale);
         } else {
-            logger::info("setScale is off; leaving the game's fVrScale:VR at {:.3f}", f4vr::getIniSetting("fVrScale:VR")->GetFloat());
+            logger::info("setScale is off; leaving the game's fVrScale:VR at {:.3f}", game::getIniSetting("fVrScale:VR")->GetFloat());
         }
 
-        f4vr::getIniSetting("fPipboyMaxScale:VRPipboy", true)->SetFloat(3.0000);
-        f4vr::getIniSetting("fPipboyMinScale:VRPipboy", true)->SetFloat(0.0100f);
-        f4vr::getIniSetting("fVrPowerArmorScaleMultiplier:VR", true)->SetFloat(1.0000);
+        game::getIniSetting("fPipboyMaxScale:VRPipboy", true)->SetFloat(3.0000);
+        game::getIniSetting("fPipboyMinScale:VRPipboy", true)->SetFloat(0.0100f);
+        game::getIniSetting("fVrPowerArmorScaleMultiplier:VR", true)->SetFloat(1.0000);
     }
 
     /**
@@ -729,8 +730,8 @@ namespace frik
         }
         if (g_config.checkDebugDumpDataOnceFor("weapon_muzzle")) {
             if (const auto muzzle = getMuzzleFlashNodes()) {
-                f4vr::DebugDump::printNodes(muzzle->flash3D.get());
-                f4vr::DebugDump::printNodes(muzzle->fireNode.get());
+                game::DebugDump::printNodes(muzzle->flash3D.get());
+                game::DebugDump::printNodes(muzzle->fireNode.get());
             }
         }
     }

@@ -1,7 +1,7 @@
 #include "ConfigUIStyle.h"
 
 #include "Config.h"
-#include "vrui/UITextPanel.h"
+#include "vr/vrui/UITextPanel.h"
 
 using namespace vrui;
 
@@ -68,7 +68,7 @@ namespace frik
     std::shared_ptr<UIContainer> createToggleSelfieMsg(const std::shared_ptr<UIElement>& matchHeightOf)
     {
         const auto label = std::make_shared<UITextPanel>("Label");
-        label->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color, .padding = UIPadding::all(0.0f) });
+        label->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color, .padding = UIPadding::all(0.0f) });
         label->setTextHeight(CONFIG_FOOTER_TEXT_HEIGHT);
         label->setContent([](std::vector<TextRow>& rows) {
             rows.emplace_back("TOGGLE");
@@ -76,14 +76,14 @@ namespace frik
         });
 
         const auto button = std::make_shared<UITextPanel>("Button");
-        button->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color, .padding = UIPadding::all(0.0f) });
+        button->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color, .padding = UIPadding::all(0.0f) });
         button->setTextHeight(CONFIG_FOOTER_TEXT_HEIGHT);
         button->setContent([](std::vector<TextRow>& rows) {
             rows.push_back({});
             appendBindingPrompt(rows.back().spans, g_config.toggleSelfieBinding, CONFIG_FOOTER_PROMPT_STYLE);
         });
 
-        const auto box = std::make_shared<HeightMatchingBox>("SelfieMsg", F4VR_PANEL_STYLE, matchHeightOf);
+        const auto box = std::make_shared<HeightMatchingBox>("SelfieMsg", F4CF_PANEL_STYLE, matchHeightOf);
         box->addElement(label);
         box->addElement(button);
         return box;

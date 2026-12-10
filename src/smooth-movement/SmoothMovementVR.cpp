@@ -2,7 +2,8 @@
 
 #include "Config.h"
 #include "FRIK.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
+#include "vr/game/VRPlayerNodes.h"
 
 using namespace common;
 
@@ -58,7 +59,7 @@ namespace frik
             return;
         }
 
-        const auto playerNodes = f4vr::getVRPlayerNodes();
+        const auto playerNodes = game::getVRPlayerNodes();
         if (!playerNodes || !playerNodes->playerWorldNode) {
             return;
         }
@@ -80,7 +81,7 @@ namespace frik
             return;
         }
 
-        const auto playerNodes = f4vr::getVRPlayerNodes();
+        const auto playerNodes = game::getVRPlayerNodes();
         if (!playerNodes || !playerNodes->playerWorldNode) {
             resetState();
             return;
@@ -95,7 +96,7 @@ namespace frik
 
         if (MatrixUtils::distanceNoSqrt(curPos, _smoothedPos) > kTeleportResetDistanceSquared) {
             // don't smooth if values are way off
-            logger::sample("Values exceed normal; curPos:({:.2f}, {:.2f}, {:.2f}), SmoothPos:({:.2f}, {:.2f}, {:.2f})",
+            logger::sampleInfo("Values exceed normal; curPos:({:.2f}, {:.2f}, {:.2f}), SmoothPos:({:.2f}, {:.2f}, {:.2f})",
                 curPos.x,
                 curPos.y,
                 curPos.z,
@@ -134,7 +135,7 @@ namespace frik
         if (_notMoving && MatrixUtils::distanceNoSqrt2d(newPos.x - curPos.x, newPos.y - curPos.y, _lastAppliedLocalX, _lastAppliedLocalY) > kNotMovingResetDistanceSquared) {
             seedCurrentPosition(curPos);
             playerLocalTransformPos = zeroPoint();
-            logger::sample("Not moving values exceed normal; curPos:({:.2f}, {:.2f}), newPos:({:.2f}, {:.2f}), lastApplied:({:.2f}, {:.2f})",
+            logger::sampleInfo("Not moving values exceed normal; curPos:({:.2f}, {:.2f}), newPos:({:.2f}, {:.2f}), lastApplied:({:.2f}, {:.2f})",
                 curPos.x,
                 curPos.y,
                 newPos.x,
@@ -147,7 +148,7 @@ namespace frik
             _lastAppliedLocalY = playerLocalTransformPos.y;
         }
 
-        // logger::sample("curPos:({:.2f}, {:.2f}, {:.2f}), newPos:({:.2f}, {:.2f}, {:.2f}), appliedPos:({:.2f}, {:.2f}, {:.2f})",
+        // logger::sampleInfo("curPos:({:.2f}, {:.2f}, {:.2f}), newPos:({:.2f}, {:.2f}, {:.2f}), appliedPos:({:.2f}, {:.2f}, {:.2f})",
         // 	curPos.x, curPos.y, curPos.z, newPos.x, newPos.y, newPos.z, playerLocalTransformPos.x, playerLocalTransformPos.y, playerLocalTransformPos.z);
 
         playerLocalTransformPos.z += Skeleton::getAdjustedPlayerHMDOffset();
@@ -163,7 +164,7 @@ namespace frik
         _frameTime = min(0.05f, static_cast<float>(newTime.QuadPart - _prevTime.QuadPart) / static_cast<float>(_hpcFrequency.QuadPart));
         _prevTime = newTime;
 
-        if (g_config.disableInteriorSmoothingHorizontal && f4vr::isInInternalCell()) {
+        if (g_config.disableInteriorSmoothingHorizontal && game::isInInternalCell()) {
             // don't smooth if in interior cell and smoothing is disabled for it
             return curPos;
         }
@@ -181,7 +182,7 @@ namespace frik
         }
 
         // Don't smooth vertical movement if jumping or in air as it will break the jump
-        if (!f4vr::isJumpingOrInAir() && fNotEqual(g_config.dampingMultiplier, 0) && fNotEqual(g_config.smoothingAmount, 0)) {
+        if (!game::isJumpingOrInAir() && fNotEqual(g_config.dampingMultiplier, 0) && fNotEqual(g_config.smoothingAmount, 0)) {
             const float absVal = min(50, max(0.1f, abs(curPos.z - prevPos.z)));
             newPos.z = prevPos.z + _frameTime * ((curPos.z - prevPos.z) /
                                                     (g_config.smoothingAmount * (g_config.dampingMultiplier / absVal) * (_notMoving ? g_config.stoppingMultiplier : 1.0f)));

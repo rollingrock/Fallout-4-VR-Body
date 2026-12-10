@@ -2,7 +2,7 @@
 
 #include <deque>
 
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 namespace frik
 {

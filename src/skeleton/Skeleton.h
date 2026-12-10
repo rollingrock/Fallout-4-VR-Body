@@ -9,7 +9,7 @@
 #include "HandPose.h"
 #include "SelfieHandler.h"
 #include "WeaponHandRecoil.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/game/PlayerNodes.h"
 
 namespace frik
 {

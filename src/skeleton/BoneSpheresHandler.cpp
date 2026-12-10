@@ -3,7 +3,7 @@
 #include <ranges>
 
 #include "FRIK.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 
 using namespace common;
 
@@ -99,12 +99,12 @@ namespace frik
     {
         if (inPlayerTree) {
             // the skeleton FRIK just built first: while power armor is swapped the player's 3D can still hold the outgoing tree
-            if (const auto bone = RE::NiNodeUtils::FindNode(f4vr::getRootNode(), name)) {
+            if (const auto bone = RE::NiNodeUtils::FindNode(game::getRootNode(), name)) {
                 return bone;
             }
-            return RE::NiNodeUtils::FindNode(f4vr::getWorldRootNode(), name);
+            return RE::NiNodeUtils::FindNode(game::getWorldRootNode(), name);
         }
-        auto n = f4vr::getWorldRootNode();
+        auto n = game::getWorldRootNode();
         if (!n) {
             return nullptr;
         }
@@ -140,7 +140,7 @@ namespace frik
             return 0;
         }
 
-        const auto boneNode = RE::NiNodeUtils::FindNode(f4vr::getWorldRootNode(), bone.c_str());
+        const auto boneNode = RE::NiNodeUtils::FindNode(game::getWorldRootNode(), bone.c_str());
         if (!boneNode) {
             logger::info("RegisterBoneSphere: BONE DOES NOT EXIST!!");
             return 0;
@@ -164,12 +164,12 @@ namespace frik
             return 0;
         }
 
-        if (!f4vr::getPlayer()->loadedData) {
+        if (!game::getPlayer()->loadedData) {
             logger::info("can't register yet as new game");
             return 0;
         }
 
-        auto n = f4vr::getWorldRootNode();
+        auto n = game::getWorldRootNode();
         auto boneNode = RE::NiNodeUtils::FindNode(n, bone.c_str());
         const bool inPlayerTree = boneNode != nullptr;
 
@@ -266,7 +266,7 @@ namespace frik
      */
     void BoneSpheresHandler::detectBoneSphere()
     {
-        const auto fpSkeleton = f4vr::getFirstPersonSkeleton();
+        const auto fpSkeleton = game::getFirstPersonSkeleton();
         if (fpSkeleton == nullptr) {
             return;
         }
@@ -391,7 +391,7 @@ namespace frik
 
             if (val->turnOnDebugSpheres && !val->debugSphere) {
                 detachOrphanDebugSpheres(bone);
-                sphere = f4vr::getClonedNiNodeForNifFileSetName("1x1Sphere.nif");
+                sphere = game::getClonedNiNodeForNifFileSetName("1x1Sphere.nif");
                 if (sphere) {
                     sphere->name = RE::BSFixedString(DEBUG_SPHERE_NODE_NAME);
 

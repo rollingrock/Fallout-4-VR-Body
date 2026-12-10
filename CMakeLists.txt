@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 4.2)
 # >>> Project
 set(NAME "FRIK")
 set(FRIENDLY_NAME "FRIK")
-set(VERSION 0.80.3)
+set(VERSION 0.80.4)
 
 message(">>> Start build for '${NAME}' v${VERSION}")
 
@@ -38,23 +38,23 @@ else()
 endif()
 
 
-# >>> Locate F4VR-CommonFramework (submodule or external path)
+# >>> Locate FO4-CommonFramework (submodule or external path)
 if(DEFINED F4VR_COMMON_FRAMEWORK_PATH AND NOT F4VR_COMMON_FRAMEWORK_PATH STREQUAL "")
   set(F4VR_COMMON_FRAMEWORK_PATH_SELECTED ${F4VR_COMMON_FRAMEWORK_PATH} CACHE STRING "" FORCE)
-  message(">>> Using F4VR-CommonFramework from custom variable: '${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}'")
+  message(">>> Using FO4-CommonFramework from custom variable: '${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}'")
 else()
-  set(F4VR_COMMON_FRAMEWORK_PATH_SELECTED "${ROOT_DIR}/external/F4VR-CommonFramework" CACHE STRING "" FORCE)
-  message(">>> Using F4VR-CommonFramework in external: '${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}'")
+  set(F4VR_COMMON_FRAMEWORK_PATH_SELECTED "${ROOT_DIR}/external/FO4-CommonFramework" CACHE STRING "" FORCE)
+  message(">>> Using FO4-CommonFramework in external: '${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}'")
 endif()
 # Verify path is correct
-if(NOT EXISTS "${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}/src/ModBase.h")
-  message(FATAL_ERROR ">> F4VR-CommonFramework path not found in '${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}'!\n >> Did you init submodules? (git submodule update --init --recursive)\n >> or set F4VR_COMMON_FRAMEWORK_PATH?")
+if(NOT EXISTS "${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}/src/core/ModBase.h")
+  message(FATAL_ERROR ">> FO4-CommonFramework path not found in '${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}'!\n >> Did you init submodules? (git submodule update --init --recursive)\n >> or set F4VR_COMMON_FRAMEWORK_PATH?")
 endif()
 
 # >>> Create Project
 project(${NAME} VERSION ${VERSION} LANGUAGES CXX)
 message(">>> Building project '${PROJECT_NAME}' v:${PROJECT_VERSION}")
-message(">>> Using found F4VR-CommonFramework in: '${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}'")
+message(">>> Using found FO4-CommonFramework in: '${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}'")
 
 # >>> Build flags
 add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
@@ -72,7 +72,7 @@ set(F4CF_BUILD_TESTS ${FRIK_BUILD_TESTS})
 if(FRIK_BUILD_TESTS)
   enable_testing()
 endif()
-add_subdirectory(${F4VR_COMMON_FRAMEWORK_PATH_SELECTED} "F4VR-CommonFramework" EXCLUDE_FROM_ALL)
+add_subdirectory(${F4VR_COMMON_FRAMEWORK_PATH_SELECTED} "FO4-CommonFramework" EXCLUDE_FROM_ALL)
 # >>> IMPORTANT:
 # For CommonLibF4 to build successfully you must satisfy it's vcpkg dependencies
 # AND specify <"builtin-baseline": "5cd4931b18d49c77074703cf293a7837ac7506fa">, the baseline the framework is built and tested against
@@ -132,7 +132,7 @@ target_include_directories(${PROJECT_NAME}
 # Link only the framework; it re-exports CommonLibF4 and other usage requirements.
 target_link_libraries(${PROJECT_NAME}
   PRIVATE
-    F4VRCommon::framework
+    F4CF::framework
 )
 
 # cpptrace via vcpkg
@@ -197,52 +197,9 @@ if(FRIK_BUILD_TESTS)
   add_subdirectory(tests)
 endif()
 
-# >>> Post build command to copy plugins (supports multiple paths separated by ';')
-# COPY_PLUGIN_CONFIGURATIONS limits the copy to some build configurations, e.g. "Release" or "Debug;RelWithDebInfo" (case-insensitive)
-set(COPY_PLUGIN_CONFIGURATIONS "all" CACHE STRING "Build configurations the post build plugin copy runs for: 'all' or a ';' separated list")
-if(POST_BUILD_COPY_PLUGIN)
-  if(DEFINED COPY_PLUGIN_BASE_PATH)
-    # Treat semicolon-separated COPY_PLUGIN_BASE_PATH as a CMake list
-    set(COPY_PLUGIN_PATH_LIST ${COPY_PLUGIN_BASE_PATH})
-
-    # Resolved per configuration at generate time: $<CONFIG:a,b> is 1 when building any of them
-    string(TOLOWER "${COPY_PLUGIN_CONFIGURATIONS}" copy_plugin_configs)
-    if(copy_plugin_configs STREQUAL "all")
-      set(copy_plugin_enabled 1)
-    else()
-      if(CMAKE_CONFIGURATION_TYPES)
-        string(TOLOWER "${CMAKE_CONFIGURATION_TYPES}" known_configs)
-        foreach(config IN LISTS copy_plugin_configs)
-          if(NOT config IN_LIST known_configs)
-            message(FATAL_ERROR "COPY_PLUGIN_CONFIGURATIONS has unknown configuration '${config}', expected 'all' or any of: ${CMAKE_CONFIGURATION_TYPES}")
-          endif()
-        endforeach()
-      endif()
-      string(REPLACE ";" "," copy_plugin_configs "${copy_plugin_configs}")
-      set(copy_plugin_enabled "$<CONFIG:${copy_plugin_configs}>")
-    endif()
-
-    message(">>> Create post build command: copy targets on '${COPY_PLUGIN_CONFIGURATIONS}' configurations to:")
-    foreach(copy_path IN LISTS COPY_PLUGIN_PATH_LIST)
-      set(copy_dir "${copy_path}/F4SE/Plugins")
-      message("    ${copy_dir}/")
-      # Each command is wrapped in $<cond:...> so it expands to nothing, and is dropped, for the configurations it does not run on
-      add_custom_command(
-        TARGET ${PROJECT_NAME}
-        POST_BUILD
-        COMMENT "Post build copy of ${PROJECT_NAME}.dll and .pdb to plugins folder: '${copy_dir}/'"
-        COMMAND "$<${copy_plugin_enabled}:${CMAKE_COMMAND};-E;make_directory;${copy_dir}>"
-        COMMAND "$<${copy_plugin_enabled}:${CMAKE_COMMAND};-E;copy;$<TARGET_FILE:${PROJECT_NAME}>;$<TARGET_PDB_FILE:${PROJECT_NAME}>;${copy_dir}>"
-        COMMAND "$<$<NOT:${copy_plugin_enabled}>:${CMAKE_COMMAND};-E;echo;Skipping: $<CONFIG> is not in COPY_PLUGIN_CONFIGURATIONS>"
-        COMMAND_EXPAND_LISTS
-      )
-    endforeach()
-  else()
-    message(FATAL_ERROR "Variable 'COPY_PLUGIN_BASE_PATH' is not defined but 'POST_BUILD_COPY_PLUGIN' is true!")
-  endif()
-else()
-  message(">>> No post build copy")
-endif()
+# >>> Copy the DLL and data/mod into the game on each build, as CMakeUserPresets.json sets it
+# (POST_BUILD_COPY_PLUGIN, COPY_PLUGIN_BASE_PATH, COPY_PLUGIN_CONFIGURATIONS), see external/FO4-CommonFramework/cmake/copy-to-game.cmake
+f4cf_copy_to_game(${PROJECT_NAME} DATA_DIRS "${ROOT_DIR}/data/mod")
 
 # >>> Target to package the mod into a versioned .7z file in build/package/, see cmake/package.cmake
 # Not part of a normal build, build it explicitly: `cmake --build build --config Release --target package_mod`

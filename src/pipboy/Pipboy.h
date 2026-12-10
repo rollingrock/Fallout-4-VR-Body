@@ -2,7 +2,7 @@
 
 #include "Flashlight.h"
 #include "PipboyPhysicalHandler.h"
-#include "f4vr/WandActivationSphere.h"
+#include "vr/game/WandActivationSphere.h"
 
 namespace frik
 {
@@ -88,7 +88,7 @@ namespace frik
         // Fallout London VR Attaboy handling of grabbing from the belt
         RE::NiNode* _attaboyOnBeltNode = nullptr;
         // Proximity gesture around the on-belt Attaboy that toggles the Pipboy when grabbed.
-        f4vr::WandActivationSphere _attaboyGrabSphere{ "frik_attaboy_grab" };
+        game::WandActivationSphere _attaboyGrabSphere{ "frik_attaboy_grab" };
 
         // static field to preserve the last pipboy page when existing PA
         inline static PipboyPage _lastPipboyPage = PipboyPage::STATUS;

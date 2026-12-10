@@ -2,15 +2,14 @@
 
 #include "ConfigUIStyle.h"
 #include "FRIK.h"
-#include "perf/Perf.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
-#include "vrui/UIButton.h"
-#include "vrui/UIButtonPanel.h"
-#include "vrui/UIManager.h"
-#include "vrui/UIMultiStateToggleButtonPanel.h"
-#include "vrui/UITextPanel.h"
-#include "vrui/UIToggleButtonPanel.h"
+#include "core/perf/Perf.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
+#include "vr/vrui/UIButtonPanel.h"
+#include "vr/vrui/UIManager.h"
+#include "vr/vrui/UIMultiStateToggleButtonPanel.h"
+#include "vr/vrui/UITextPanel.h"
+#include "vr/vrui/UIToggleButtonPanel.h"
 
 using namespace vrui;
 using namespace common;
@@ -62,7 +61,7 @@ namespace frik
     {
         _bodyAdjustmentSubConfig.reset();
         if (_configUI) {
-            g_uiManager->detachElement(_configUI, true);
+            vrui::uiManager().detachElement(_configUI, true);
             _configUI.reset();
         }
     }
@@ -75,12 +74,12 @@ namespace frik
         F4CF_PERF_FUNCTION();
 
         // open main config on the configured shortcut (both thumbsticks long-pressed by default)
-        if (!isOpen() && vrcf::VRControllers.check(g_config.openMainConfigBinding)) {
+        if (!isOpen() && input::controllers().check(g_config.openMainConfigBinding)) {
             logger::info("Open main config by shortcut...");
             if (g_frik.isFavoritesMenuOpen()) {
-                f4vr::closeFavoriteMenu();
+                game::closeFavoriteMenu();
             }
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::RampUp);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::RampUp);
             tryCreateMainConfigUI();
         }
 
@@ -88,10 +87,10 @@ namespace frik
             return;
         }
 
-        _configUI->setPosition(0, 0, RE::NiNodeUtils::IsVisible(f4vr::getWeaponNode()) ? 6.0f : 0.0f);
+        _configUI->setPosition(0, 0, RE::NiNodeUtils::IsVisible(game::getWeaponNode()) ? 6.0f : 0.0f);
 
         // toggle selfie if Pipboy is not open as it uses the same button
-        if (!g_frik.isPipboyOn() && vrcf::VRControllers.check(g_config.toggleSelfieBinding)) {
+        if (!g_frik.isPipboyOn() && input::controllers().check(g_config.toggleSelfieBinding)) {
             toggleSelfieMode();
         }
 
@@ -197,10 +196,16 @@ namespace frik
             });
             secondRowButtons.push_back(openWeaponAdjustConfigBtn);
         }
-        // other mods register their button as a NIF through the API, so it stays a NIF widget beside the panels
+        // other mods register their button with a NIF icon, which a panel can't draw, so it shows the mod's name instead
         for (const auto& buttonData : _externalModConfigButtonDataList) {
-            const auto openExtModConfigBtn = std::make_shared<UIButton>(buttonData.buttonIconNifPath);
-            openExtModConfigBtn->setOnPressHandler([this, buttonData](UIWidget*) {
+            std::string modName = buttonData.callbackReceiverName;
+            std::ranges::transform(modName, modName.begin(), [](const unsigned char c) {
+                return static_cast<char>(std::toupper(c));
+            });
+            const auto openExtModConfigBtn = std::make_shared<UIButtonPanel>("ExtModConfig_" + buttonData.callbackReceiverName);
+            openExtModConfigBtn->setTopText(modName);
+            openExtModConfigBtn->setBottomText("CONFIG");
+            openExtModConfigBtn->setOnPressHandler([this, buttonData](UIButtonPanel*) {
                 openExternalModConfig(buttonData);
             });
             secondRowButtons.push_back(openExtModConfigBtn);
@@ -240,7 +245,7 @@ namespace frik
         std::shared_ptr<UITextPanel> footer;
         if (g_config.openMainConfigBinding.isEnabled()) {
             footer = std::make_shared<UITextPanel>("Footer");
-            footer->setStyle(F4VR_PANEL_STYLE);
+            footer->setStyle(F4CF_PANEL_STYLE);
             footer->setTextHeight(CONFIG_FOOTER_TEXT_HEIGHT);
             footer->setContent([](std::vector<TextRow>& rows) {
                 rows.emplace_back("TIP: OPEN THIS CONFIG");
@@ -252,7 +257,7 @@ namespace frik
         messagesContainer->addElement(createToggleSelfieMsg(footer));
 
         const auto header = std::make_shared<UITextPanel>("Title");
-        header->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color });
+        header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
         header->setContent([](std::vector<TextRow>& rows) {
             rows.emplace_back("FRIK: CONFIGURATION", std::nullopt, render::TextDecoration::Underline);
@@ -267,7 +272,7 @@ namespace frik
         _configUI->addElement(row1Container);
         _configUI->addElement(header);
 
-        g_uiManager->attachPresetToPrimaryWandTop(_configUI, { 0, 0, 0 });
+        vrui::uiManager().attachPresetToPrimaryWandTop(_configUI, { 0, 0, 0 });
     }
 
     /**
@@ -337,16 +342,16 @@ namespace frik
     {
         switch (mode) {
         case TwoHandedGripMode::Mode1:
-            f4vr::showNotification("Mode 1: Offhand automatically snap to the barrel when in range, move hand quickly to let go");
+            game::showNotification("Mode 1: Offhand automatically snap to the barrel when in range, move hand quickly to let go");
             break;
         case TwoHandedGripMode::Mode2:
-            f4vr::showNotification("Mode 2: Offhand automatically snap to the barrel when in range, press grip button to let go");
+            game::showNotification("Mode 2: Offhand automatically snap to the barrel when in range, press grip button to let go");
             break;
         case TwoHandedGripMode::Mode3:
-            f4vr::showNotification("Mode 3: Hold grip button to snap to the barrel, release grib button to let go");
+            game::showNotification("Mode 3: Hold grip button to snap to the barrel, release grib button to let go");
             break;
         case TwoHandedGripMode::Mode4:
-            f4vr::showNotification("Mode 4: Press grip button to snap to the barrel, press grib button again to let go");
+            game::showNotification("Mode 4: Press grip button to snap to the barrel, press grib button again to let go");
             break;
         }
         g_config.setTwoHandedGripMode(mode);
@@ -377,7 +382,7 @@ namespace frik
     void MainConfigMode::openAdvancedConfig()
     {
         logger::info("Open advanced config (FRIK.toml) on PC...");
-        f4vr::showNotification("Config file opened in Notepad on your PC.\nSwitch to your monitor to edit advanced settings.\nSaved changes apply live.");
+        game::showNotification("Config file opened in Notepad on your PC.\nSwitch to your monitor to edit advanced settings.\nSaved changes apply live.");
         Config::openInNotepad();
     }
 
@@ -387,7 +392,7 @@ namespace frik
     void MainConfigMode::openHelpWiki()
     {
         logger::info("Open help wiki on PC...");
-        f4vr::showNotification("FRIK help wiki opened in your browser.\nSwitch to your monitor to read it.");
+        game::showNotification("FRIK help wiki opened in your browser.\nSwitch to your monitor to read it.");
         // Launch the URL via explorer.exe rather than passing it directly to ShellExecute: in the game process the shell's
         // protocol-association lookup needs COM initialized on this thread and fails silently, but a direct exe launch works.
         ShellExecuteA(nullptr, "open", "explorer.exe", "https://github.com/rollingrock/Fallout-4-VR-Body/blob/main/docs/README.md", nullptr, SW_SHOWNORMAL);

@@ -2,10 +2,11 @@
 
 #include "Config.h"
 #include "FRIK.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 #include "utils.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/game/VRPlayerNodes.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
 
 using namespace common;
 
@@ -22,7 +23,7 @@ namespace frik
     {
         F4CF_PERF_FUNCTION();
 
-        if (!g_config.flashlightEnabled || !g_frik.isFlashlightEnabled() || !f4vr::getPlayer()->IsPipboyLightOn()) {
+        if (!g_config.flashlightEnabled || !g_frik.isFlashlightEnabled() || !game::getPlayer()->IsPipboyLightOn()) {
             return;
         }
 
@@ -37,7 +38,7 @@ namespace frik
     void Flashlight::checkSwitchingFlashlightHeadHand()
     {
         // check a bit higher than the HMD to allow hand close to the lower part of the face
-        const auto hmdPos = f4vr::getVRPlayerNodes()->hmdNode->world.translate + RE::NiPoint3(0, 0, 4);
+        const auto hmdPos = game::getVRPlayerNodes()->hmdNode->world.translate + RE::NiPoint3(0, 0, 4);
         const auto isLeftHandCloseToHMD = MatrixUtils::vec3Len(_skelly->getLeftArm().hand->world.translate - hmdPos) < 12;
         const auto isRightHandCloseToHMD = MatrixUtils::vec3Len(_skelly->getRightArm().hand->world.translate - hmdPos) < 12;
 
@@ -45,21 +46,21 @@ namespace frik
             if (!_flashlightHapticActivated) {
                 _flashlightHapticActivated = true;
                 // hand entered the head zone where the torch can be switched
-                vrcf::VRHaptics.trigger(vrcf::Hand::Left, vrcf::HapticPattern::Tick);
+                input::haptics().trigger(input::Hand::Left, input::HapticPattern::Tick);
             }
         } else if (isRightHandCloseToHMD && (g_config.flashlightLocation == FlashlightLocation::Head || g_config.flashlightLocation == FlashlightLocation::RightArm)) {
             if (!_flashlightHapticActivated) {
                 _flashlightHapticActivated = true;
                 // hand entered the head zone where the torch can be switched
-                vrcf::VRHaptics.trigger(vrcf::Hand::Right, vrcf::HapticPattern::Tick);
+                input::haptics().trigger(input::Hand::Right, input::HapticPattern::Tick);
             }
         } else {
             _flashlightHapticActivated = false;
             return;
         }
 
-        const bool isLeftHandGrab = isLeftHandCloseToHMD && vrcf::VRControllers.check(g_config.switchTorchLeftBinding);
-        const bool isRightHandGrab = isRightHandCloseToHMD && vrcf::VRControllers.check(g_config.switchTorchRightBinding);
+        const bool isLeftHandGrab = isLeftHandCloseToHMD && input::controllers().check(g_config.switchTorchLeftBinding);
+        const bool isRightHandGrab = isRightHandCloseToHMD && input::controllers().check(g_config.switchTorchRightBinding);
         if (!isLeftHandGrab && !isRightHandGrab) {
             return;
         }
@@ -78,7 +79,7 @@ namespace frik
      */
     void Flashlight::adjustFlashlightTransformToHandOrHead() const
     {
-        const auto lightNode = RE::NiNodeUtils::GetFirstChild(f4vr::getVRPlayerNodes()->headLightParentNode);
+        const auto lightNode = RE::NiNodeUtils::GetFirstChild(game::getVRPlayerNodes()->headLightParentNode);
         if (!lightNode) {
             return;
         }
@@ -99,7 +100,7 @@ namespace frik
             lightNode->local = MatrixUtils::calculateRelocation(lightNode, armNode);
 
             // small adjustment to prevent light on the fingers and shadows from them
-            const float offsetX = f4vr::isInPowerArmor() ? 16.0f : 12.0f;
+            const float offsetX = game::isInPowerArmor() ? 16.0f : 12.0f;
             const float offsetY = g_config.flashlightLocation == FlashlightLocation::LeftArm ? -5.0f : 5.0f;
             lightNode->local.translate += RE::NiPoint3(offsetX, offsetY, 5);
         }

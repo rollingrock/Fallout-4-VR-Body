@@ -1,7 +1,7 @@
 #pragma once
 
 #include "BodyAdjustmentSubConfigMode.h"
-#include "vrui/UIContainer.h"
+#include "vr/vrui/UIContainer.h"
 #include "weapon-position/GripMode.h"
 
 namespace frik

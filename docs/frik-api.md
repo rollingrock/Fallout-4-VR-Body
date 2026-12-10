@@ -179,12 +179,14 @@ A mod can add a button to FRIK's main config menu so users open its settings fro
 
 ```cpp
 FRIKApi::OpenExternalModConfigData data{
-    .buttonIconNifPath = "MyMod\\btn-settings.nif", // NIF used as the button icon
+    .buttonIconNifPath = "MyMod\\btn-settings.nif", // required, not drawn
     .callbackReceiverName = "MyMod",                // your mod's F4SE messaging name
     .callbackMessageType = 42,                      // a message type you choose
 };
 FRIKApi::inst->registerOpenModSettingButtonToMainConfig(data);
 ```
+
+The button is labelled with `callbackReceiverName` in capitals over "CONFIG". FRIK's config buttons are drawn panels, which can't show a NIF, so `buttonIconNifPath` is still required but not drawn.
 
 When the user clicks the button, FRIK closes its own config UI and dispatches an F4SE message of `callbackMessageType` (with no payload) to `callbackReceiverName`. Register an F4SE listener for your mod name and open your own config when that message arrives:
 

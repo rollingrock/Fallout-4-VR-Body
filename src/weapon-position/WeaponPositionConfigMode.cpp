@@ -2,16 +2,17 @@
 
 #include "Config.h"
 #include "FRIK.h"
-#include "common/MatrixUtils.h"
 #include "config-mode/ConfigUIStyle.h"
+#include "core/common/MatrixUtils.h"
 #include "skeleton/Skeleton.h"
 #include "utils.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
-#include "vrui/BindingPrompt.h"
-#include "vrui/UIContainer.h"
-#include "vrui/UIManager.h"
-#include "vrui/UIToggleGroupContainer.h"
+#include "vr/game/VRPlayerNodes.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
+#include "vr/vrui/BindingPrompt.h"
+#include "vr/vrui/UIContainer.h"
+#include "vr/vrui/UIManager.h"
+#include "vr/vrui/UIToggleGroupContainer.h"
 
 using namespace vrui;
 using namespace common;
@@ -48,7 +49,7 @@ namespace
     std::shared_ptr<UITextPanel> createFooter(const std::string& name, TextRowsCallback content)
     {
         const auto footer = std::make_shared<UITextPanel>(name);
-        footer->setStyle(F4VR_PANEL_STYLE);
+        footer->setStyle(F4CF_PANEL_STYLE);
         footer->setTextHeight(frik::CONFIG_FOOTER_TEXT_HEIGHT);
         footer->setContent(std::move(content));
         return footer;
@@ -57,9 +58,9 @@ namespace
     /**
      * The prompt of a stick moved every way, as every reposition reads both of its axes.
      */
-    vrcf::InputBinding stick(const vrcf::Hand hand)
+    input::InputBinding stick(const input::Hand hand)
     {
-        return vrcf::InputBinding{ .hand = hand, .type = vrcf::ActivationType::AxisDirection, .axis = vrcf::Axis::Thumbstick, .direction = vrcf::Direction::Any };
+        return input::InputBinding{ .hand = hand, .type = input::ActivationType::AxisDirection, .axis = input::Axis::Thumbstick, .direction = input::Direction::Any };
     }
 
     /**
@@ -69,10 +70,10 @@ namespace
     void appendAdjustRow(std::vector<TextRow>& rows, const bool bothSticks)
     {
         rows.push_back({ .spans = { { .text = "ADJUST:  " } } });
-        appendBindingPrompt(rows.back().spans, stick(vrcf::Hand::Primary), frik::CONFIG_FOOTER_PROMPT_STYLE);
+        appendBindingPrompt(rows.back().spans, stick(input::Hand::Primary), frik::CONFIG_FOOTER_PROMPT_STYLE);
         if (bothSticks) {
             rows.back().spans.push_back({ .text = " / " });
-            appendBindingPrompt(rows.back().spans, stick(vrcf::Hand::Offhand), frik::CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, stick(input::Hand::Offhand), frik::CONFIG_FOOTER_PROMPT_STYLE);
         }
     }
 
@@ -84,12 +85,12 @@ namespace
     {
         rows.push_back({ .spans = { { .text = "+ROTATION: " } } });
         appendBindingPrompt(rows.back().spans,
-            { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
+            { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
             frik::CONFIG_FOOTER_PROMPT_STYLE);
         if (withScale) {
             rows.back().spans.push_back({ .text = "  +SCALE: " });
             appendBindingPrompt(rows.back().spans,
-                { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::HoldDown, .button = vr::k_EButton_A },
+                { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_A },
                 frik::CONFIG_FOOTER_PROMPT_STYLE);
         }
     }
@@ -104,7 +105,7 @@ namespace frik
     {
         if (_configUI) {
             // remove the UI
-            g_uiManager->detachElement(_configUI, true);
+            vrui::uiManager().detachElement(_configUI, true);
         }
     }
 
@@ -175,7 +176,7 @@ namespace frik
         }
         _configUI->setVisibility(true);
 
-        const auto throwable = f4vr::getThrowableWeaponNode();
+        const auto throwable = game::getThrowableWeaponNode();
         if (throwable) {
             _repositionTarget = RepositionTarget::Throwable;
             _throwableUIButton->setToggleState(true);
@@ -193,8 +194,8 @@ namespace frik
         handleReposition(weapon, throwable);
 
         // save
-        if (vrcf::VRControllers.isLongPressed(vrcf::Hand::Primary, vr::EVRButtonId::k_EButton_A)) {
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Success);
+        if (input::controllers().isLongPressed(input::Hand::Primary, vr::EVRButtonId::k_EButton_A)) {
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Success);
             saveConfig();
         }
     }
@@ -260,8 +261,8 @@ namespace frik
      */
     void WeaponPositionConfigMode::handleWeaponReposition(RE::NiNode* weapon) const
     {
-        const auto [primAxisX, primAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
-        const auto [secAxisX, secAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Offhand);
+        const auto [primAxisX, primAxisY] = input::controllers().getThumbstickValue(input::Hand::Primary);
+        const auto [secAxisX, secAxisY] = input::controllers().getThumbstickValue(input::Hand::Offhand);
         if (primAxisX == 0.f && primAxisY == 0.f && secAxisX == 0.f && secAxisY == 0.f) {
             return;
         }
@@ -272,10 +273,10 @@ namespace frik
         // Update the weapon transform by player thumbstick and buttons input.
         // Depending on buttons pressed can horizontal/vertical position or rotation.
 
-        if (vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
+        if (input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
             // adjust the scale of the weapon
             transform.scale = std::fmax(0.1f, transform.scale + correctAdjustmentValue(primAxisY, 100));
-        } else if (vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)) {
+        } else if (input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)) {
             // pitch and yaw rotation by primary stick, roll rotation by secondary stick
             const auto rot = MatrixUtils::getMatrixFromEulerAngles(-MatrixUtils::degreesToRads(correctAdjustmentValue(primAxisY, 5)),
                 -MatrixUtils::degreesToRads(correctAdjustmentValue(secAxisX, 3)),
@@ -299,9 +300,9 @@ namespace frik
     void WeaponPositionConfigMode::handlePrimaryHandReposition() const
     {
         // Update the offset position by player thumbstick.
-        const auto [axisX, axisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
+        const auto [axisX, axisY] = input::controllers().getThumbstickValue(input::Hand::Primary);
         if (axisX != 0.f || axisY != 0.f) {
-            const auto rot = vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)
+            const auto rot = input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)
                                  ? MatrixUtils::getMatrixFromEulerAngles(-MatrixUtils::degreesToRads(correctAdjustmentValue(axisY, 2)), 0, 0)
                                  : MatrixUtils::getMatrixFromEulerAngles(0,
                                        -MatrixUtils::degreesToRads(correctAdjustmentValue(axisY, 2)),
@@ -317,7 +318,7 @@ namespace frik
     void WeaponPositionConfigMode::handleOffhandReposition() const
     {
         // Update the offset position by player thumbstick.
-        const auto [axisX, axisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
+        const auto [axisX, axisY] = input::controllers().getThumbstickValue(input::Hand::Primary);
         if (axisX != 0.f || axisY != 0.f) {
             const auto rot = MatrixUtils::getMatrixFromEulerAngles(-MatrixUtils::degreesToRads(correctAdjustmentValue(axisY, 5)),
                 0,
@@ -336,8 +337,8 @@ namespace frik
             return;
         }
 
-        const auto [primAxisX, primAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
-        const auto [secAxisX, secAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Offhand);
+        const auto [primAxisX, primAxisY] = input::controllers().getThumbstickValue(input::Hand::Primary);
+        const auto [secAxisX, secAxisY] = input::controllers().getThumbstickValue(input::Hand::Offhand);
         if (primAxisX == 0.f && primAxisY == 0.f && secAxisX == 0.f && secAxisY == 0.f) {
             return;
         }
@@ -347,10 +348,10 @@ namespace frik
 
         // Update the transform by player thumbstick and buttons input.
         // Depending on buttons pressed can horizontal/vertical position or rotation.
-        if (vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
+        if (input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
             // adjust the scale of the weapon
             transform.scale = std::fmax(0.1f, transform.scale + correctAdjustmentValue(primAxisY, 100));
-        } else if (vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)) {
+        } else if (input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)) {
             // pitch and yaw rotation by primary stick, roll rotation by secondary stick
             const auto rot = MatrixUtils::getMatrixFromEulerAngles(MatrixUtils::degreesToRads(correctAdjustmentValue(secAxisY, 6)),
                 MatrixUtils::degreesToRads(correctAdjustmentValue(secAxisX, 6)),
@@ -373,8 +374,8 @@ namespace frik
      */
     void WeaponPositionConfigMode::handleBackOfHandUIReposition() const
     {
-        const auto [primAxisX, primAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
-        const auto [secAxisX, secAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Offhand);
+        const auto [primAxisX, primAxisY] = input::controllers().getThumbstickValue(input::Hand::Primary);
+        const auto [secAxisX, secAxisY] = input::controllers().getThumbstickValue(input::Hand::Offhand);
         if (primAxisX == 0.f && primAxisY == 0.f && secAxisX == 0.f && secAxisY == 0.f) {
             return;
         }
@@ -384,10 +385,10 @@ namespace frik
 
         // Update the transform by player thumbstick and buttons input.
         // Depending on buttons pressed can horizontal/vertical position or rotation.
-        if (vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
+        if (input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
             // adjust the scale of the weapon
             transform.scale = std::fmax(0.1f, transform.scale + correctAdjustmentValue(primAxisY, 100));
-        } else if (vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)) {
+        } else if (input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)) {
             // pitch and yaw rotation by primary stick, roll rotation by secondary stick
             const auto rot = MatrixUtils::getMatrixFromEulerAngles(-MatrixUtils::degreesToRads(correctAdjustmentValue(secAxisY, 6)),
                 -MatrixUtils::degreesToRads(correctAdjustmentValue(primAxisX, 6)),
@@ -410,7 +411,7 @@ namespace frik
      */
     void WeaponPositionConfigMode::handleBetterScopesReposition()
     {
-        const auto [axisX, axisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
+        const auto [axisX, axisY] = input::controllers().getThumbstickValue(input::Hand::Primary);
         if (axisX != 0.f || axisY != 0.f) {
             // Axis_state y is up and down, which corresponds to reticule z axis
             RE::NiPoint3 msgData(axisX / 10, 0.f, axisY / 10);
@@ -470,8 +471,8 @@ namespace frik
 
     void WeaponPositionConfigMode::resetWeaponConfig() const
     {
-        f4vr::showNotification("Reset Weapon Position to Default");
-        _adjuster->_weaponOffsetTransform = f4vr::isMeleeWeaponDrawn() ? getMeleeWeaponDefaultAdjustment(_adjuster->_weaponOriginalTransform) : _adjuster->_weaponOriginalTransform;
+        game::showNotification("Reset Weapon Position to Default");
+        _adjuster->_weaponOffsetTransform = game::isMeleeWeaponDrawn() ? getMeleeWeaponDefaultAdjustment(_adjuster->_weaponOriginalTransform) : _adjuster->_weaponOriginalTransform;
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), WeaponOffsetsMode::Weapon, _adjuster->_equippedWeapon.inPowerArmor(), true);
     }
 
@@ -481,12 +482,12 @@ namespace frik
             _adjuster->_weaponOffsetTransform,
             WeaponOffsetsMode::Weapon,
             _adjuster->_equippedWeapon.inPowerArmor());
-        f4vr::showNotification(success ? "Successfully saved Weapon Position" : "Failed to save Weapon Position - see FRIK.log");
+        game::showNotification(success ? "Successfully saved Weapon Position" : "Failed to save Weapon Position - see FRIK.log");
     }
 
     void WeaponPositionConfigMode::resetPrimaryHandConfig() const
     {
-        f4vr::showNotification("Reset Primary Hand Position to Default");
+        game::showNotification("Reset Primary Hand Position to Default");
         _adjuster->_primaryHandOffsetRot = MatrixUtils::getIdentityMatrix();
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), WeaponOffsetsMode::PrimaryHand, _adjuster->_equippedWeapon.inPowerArmor(), true);
     }
@@ -499,12 +500,12 @@ namespace frik
         transform.rotate = _adjuster->_primaryHandOffsetRot;
         const bool success =
             g_config.saveWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), transform, WeaponOffsetsMode::PrimaryHand, _adjuster->_equippedWeapon.inPowerArmor());
-        f4vr::showNotification(success ? "Successfully saved Primary Hand Position" : "Failed to save Primary Hand Position - see FRIK.log");
+        game::showNotification(success ? "Successfully saved Primary Hand Position" : "Failed to save Primary Hand Position - see FRIK.log");
     }
 
     void WeaponPositionConfigMode::resetOffhandConfig() const
     {
-        f4vr::showNotification("Reset Offhand Position to Default");
+        game::showNotification("Reset Offhand Position to Default");
         _adjuster->_offhandOffsetRot = MatrixUtils::getIdentityMatrix();
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), WeaponOffsetsMode::OffHand, _adjuster->_equippedWeapon.inPowerArmor(), true);
     }
@@ -517,12 +518,12 @@ namespace frik
         transform.rotate = _adjuster->_offhandOffsetRot;
         const bool success =
             g_config.saveWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), transform, WeaponOffsetsMode::OffHand, _adjuster->_equippedWeapon.inPowerArmor());
-        f4vr::showNotification(success ? "Successfully saved Offhand Position" : "Failed to save Offhand Position - see FRIK.log");
+        game::showNotification(success ? "Successfully saved Offhand Position" : "Failed to save Offhand Position - see FRIK.log");
     }
 
     void WeaponPositionConfigMode::resetThrowableConfig() const
     {
-        f4vr::showNotification("Reset Throwable Weapon Position to Default");
+        game::showNotification("Reset Throwable Weapon Position to Default");
         _adjuster->_throwableWeaponOffsetTransform = _adjuster->_throwableWeaponOriginalTransform;
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.throwableName(), WeaponOffsetsMode::Throwable, _adjuster->_equippedWeapon.inPowerArmor(), true);
     }
@@ -533,12 +534,12 @@ namespace frik
             _adjuster->_throwableWeaponOffsetTransform,
             WeaponOffsetsMode::Throwable,
             _adjuster->_equippedWeapon.inPowerArmor());
-        f4vr::showNotification(success ? "Successfully saved Throwable Weapon Position" : "Failed to save Throwable Weapon Position - see FRIK.log");
+        game::showNotification(success ? "Successfully saved Throwable Weapon Position" : "Failed to save Throwable Weapon Position - see FRIK.log");
     }
 
     void WeaponPositionConfigMode::resetBackOfHandUIConfig() const
     {
-        f4vr::showNotification("Reset Back of Hand UI Position to Default");
+        game::showNotification("Reset Back of Hand UI Position to Default");
         _adjuster->_backOfHandUIOffsetTransform = getBackOfHandUIDefaultAdjustment(_adjuster->_backOfHandUIOffsetTransform, _adjuster->_equippedWeapon.inPowerArmor());
         WeaponPositionAdjuster::getBackOfHandUINode()->local = _adjuster->_backOfHandUIOffsetTransform;
         g_config.removeWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(), WeaponOffsetsMode::BackOfHandUI, _adjuster->_equippedWeapon.inPowerArmor(), true);
@@ -546,7 +547,7 @@ namespace frik
 
     void WeaponPositionConfigMode::saveBackOfHandUIConfig() const
     {
-        f4vr::showNotification("Saving Back of Hand UI Position");
+        game::showNotification("Saving Back of Hand UI Position");
         g_config.saveWeaponOffsets(_adjuster->_equippedWeapon.weaponNameExtended(),
             _adjuster->_backOfHandUIOffsetTransform,
             WeaponOffsetsMode::BackOfHandUI,
@@ -555,14 +556,14 @@ namespace frik
 
     void WeaponPositionConfigMode::resetBetterScopesConfig()
     {
-        f4vr::showNotification("Reset BetterScopesVR Scope Offset to Default");
+        game::showNotification("Reset BetterScopesVR Scope Offset to Default");
         RE::NiPoint3 msgData(0.f, 0.f, 0.f);
         g_frik.dispatchMessageToExternalMod(BETTER_SCOPES_VR_MOD_NAME, 17, &msgData, sizeof(RE::NiPoint3*));
     }
 
     void WeaponPositionConfigMode::saveBetterScopesConfig()
     {
-        f4vr::showNotification("Saving BetterScopesVR Scopes Offset");
+        game::showNotification("Saving BetterScopesVR Scopes Offset");
         RE::NiPoint3 msgData(0.f, 1, 0.f);
         g_frik.dispatchMessageToExternalMod(BETTER_SCOPES_VR_MOD_NAME, 17, &msgData, sizeof(RE::NiPoint3*));
     }
@@ -649,7 +650,7 @@ namespace frik
         secondRowContainer->addElement(exitButton);
 
         const auto header = std::make_shared<UITextPanel>("Title");
-        header->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color });
+        header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
         header->setContent([](std::vector<TextRow>& rows) {
             rows.emplace_back("FRIK: WEAPON ADJUSTMENT", std::nullopt, render::TextDecoration::Underline);
@@ -671,7 +672,7 @@ namespace frik
             if (_repositionTarget == RepositionTarget::PrimaryHand) {
                 rows.push_back({ .spans = { { .text = "+PITCH: " } } });
                 appendBindingPrompt(rows.back().spans,
-                    { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
+                    { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
                     CONFIG_FOOTER_PROMPT_STYLE);
             }
         });
@@ -691,6 +692,6 @@ namespace frik
         // start hidden by default (will be set visible in frame update if it should be)
         _configUI->setVisibility(false);
 
-        g_uiManager->attachPresetToPrimaryWandLeft(_configUI, { -16, 4, -5 });
+        vrui::uiManager().attachPresetToPrimaryWandLeft(_configUI, { -16, 4, -5 });
     }
 }

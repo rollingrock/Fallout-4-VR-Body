@@ -6,12 +6,12 @@
 
 #include "Config.h"
 #include "ExternalAuthority.h"
-#include "ModBase.h"
 #include "PlayerControlsHandler.h"
 #include "ScopeAuthority.h"
 #include "config-mode/MainConfigMode.h"
 #include "config-mode/PipboyConfigMode.h"
-#include "f4vr/GameMenusHandler.h"
+#include "core/ModBase.h"
+#include "core/game/GameMenusHandler.h"
 #include "pipboy/Pipboy.h"
 #include "skeleton/BoneSpheresHandler.h"
 #include "smooth-movement/SmoothMovementVR.h"
@@ -25,10 +25,9 @@ namespace frik
     {
     public:
         FRIK()
-            : ModBase({ Version::PROJECT, "F4VRBody", Version::NAME, &g_config, Version::PROJECT, 512, true, true })
-        {
-            _settings.preloadRendering = true;
-        }
+            : ModBase(Version::PROJECT, Version::NAME, &g_config,
+                  { .f4seName = "F4VRBody", .trampolineAllocationSize = 512, .setupMainGameLoop = true, .setupMainGameLoopLate = true })
+        {}
 
         bool isSkeletonReady() const
         {
@@ -353,7 +352,7 @@ namespace frik
         SmoothMovementVR _smoothMovement;
 
         // handler for game menus checking
-        f4vr::GameMenusHandler _gameMenusHandler;
+        game::GameMenusHandler _gameMenusHandler;
 
         // handler to enable/disable player movement and other controls
         PlayerControlsHandler _playerControlsHandler;

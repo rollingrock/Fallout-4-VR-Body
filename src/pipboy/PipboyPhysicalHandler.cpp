@@ -2,12 +2,12 @@
 
 #include "Config.h"
 #include "FRIK.h"
-#include "f4vr/F4VRSkelly.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 #include "skeleton/HandPose.h"
 #include "utils.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/game/Skelly.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
 
 using namespace common;
 
@@ -34,7 +34,7 @@ namespace frik
                 return;
             }
         } else {
-            if (f4vr::isWeaponDrawn() && !RE::VRSettings::IsLeftHandedMode()) {
+            if (game::isWeaponDrawn() && !RE::VRSettings::IsLeftHandedMode()) {
                 // no physical Pipboy operation if the player has a weapon equipped
                 updatePipboyPhysicalElements(lastPipboyPage);
                 updateIsOperatingPipboy(false);
@@ -42,7 +42,7 @@ namespace frik
             }
         }
 
-        const auto fingerPos = f4vr::Skelly::getBoneWorldTransform(g_config.leftHandedPipBoy ? "LArm_Finger23" : "RArm_Finger23").translate;
+        const auto fingerPos = game::Skelly::getBoneWorldTransform(g_config.leftHandedPipBoy ? "LArm_Finger23" : "RArm_Finger23").translate;
 
         const auto arm = getPipboyArmNode();
         const auto powerButton = arm ? RE::NiNodeUtils::FindNode(arm, "PowerDetect") : nullptr;
@@ -141,7 +141,7 @@ namespace frik
         if (powerTranslate->local.translate.z < -0.10 && !_stickyPower) {
             logger::info("Pipboy power button pressed");
             _stickyPower = true;
-            vrcf::VRHaptics.trigger(g_config.leftHandedPipBoy ? vrcf::Hand::Left : vrcf::Hand::Right, vrcf::HapticPattern::Click);
+            input::haptics().trigger(g_config.leftHandedPipBoy ? input::Hand::Left : input::Hand::Right, input::HapticPattern::Click);
             _pipboy->openClose(!_pipboy->isOpen());
         }
     }
@@ -168,9 +168,9 @@ namespace frik
         if (lightTranslate->local.translate.z < -0.14 && !_stickyLight) {
             logger::info("Light button pressed");
             _stickyLight = true;
-            vrcf::VRHaptics.trigger(g_config.leftHandedPipBoy ? vrcf::Hand::Left : vrcf::Hand::Right, vrcf::HapticPattern::Click);
+            input::haptics().trigger(g_config.leftHandedPipBoy ? input::Hand::Left : input::Hand::Right, input::HapticPattern::Click);
             if (!_pipboy->isOpen()) {
-                f4vr::getPlayer()->TogglePipBoyLight(false); // VR's toggle ignores the flag
+                game::getPlayer()->TogglePipBoyLight(false); // VR's toggle ignores the flag
             }
         }
     }
@@ -197,7 +197,7 @@ namespace frik
         if (lightTranslate->local.translate.y < -0.12 && !_stickyRadio) {
             logger::info("Radio button pressed");
             _stickyRadio = true;
-            vrcf::VRHaptics.trigger(g_config.leftHandedPipBoy ? vrcf::Hand::Left : vrcf::Hand::Right, vrcf::HapticPattern::Click);
+            input::haptics().trigger(g_config.leftHandedPipBoy ? input::Hand::Left : input::Hand::Right, input::HapticPattern::Click);
             if (RE::RadioManager::QPlayerRadioEnabled()) {
                 turnPlayerRadioOn(false);
             } else {
@@ -248,7 +248,7 @@ namespace frik
         }
 
         // Controls light on & off indicators
-        const bool isLightOn = f4vr::getPlayer()->IsPipboyLightOn();
+        const bool isLightOn = game::getPlayer()->IsPipboyLightOn();
         isLightOn ? lightOn->flags.flags &= 0xfffffffffffffffe : lightOff->flags.flags &= 0xfffffffffffffffe;
         isLightOn ? lightOn->local.scale = 1 : lightOff->local.scale = 1;
         isLightOn ? lightOff->flags.flags |= 0x1 : lightOn->flags.flags |= 0x1;
@@ -277,9 +277,9 @@ namespace frik
             return;
         }
 
-        const auto doinantHandStick = vrcf::VRControllers.getAxisValue(vrcf::Hand::Primary, vrcf::Axis::Thumbstick);
-        const auto doinantTrigger = vrcf::VRControllers.getAxisValue(vrcf::Hand::Primary, vrcf::Axis::Trigger);
-        const auto secondaryTrigger = vrcf::VRControllers.getAxisValue(vrcf::Hand::Offhand, vrcf::Axis::Trigger);
+        const auto doinantHandStick = input::controllers().getAxisValue(input::Hand::Primary, input::Axis::Thumbstick);
+        const auto doinantTrigger = input::controllers().getAxisValue(input::Hand::Primary, input::Axis::Trigger);
+        const auto secondaryTrigger = input::controllers().getAxisValue(input::Hand::Offhand, input::Axis::Trigger);
 
         // Move Pipboy trigger mesh with controller trigger position.
         if (const auto trans = RE::NiNodeUtils::FindObject(arm, "SelectRotate")) {

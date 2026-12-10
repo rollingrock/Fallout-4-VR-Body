@@ -1,13 +1,13 @@
 #include "PipboyOperationHandler.h"
 
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
 
 #include "Config.h"
 #include "FRIK.h"
-#include "common/CommonUtils.h"
-#include "f4vr/scaleformUtils.h"
-#include "perf/Perf.h"
+#include "core/common/CommonUtils.h"
+#include "core/game/ScaleformUtils.h"
+#include "core/perf/Perf.h"
 #include "utils.h"
 
 using namespace RE::Scaleform;
@@ -18,32 +18,32 @@ namespace
 {
     bool isPrimaryTriggerPressed()
     {
-        return vrcf::VRControllers.isPressed(vrcf::Hand::Primary, vr::k_EButton_SteamVR_Trigger);
+        return input::controllers().isPressed(input::Hand::Primary, vr::k_EButton_SteamVR_Trigger);
     }
 
     bool isAButtonPressed()
     {
-        return vrcf::VRControllers.isPressed(vrcf::Hand::Primary, vr::k_EButton_A);
+        return input::controllers().isPressed(input::Hand::Primary, vr::k_EButton_A);
     }
 
     bool isBButtonPressed()
     {
-        return vrcf::VRControllers.isPressed(vrcf::Hand::Primary, vr::k_EButton_ApplicationMenu);
+        return input::controllers().isPressed(input::Hand::Primary, vr::k_EButton_ApplicationMenu);
     }
 
     bool isPrimaryGripPressHeldDown()
     {
-        return vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Primary, vr::k_EButton_Grip);
+        return input::controllers().isPressHeldDown(input::Hand::Primary, vr::k_EButton_Grip);
     }
 
     bool isPrimaryThumbstickPressed()
     {
-        return vrcf::VRControllers.isPressed(vrcf::Hand::Primary, vr::k_EButton_Axis0);
+        return input::controllers().isPressed(input::Hand::Primary, vr::k_EButton_Axis0);
     }
 
     bool isWorldMapVisible(const GFx::Movie* root)
     {
-        return f4vr::isElementVisible(root, "root.Menu_mc.CurrentPage.WorldMapHolder_mc");
+        return game::isElementVisible(root, "root.Menu_mc.CurrentPage.WorldMapHolder_mc");
     }
 
     std::string getCurrentMapPath(const GFx::Movie* root, const std::string& suffix = "")
@@ -53,7 +53,7 @@ namespace
 
     bool isQuestTabVisibleOnDataPage(const GFx::Movie* root)
     {
-        return f4vr::isElementVisible(root, "root.Menu_mc.CurrentPage.QuestsTab_mc");
+        return game::isElementVisible(root, "root.Menu_mc.CurrentPage.QuestsTab_mc");
     }
 
     bool isQuestTabObjectiveListEnabledOnDataPage(const GFx::Movie* root)
@@ -65,7 +65,7 @@ namespace
 
     bool isWorkshopsTabVisibleOnDataPage(const GFx::Movie* root)
     {
-        return f4vr::isElementVisible(root, "root.Menu_mc.CurrentPage.WorkshopsTab_mc");
+        return game::isElementVisible(root, "root.Menu_mc.CurrentPage.WorkshopsTab_mc");
     }
 }
 
@@ -82,8 +82,8 @@ namespace frik
      */
     bool PipboyOperationHandler::isMessageHolderVisible(const GFx::Movie* root)
     {
-        return root && (f4vr::isElementVisible(root, "root.Menu_mc.CurrentPage.MessageHolder_mc") ||
-                           f4vr::isElementVisible(root, "root.Menu_mc.CurrentPage.QuestsTab_mc.MessageHolder_mc"));
+        return root && (game::isElementVisible(root, "root.Menu_mc.CurrentPage.MessageHolder_mc") ||
+                           game::isElementVisible(root, "root.Menu_mc.CurrentPage.QuestsTab_mc.MessageHolder_mc"));
     }
 
     /**
@@ -100,7 +100,7 @@ namespace frik
         if (getVariableSuccessful && PBCurrentPage.GetType() != GFx::Value::ValueType::kUndefined) {
             return static_cast<PipboyPage>(PBCurrentPage.GetUInt());
         }
-        logger::sample("Failed to get current Pipboy page! getVariableSuccessful?({}) Type?({})",
+        logger::sampleInfo("Failed to get current Pipboy page! getVariableSuccessful?({}) Type?({})",
             getVariableSuccessful,
             getVariableSuccessful ? static_cast<int>(PBCurrentPage.GetType()) : -1);
         return std::nullopt;
@@ -171,7 +171,7 @@ namespace frik
             return;
         }
 
-        const auto doinantHandStick = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
+        const auto doinantHandStick = input::controllers().getThumbstickValue(input::Hand::Primary);
         if (fEqual(doinantHandStick.x, 0, 0.1f) && fEqual(doinantHandStick.y, 0, 0.1f)) {
             return; // No movement, no operation
         }
@@ -186,23 +186,23 @@ namespace frik
             root->Invoke("root.Menu_mc.CurrentPage.WorldMapHolder_mc.PanMap", nullptr, akArgs, 2);
             root->Invoke("root.Menu_mc.CurrentPage.LocalMapHolder_mc.PanMap", nullptr, akArgs, 2);
         } else {
-            const auto direction = vrcf::VRControllers.getThumbstickPressedDirection(vrcf::Hand::Primary);
+            const auto direction = input::controllers().getThumbstickPressedDirection(input::Hand::Primary);
             if (direction.has_value()) {
                 switch (direction.value()) {
-                case vrcf::Direction::Right:
+                case input::Direction::Right:
                     if (!isMessageHolderVisible(root)) {
                         gotoNextTab(root);
                     }
                     break;
-                case vrcf::Direction::Left:
+                case input::Direction::Left:
                     if (!isMessageHolderVisible(root)) {
                         gotoPrevTab(root);
                     }
                     break;
-                case vrcf::Direction::Up:
+                case input::Direction::Up:
                     moveListSelectionUpDown(root, true);
                     break;
-                case vrcf::Direction::Down:
+                case input::Direction::Down:
                     moveListSelectionUpDown(root, false);
                     break;
                 default:;
@@ -237,9 +237,9 @@ namespace frik
 
         // Context menu message box handling
         if (triggerPressed && isMessageHolderVisible(root)) {
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
-            f4vr::doOperationOnScaleformMessageHolderList(root, "root.Menu_mc.CurrentPage.MessageHolder_mc", f4vr::ScaleformListOp::Select);
-            f4vr::doOperationOnScaleformMessageHolderList(root, "root.Menu_mc.CurrentPage.QuestsTab_mc.MessageHolder_mc", f4vr::ScaleformListOp::Select);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
+            game::doOperationOnScaleformMessageHolderList(root, "root.Menu_mc.CurrentPage.MessageHolder_mc", game::ScaleformListOp::Select);
+            game::doOperationOnScaleformMessageHolderList(root, "root.Menu_mc.CurrentPage.QuestsTab_mc.MessageHolder_mc", game::ScaleformListOp::Select);
             // prevent affecting the main list if message box is visible
             return;
         }
@@ -267,32 +267,32 @@ namespace frik
             }
         }
 
-        if (vrcf::VRControllers.isPressed(vrcf::Hand::Primary, vr::EVRButtonId::k_EButton_Axis0)) {
+        if (input::controllers().isPressed(input::Hand::Primary, vr::EVRButtonId::k_EButton_Axis0)) {
             root->Invoke("root.Menu_mc.CurrentPage.onMessageButtonPress()", nullptr, nullptr, 0);
         }
     }
 
     void PipboyOperationHandler::gotoPrevPage(GFx::Movie* root)
     {
-        vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Tick);
+        input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Tick);
         root->Invoke("root.Menu_mc.gotoPrevPage", nullptr, nullptr, 0);
     }
 
     void PipboyOperationHandler::gotoNextPage(GFx::Movie* root)
     {
-        vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Tick);
+        input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Tick);
         root->Invoke("root.Menu_mc.gotoNextPage", nullptr, nullptr, 0);
     }
 
     void PipboyOperationHandler::gotoPrevTab(GFx::Movie* root)
     {
-        vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Tick);
+        input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Tick);
         root->Invoke("root.Menu_mc.gotoPrevTab", nullptr, nullptr, 0);
     }
 
     void PipboyOperationHandler::gotoNextTab(GFx::Movie* root)
     {
-        vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Tick);
+        input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Tick);
         root->Invoke("root.Menu_mc.gotoNextTab", nullptr, nullptr, 0);
     }
 
@@ -305,54 +305,54 @@ namespace frik
      */
     void PipboyOperationHandler::moveListSelectionUpDown(GFx::Movie* root, const bool moveUp)
     {
-        vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Tick);
+        input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Tick);
 
-        const auto listOp = moveUp ? f4vr::ScaleformListOp::MoveUp : f4vr::ScaleformListOp::MoveDown;
+        const auto listOp = moveUp ? game::ScaleformListOp::MoveUp : game::ScaleformListOp::MoveDown;
 
         if (isMessageHolderVisible(root)) {
-            f4vr::doOperationOnScaleformMessageHolderList(root, "root.Menu_mc.CurrentPage.MessageHolder_mc", listOp);
-            f4vr::doOperationOnScaleformMessageHolderList(root, "root.Menu_mc.CurrentPage.QuestsTab_mc.MessageHolder_mc", listOp);
+            game::doOperationOnScaleformMessageHolderList(root, "root.Menu_mc.CurrentPage.MessageHolder_mc", listOp);
+            game::doOperationOnScaleformMessageHolderList(root, "root.Menu_mc.CurrentPage.QuestsTab_mc.MessageHolder_mc", listOp);
             // prevent affecting the main list if message box is visible
             return;
         }
 
         // Inventory, Radio, Special, and Perks tabs
-        f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.List_mc", listOp);
-        f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.SPECIALTab_mc.List_mc", listOp);
-        f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.PerksTab_mc.List_mc", listOp);
+        game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.List_mc", listOp);
+        game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.SPECIALTab_mc.List_mc", listOp);
+        game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.PerksTab_mc.List_mc", listOp);
 
         // Quest, Workshop, and Stats tabs exist at the same time, need to check which one is visible
         if (isQuestTabVisibleOnDataPage(root)) {
             // Quests tab has 2 lists for the main quests and quest objectives
             const char* listPath =
                 isQuestTabObjectiveListEnabledOnDataPage(root) ? "root.Menu_mc.CurrentPage.QuestsTab_mc.ObjectivesList_mc" : "root.Menu_mc.CurrentPage.QuestsTab_mc.QuestsList_mc";
-            f4vr::doOperationOnScaleformList(root, listPath, listOp);
+            game::doOperationOnScaleformList(root, listPath, listOp);
         } else if (isWorkshopsTabVisibleOnDataPage(root)) {
-            f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.WorkshopsTab_mc.List_mc", listOp);
+            game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.WorkshopsTab_mc.List_mc", listOp);
         } else {
-            f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.StatsTab_mc.CategoryList_mc", listOp);
+            game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.StatsTab_mc.CategoryList_mc", listOp);
         }
     }
 
     void PipboyOperationHandler::handlePrimaryControllerOperationOnStatusPage(GFx::Movie* root, const bool triggerPressed)
     {
         if (triggerPressed) {
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
-            f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.SPECIALTab_mc.List_mc", f4vr::ScaleformListOp::Select);
-            f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.PerksTab_mc.List_mc", f4vr::ScaleformListOp::Select);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
+            game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.SPECIALTab_mc.List_mc", game::ScaleformListOp::Select);
+            game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.PerksTab_mc.List_mc", game::ScaleformListOp::Select);
         }
     }
 
     void PipboyOperationHandler::handlePrimaryControllerOperationOnInventoryPage(GFx::Movie* root, const bool triggerPressed)
     {
         if (triggerPressed) {
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
-            f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.List_mc", f4vr::ScaleformListOp::Select);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
+            game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.List_mc", game::ScaleformListOp::Select);
         } else if (isPrimaryThumbstickPressed()) {
             GFx::Value currentTab;
             if (root->GetVariable(&currentTab, "root.Menu_mc.DataObj.CurrentTab")) {
                 // open context submenu
-                vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
+                input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
                 GFx::Value args[1];
                 args[0] = currentTab.GetUInt();
                 root->Invoke("root.Menu_mc.CurrentPage.CloseMessage", nullptr, nullptr, 0);
@@ -367,16 +367,16 @@ namespace frik
     void PipboyOperationHandler::handlePrimaryControllerOperationOnDataPage(GFx::Movie* root, const bool triggerPressed)
     {
         if (triggerPressed) {
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
             if (isQuestTabVisibleOnDataPage(root)) {
-                f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.QuestsTab_mc.QuestsList_mc", f4vr::ScaleformListOp::Select);
+                game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.QuestsTab_mc.QuestsList_mc", game::ScaleformListOp::Select);
             } else {
                 // open quest in map
-                f4vr::invokeScaleformProcessUserEvent(root, "root.Menu_mc.CurrentPage.WorkshopsTab_mc", "XButton");
+                game::invokeScaleformProcessUserEvent(root, "root.Menu_mc.CurrentPage.WorkshopsTab_mc", "XButton");
             }
         } else if (isPrimaryThumbstickPressed()) {
             // open context submenu
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
             if (isQuestTabVisibleOnDataPage(root)) {
                 root->Invoke("root.Menu_mc.CurrentPage.QuestsTab_mc.OnOpenSubmenu", nullptr, nullptr, 0);
             } else {
@@ -394,11 +394,11 @@ namespace frik
         if (isPrimaryGripPressHeldDown()) {
             if (triggerPressed) {
                 // switch world/local maps
-                vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
-                f4vr::invokeScaleformProcessUserEvent(root, "root.Menu_mc.CurrentPage", "XButton");
+                input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
+                game::invokeScaleformProcessUserEvent(root, "root.Menu_mc.CurrentPage", "XButton");
             } else {
                 // zoom map
-                const auto [_, primAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
+                const auto [_, primAxisY] = input::controllers().getThumbstickValue(input::Hand::Primary);
                 if (common::fNotEqual(primAxisY, 0, 0.5f)) {
                     GFx::Value args[1];
                     args[0] = primAxisY / 100.f;
@@ -406,14 +406,14 @@ namespace frik
                 }
             }
         } else if (triggerPressed) {
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
 
             // handle fast travel, custom marker
-            const char* eventName = f4vr::getScaleformBool(root, getCurrentMapPath(root, ".bCanFastTravel").c_str()) ? "MapHolder:activate_marker" : "MapHolder:set_custom_marker";
-            f4vr::invokeScaleformDispatchEvent(root, getCurrentMapPath(root), eventName);
+            const char* eventName = game::getScaleformBool(root, getCurrentMapPath(root, ".bCanFastTravel").c_str()) ? "MapHolder:activate_marker" : "MapHolder:set_custom_marker";
+            game::invokeScaleformDispatchEvent(root, getCurrentMapPath(root), eventName);
         } else if (isPrimaryThumbstickPressed()) {
             // open context submenu
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
             root->Invoke("root.Menu_mc.CurrentPage.OnOpenSubmenu", nullptr, nullptr, 0);
         }
     }
@@ -421,8 +421,8 @@ namespace frik
     void PipboyOperationHandler::handlePrimaryControllerOperationOnRadioPage(GFx::Movie* root, const bool triggerPressed)
     {
         if (triggerPressed) {
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Click);
-            f4vr::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.List_mc", f4vr::ScaleformListOp::Select);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Click);
+            game::doOperationOnScaleformList(root, "root.Menu_mc.CurrentPage.List_mc", game::ScaleformListOp::Select);
         }
     }
 }

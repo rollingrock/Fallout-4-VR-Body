@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-#include "vrcf/VRControllersManager.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace frik
 {

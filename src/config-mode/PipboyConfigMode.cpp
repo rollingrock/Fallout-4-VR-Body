@@ -3,17 +3,18 @@
 #include "Config.h"
 #include "ConfigUIStyle.h"
 #include "FRIK.h"
-#include "common/MatrixUtils.h"
-#include "f4vr/F4VRUtils.h"
-#include "perf/Perf.h"
+#include "core/common/MatrixUtils.h"
+#include "core/game/GameUtils.h"
+#include "core/perf/Perf.h"
 #include "skeleton/Skeleton.h"
 #include "utils.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
-#include "vrcf/VRControllersSuppressor.h"
-#include "vrui/BindingPrompt.h"
-#include "vrui/UIManager.h"
-#include "vrui/UIMultiStateToggleButtonPanel.h"
+#include "vr/game/VRPlayerNodes.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
+#include "vr/input/VRControllersSuppressor.h"
+#include "vr/vrui/BindingPrompt.h"
+#include "vr/vrui/UIManager.h"
+#include "vr/vrui/UIMultiStateToggleButtonPanel.h"
 
 using namespace vrui;
 using namespace common;
@@ -31,8 +32,8 @@ namespace frik
     PipboyConfigMode::~PipboyConfigMode()
     {
         if (_configUI) {
-            g_uiManager->detachElement(_configUI, true);
-            vrcf::VRControllersSuppress.release(PIPBOY_CONFIG_SUPPRESS_KEY);
+            vrui::uiManager().detachElement(_configUI, true);
+            input::suppressor().release(PIPBOY_CONFIG_SUPPRESS_KEY);
         }
     }
 
@@ -57,11 +58,11 @@ namespace frik
         }
 
         // push the panel forward when a weapon is drawn so it doesn't overlap, like the other wand-top configs
-        _configUI->setPosition(0, 0, RE::NiNodeUtils::IsVisible(f4vr::getWeaponNode()) ? 6.0f : 0.0f);
+        _configUI->setPosition(0, 0, RE::NiNodeUtils::IsVisible(game::getWeaponNode()) ? 6.0f : 0.0f);
 
         // while adjusting, hide controllers from the game so it doesn't also navigate the Pipboy menus
         const bool adjusting = _adjustTarget != PipboyAdjustTarget::None;
-        vrcf::VRControllersSuppress.setAllSuppressed(PIPBOY_CONFIG_SUPPRESS_KEY, adjusting);
+        input::suppressor().setAllSuppressed(PIPBOY_CONFIG_SUPPRESS_KEY, adjusting);
 
         // save/reset are only relevant while adjusting a target; disable (rather than hide) them otherwise, exit stays always enabled
         _saveBtn->setDisabled(!adjusting);
@@ -89,9 +90,9 @@ namespace frik
             return;
         }
         if (g_frik.isFavoritesMenuOpen()) {
-            f4vr::closeFavoriteMenu();
+            game::closeFavoriteMenu();
         }
-        vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::RampUp);
+        input::haptics().trigger(input::Hand::Primary, input::HapticPattern::RampUp);
         createConfigUI();
     }
 
@@ -105,13 +106,13 @@ namespace frik
             return;
         }
 
-        g_uiManager->detachElement(_configUI, true);
+        vrui::uiManager().detachElement(_configUI, true);
         _configUI.reset();
         _adjustModeGroup.reset();
         _adjustTarget = PipboyAdjustTarget::None;
 
         // stop suppressing now that we're no longer adjusting
-        vrcf::VRControllersSuppress.release(PIPBOY_CONFIG_SUPPRESS_KEY);
+        input::suppressor().release(PIPBOY_CONFIG_SUPPRESS_KEY);
 
         // restore pipboy scale if it was changed
         if (const auto pipboyModel = getPipboyModelNode()) {
@@ -149,17 +150,17 @@ namespace frik
      */
     void PipboyConfigMode::handleScreenAdjust()
     {
-        const auto [primAxisX, primAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
-        const auto [secAxisX, secAxisY] = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Offhand);
+        const auto [primAxisX, primAxisY] = input::controllers().getThumbstickValue(input::Hand::Primary);
+        const auto [secAxisX, secAxisY] = input::controllers().getThumbstickValue(input::Hand::Offhand);
         if (primAxisX == 0.f && primAxisY == 0.f && secAxisX == 0.f && secAxisY == 0.f) {
             return;
         }
 
-        auto& transform = f4vr::getVRPlayerNodes()->screenNode->local;
-        if (vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
+        auto& transform = game::getVRPlayerNodes()->screenNode->local;
+        if (input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
             // adjust the scale of the screen
             transform.scale = std::fmax(0.1f, transform.scale + correctAdjustmentValue(primAxisY, 100));
-        } else if (vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)) {
+        } else if (input::controllers().isPressHeldDown(input::Hand::Offhand, vr::EVRButtonId::k_EButton_Grip)) {
             // pitch and roll rotation by primary stick, yaw rotation by offhand stick
             const auto rot = MatrixUtils::getMatrixFromEulerAngles(-MatrixUtils::degreesToRads(correctAdjustmentValue(primAxisY, 5)),
                 -MatrixUtils::degreesToRads(correctAdjustmentValue(secAxisY, 5)),
@@ -178,7 +179,7 @@ namespace frik
      */
     void PipboyConfigMode::handleModelScaleAdjust() const
     {
-        const auto primAxisY = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary).y;
+        const auto primAxisY = input::controllers().getThumbstickValue(input::Hand::Primary).y;
         if (primAxisY == 0.f) {
             return;
         }
@@ -206,15 +207,15 @@ namespace frik
     {
         switch (_adjustTarget) {
         case PipboyAdjustTarget::ScreenAdjust:
-            g_config.savePipboyOffset(f4vr::getVRPlayerNodes()->screenNode->local);
-            f4vr::showNotification("Saved Pipboy screen position");
+            g_config.savePipboyOffset(game::getVRPlayerNodes()->screenNode->local);
+            game::showNotification("Saved Pipboy screen position");
             return true;
         case PipboyAdjustTarget::ModelScale:
             // 3rd person Pipboy is null for Fallout London as there is no Pipboy on the arm
             if (const auto pipboyModel = getPipboyModelNode()) {
                 g_config.savePipboyScale(pipboyModel->local.scale);
             }
-            f4vr::showNotification("Saved Pipboy model scale");
+            game::showNotification("Saved Pipboy model scale");
             return true;
         case PipboyAdjustTarget::None:
             return false;
@@ -230,11 +231,11 @@ namespace frik
     {
         switch (_adjustTarget) {
         case PipboyAdjustTarget::ScreenAdjust:
-            f4vr::showNotification("Reset Pipboy screen position to default");
-            f4vr::getVRPlayerNodes()->screenNode->local = g_config.getDefaultPipboyOffset();
+            game::showNotification("Reset Pipboy screen position to default");
+            game::getVRPlayerNodes()->screenNode->local = g_config.getDefaultPipboyOffset();
             break;
         case PipboyAdjustTarget::ModelScale:
-            f4vr::showNotification("Reset Pipboy model scale to default");
+            game::showNotification("Reset Pipboy model scale to default");
             if (const auto pipboyModel = getPipboyModelNode()) {
                 setModelScale(pipboyModel, 1.0f);
             }
@@ -251,7 +252,7 @@ namespace frik
     {
         g_config.togglePipBoyOpenWhenLookAt();
         if (on) {
-            f4vr::showNotification(std::format("Pipboy will open automatically after looking at it for {:.1f} seconds", g_config.pipBoyOnDelay / 1000.f));
+            game::showNotification(std::format("Pipboy will open automatically after looking at it for {:.1f} seconds", g_config.pipBoyOnDelay / 1000.f));
         }
     }
 
@@ -262,7 +263,7 @@ namespace frik
     {
         g_config.togglePipBoyCloseWhenLookAway();
         if (on) {
-            f4vr::showNotification(std::format("Pipboy will close automatically after looking away for {:.1f} seconds", g_config.pipBoyOffDelay / 1000.f));
+            game::showNotification(std::format("Pipboy will close automatically after looking away for {:.1f} seconds", g_config.pipBoyOffDelay / 1000.f));
         }
     }
 
@@ -272,9 +273,9 @@ namespace frik
     void PipboyConfigMode::onDampenScreenModeChanged()
     {
         if (g_config.dampenPipboyScreenMode == DampenPipboyScreenMode::Movement) {
-            f4vr::showNotification("Dampen Pipboy screen by smoothing the movement");
+            game::showNotification("Dampen Pipboy screen by smoothing the movement");
         } else if (g_config.dampenPipboyScreenMode == DampenPipboyScreenMode::HoldInPlace) {
-            f4vr::showNotification("Dampen Pipboy screen by holding it in place where opened.\nHold Pipboy hand grip to move the screen with the arm.");
+            game::showNotification("Dampen Pipboy screen by holding it in place where opened.\nHold Pipboy hand grip to move the screen with the arm.");
         }
     }
 
@@ -286,8 +287,8 @@ namespace frik
     void PipboyConfigMode::appendFooterRows(std::vector<TextRow>& rows) const
     {
         // the screen moves with the sticks every way, the model scales with the primary stick's up / down
-        const auto stick = [](const vrcf::Hand hand, const vrcf::Direction direction) {
-            return vrcf::InputBinding{ .hand = hand, .type = vrcf::ActivationType::AxisDirection, .axis = vrcf::Axis::Thumbstick, .direction = direction };
+        const auto stick = [](const input::Hand hand, const input::Direction direction) {
+            return input::InputBinding{ .hand = hand, .type = input::ActivationType::AxisDirection, .axis = input::Axis::Thumbstick, .direction = direction };
         };
 
         switch (_adjustTarget) {
@@ -297,19 +298,21 @@ namespace frik
             break;
         case PipboyAdjustTarget::ScreenAdjust:
             rows.push_back({ .spans = { { .text = "ADJUST:  " } } });
-            appendBindingPrompt(rows.back().spans, { stick(vrcf::Hand::Primary, vrcf::Direction::Any) }, CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, { stick(input::Hand::Primary, input::Direction::Any) }, CONFIG_FOOTER_PROMPT_STYLE);
             rows.back().spans.push_back({ .text = " / " });
-            appendBindingPrompt(rows.back().spans, { stick(vrcf::Hand::Offhand, vrcf::Direction::Any) }, CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, { stick(input::Hand::Offhand, input::Direction::Any) }, CONFIG_FOOTER_PROMPT_STYLE);
             rows.push_back({ .spans = { { .text = "+ROTATION: " } } });
             appendBindingPrompt(rows.back().spans,
-                { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
+                { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_Grip },
                 CONFIG_FOOTER_PROMPT_STYLE);
             rows.back().spans.push_back({ .text = "  +SCALE: " });
-            appendBindingPrompt(rows.back().spans, { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::HoldDown, .button = vr::k_EButton_A }, CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans,
+                { .hand = input::Hand::Offhand, .type = input::ActivationType::HoldDown, .button = vr::k_EButton_A },
+                CONFIG_FOOTER_PROMPT_STYLE);
             break;
         case PipboyAdjustTarget::ModelScale:
             rows.push_back({ .spans = { { .text = "ADJUST:  " } } });
-            appendBindingPrompt(rows.back().spans, { stick(vrcf::Hand::Primary, vrcf::Direction::UpDown) }, CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, { stick(input::Hand::Primary, input::Direction::UpDown) }, CONFIG_FOOTER_PROMPT_STYLE);
             if (g_config.isEditingForModsConfig()) {
                 rows.emplace_back("CHANGES GO TO MODS CONFIG: SAVE THERE");
             }
@@ -372,7 +375,7 @@ namespace frik
 
         // Shown to the left of the mode group when the Pipboy isn't on the wrist (only model scale stays relevant).
         _notOnWristMsg = std::make_shared<UITextPanel>("NotOnWristMsg", 2.0f, 2.0f);
-        _notOnWristMsg->setStyle(F4VR_PANEL_STYLE);
+        _notOnWristMsg->setStyle(F4CF_PANEL_STYLE);
         _notOnWristMsg->setTextHeight(0.2f);
         _notOnWristMsg->setContent([](std::vector<TextRow>& rows) {
             rows.emplace_back("ENABLE PIPBOY ON-WRIST FOR FULL EXPERIENCE");
@@ -454,7 +457,7 @@ namespace frik
         row3Container->addElement(exitBtn);
 
         const auto header = std::make_shared<UITextPanel>("Title");
-        header->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color });
+        header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
         header->setContent([](std::vector<TextRow>& rows) {
             rows.emplace_back("FRIK: PIPBOY CONFIGURATION", std::nullopt, render::TextDecoration::Underline);
@@ -463,7 +466,7 @@ namespace frik
         // One footer whose rows follow the current adjust target. Its rows are only asked for while the UI
         // is attached, and the UI is detached before this config mode goes.
         const auto footer = std::make_shared<UITextPanel>("Footer");
-        footer->setStyle(F4VR_PANEL_STYLE);
+        footer->setStyle(F4CF_PANEL_STYLE);
         footer->setTextHeight(CONFIG_FOOTER_TEXT_HEIGHT);
         footer->setContent([this](std::vector<TextRow>& rows) {
             appendFooterRows(rows);
@@ -479,6 +482,6 @@ namespace frik
         _configUI->addElement(row1Container);
         _configUI->addElement(header);
 
-        g_uiManager->attachPresetToPrimaryWandTop(_configUI, { 0, 0, 0 });
+        vrui::uiManager().attachPresetToPrimaryWandTop(_configUI, { 0, 0, 0 });
     }
 }

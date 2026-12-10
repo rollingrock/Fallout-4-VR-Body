@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "Config.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 // FRIK's config as it ships: data/config/FRIK.toml, embedded in this executable as in FRIK's DLL.
 

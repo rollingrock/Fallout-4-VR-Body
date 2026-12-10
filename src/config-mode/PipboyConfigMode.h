@@ -1,11 +1,11 @@
 #pragma once
 
 #include "skeleton/Skeleton.h"
-#include "vrui/UIButtonPanel.h"
-#include "vrui/UIContainer.h"
-#include "vrui/UITextPanel.h"
-#include "vrui/UIToggleButtonPanel.h"
-#include "vrui/UIToggleGroupContainer.h"
+#include "vr/vrui/UIButtonPanel.h"
+#include "vr/vrui/UIContainer.h"
+#include "vr/vrui/UITextPanel.h"
+#include "vr/vrui/UIToggleButtonPanel.h"
+#include "vr/vrui/UIToggleGroupContainer.h"
 
 namespace frik
 {

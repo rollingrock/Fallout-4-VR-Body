@@ -3,15 +3,15 @@
 #include "Config.h"
 #include "FRIK.h"
 #include "api/RecoilControllerRuntime.h"
-#include "common/CommonUtils.h"
-#include "common/MatrixUtils.h"
-#include "common/Quaternion.h"
-#include "f4vr/F4VRUtils.h"
+#include "core/common/CommonUtils.h"
+#include "core/common/MatrixUtils.h"
+#include "core/common/Quaternion.h"
+#include "core/game/GameUtils.h"
 #include "skeleton/QuaternionSmoothing.h"
 #include "utils.h"
 
 using namespace common;
-using namespace f4vr;
+using namespace game;
 
 namespace
 {

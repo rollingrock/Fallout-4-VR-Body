@@ -10,18 +10,18 @@
 #include "FRIK.h"
 #include "HandPoseData.h"
 #include "HandPoseMath.h"
-#include "common/MatrixUtils.h"
-#include "common/Quaternion.h"
-#include "f4vr/F4VRSkelly.h"
-#include "f4vr/F4VRUtils.h"
-#include "perf/Perf.h"
+#include "core/common/MatrixUtils.h"
+#include "core/common/Quaternion.h"
+#include "core/game/GameUtils.h"
+#include "core/perf/Perf.h"
 #include "skeleton/QuaternionSmoothing.h"
 #include "utils.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/game/Skelly.h"
+#include "vr/input/VRControllersManager.h"
 
 using namespace common;
-using namespace f4vr;
-using namespace vrcf;
+using namespace game;
+using namespace input;
 using namespace frik::skeleton::data;
 
 namespace
@@ -30,21 +30,21 @@ namespace
      * Map a (non-thumb) finger to the controller button that should drive its dynamic curl.
      * The index finger follows the trigger; the bottom three fingers (middle, ring, pinky) follow the grip.
      */
-    VRButtonId getTrackedButton(const std::string& bone)
+    vr::EVRButtonId getTrackedButton(const std::string& bone)
     {
-        return frik::HandPoseMath::boneToFingerIndex(bone) == 1 ? k_EButton_SteamVR_Trigger : k_EButton_Grip;
+        return frik::HandPoseMath::boneToFingerIndex(bone) == 1 ? vr::k_EButton_SteamVR_Trigger : vr::k_EButton_Grip;
     }
 
     /**
      * Map a tracked finger button to its analog curl-depth axis, when the controller exposes one.
      * Touch-only inputs (face buttons, thumbstick) report no axis.
      */
-    std::optional<Axis> getTrackedButtonAxis(const VRButtonId button)
+    std::optional<Axis> getTrackedButtonAxis(const vr::EVRButtonId button)
     {
         switch (button) { // NOLINT(clang-diagnostic-switch-enum)
-        case k_EButton_SteamVR_Trigger:
+        case vr::k_EButton_SteamVR_Trigger:
             return Axis::Trigger;
-        case k_EButton_Grip:
+        case vr::k_EButton_Grip:
             return Axis::Grip;
         default:
             return std::nullopt;
@@ -68,13 +68,13 @@ namespace
      */
     DynamicThumbCurl resolveDynamicThumbCurl(const Hand hand)
     {
-        if (VRControllers.isTouching(hand, k_EButton_A)) {
+        if (input::controllers().isTouching(hand, vr::k_EButton_A)) {
             return { .curl = 0.7f, .splay = 0.2f };
         }
-        if (VRControllers.isTouching(hand, k_EButton_ApplicationMenu)) {
+        if (input::controllers().isTouching(hand, vr::k_EButton_ApplicationMenu)) {
             return { .curl = 0.2f, .splay = 0.1f };
         }
-        if (VRControllers.isTouching(hand, k_EButton_SteamVR_Touchpad)) {
+        if (input::controllers().isTouching(hand, vr::k_EButton_SteamVR_Touchpad)) {
             return { .curl = 0.4f, .splay = 0.3f };
         }
         return { .curl = 0.0f, .splay = 0.0f };
@@ -595,14 +595,14 @@ namespace frik
             constexpr float DYNAMIC_CURL_ON_TOUCH = 0.35f;
             const auto button = getTrackedButton(boneName);
             const bool rightTriggerIdentityRemapped =
-                boneHand == Hand::Right && button == k_EButton_SteamVR_Trigger && !RE::VRSettings::IsLeftHandedMode() && g_frik.isWeaponInLeftHand();
+                boneHand == Hand::Right && button == vr::k_EButton_SteamVR_Trigger && !RE::VRSettings::IsLeftHandedMode() && g_frik.isWeaponInLeftHand();
             if (!rightTriggerIdentityRemapped) {
                 const auto axis = getTrackedButtonAxis(button);
-                const float axisVal = axis ? VRControllers.getAxisValue(boneHand, *axis).x : 0.0f;
+                const float axisVal = axis ? input::controllers().getAxisValue(boneHand, *axis).x : 0.0f;
                 if (axisVal > 0.1f) {
                     // Past the deadzone the analog axis drives curl from the touch baseline up to a full fist.
                     curl = DYNAMIC_CURL_ON_TOUCH + (1.0f - DYNAMIC_CURL_ON_TOUCH) * std::clamp(axisVal, 0.0f, 1.0f);
-                } else if (axisVal > 0.001f || VRControllers.isTouching(boneHand, button)) {
+                } else if (axisVal > 0.001f || input::controllers().isTouching(boneHand, button)) {
                     // Resting on or lightly holding the control curls to the baseline only.
                     curl = DYNAMIC_CURL_ON_TOUCH;
                 }
@@ -696,9 +696,9 @@ namespace frik
     bool HandPose::shouldUsePointingPose(const bool isLeft)
     {
         const auto hand = isLeft ? Hand::Left : Hand::Right;
-        return !VRControllers.isTouching(hand, vr::k_EButton_SteamVR_Trigger) &&
-               (VRControllers.getAxisValue(hand, Axis::Grip).x > 0.01f || VRControllers.isTouching(hand, k_EButton_Grip)) &&
-               (VRControllers.isTouching(hand, vr::k_EButton_A) || VRControllers.isTouching(hand, vr::k_EButton_ApplicationMenu));
+        return !input::controllers().isTouching(hand, vr::k_EButton_SteamVR_Trigger) &&
+               (input::controllers().getAxisValue(hand, Axis::Grip).x > 0.01f || input::controllers().isTouching(hand, vr::k_EButton_Grip)) &&
+               (input::controllers().isTouching(hand, vr::k_EButton_A) || input::controllers().isTouching(hand, vr::k_EButton_ApplicationMenu));
     }
 
     /**
@@ -707,9 +707,9 @@ namespace frik
     bool HandPose::shouldUseThumbsUpPose(const bool isLeft)
     {
         const auto hand = isLeft ? Hand::Left : Hand::Right;
-        return VRControllers.isTouching(hand, k_EButton_Grip) && VRControllers.isTouching(hand, vr::k_EButton_SteamVR_Trigger) &&
-               !VRControllers.isTouching(hand, vr::k_EButton_SteamVR_Touchpad) && !VRControllers.isTouching(hand, vr::k_EButton_A) &&
-               !VRControllers.isTouching(hand, vr::k_EButton_ApplicationMenu);
+        return input::controllers().isTouching(hand, vr::k_EButton_Grip) && input::controllers().isTouching(hand, vr::k_EButton_SteamVR_Trigger) &&
+               !input::controllers().isTouching(hand, vr::k_EButton_SteamVR_Touchpad) && !input::controllers().isTouching(hand, vr::k_EButton_A) &&
+               !input::controllers().isTouching(hand, vr::k_EButton_ApplicationMenu);
     }
 
     /**
