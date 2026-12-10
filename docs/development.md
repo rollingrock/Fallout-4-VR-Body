@@ -36,6 +36,18 @@ cmake --build build --config Release --target package_mod
 ```
 - The `package_mod` target builds the plugin if needed and creates a 7-Zip package of the mod in `build/package`. A plain build does not package.
 
+Check the Mods Config page (pre-commit and CI run it too):
+```
+cmake -P cmake/check-config-spec.cmake
+```
+- It reads `data/mod/ModsConfigFO4/Config/FRIK/spec.json` as Mods Config FO4 VR does, against `data/config/FRIK.toml`, with FRIK's texts staged so the spec's `$frikText.config.*` tokens resolve.
+
+## Texts
+Every text the player sees, in the in-VR configs, the HUD messages and the Mods Config page, is a key of `data/strings/FRIK_en.txt`, with a translation per language beside it (`FRIK_<language>.txt`). The build installs them in `Interface\Translations`.
+- A new text: add its `$frikText.<area>.<name>` line to `FRIK_en.txt` and show it with `common::text("frikText.<area>.<name>")` (or a `$frikText.config.*` token in the config spec).
+- `ctest` checks the texts: every key the code and the spec show is in the English and the other way round, and each translation has the English's keys, `{}` and tags. A text added to the English fails it until every translation has it.
+- Translating: [translating.md](translating.md).
+
 Build for profiling with [Tracy](https://github.com/wolfpld/tracy):
 ```
 cmake --build build --config Tracy

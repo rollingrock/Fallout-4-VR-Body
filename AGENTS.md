@@ -6,7 +6,7 @@ This file provides guidance to OpenAI Codex when working with code in this repos
 
 FRIK (Fallout 4 VR Body) is a Fallout 4 VR mod that adds full-body IK, weapon repositioning, an in-VR Pipboy, and hand-pose / finger control. It builds as an F4SE plugin DLL (`FRIK.dll`).
 
-The project is built on top of [FO4-CommonFramework](external/FO4-CommonFramework/CLAUDE.md), which is included as a git submodule and provides the plugin lifecycle (`ModBase`), config base (`ConfigBase`), VR controller framework (`vrcf`), VR UI widgets (`vrui`), and game/skeleton helpers (`f4vr`, `f4sevr`). Reading the framework's `CLAUDE.md` is the fastest way to understand the namespaces (`f4cf::`, `f4cf::game`, `f4cf::input`, `f4cf::vrui`, `f4cf::common`) and the `ModBase` lifecycle hooks.
+The project is built on top of [FO4-CommonFramework](external/FO4-CommonFramework/CLAUDE.md), which is included as a git submodule and provides the plugin lifecycle (`ModBase`), config base (`ConfigBase`), VR controller input (`input`), VR UI panels (`vrui`), and game/skeleton helpers (`game`) on [FO4-CommonLib](external/FO4-CommonFramework/external/FO4-CommonLib/README.md), which holds every game address FRIK calls and hooks (`RE::VRHookSites`). Reading the framework's `CLAUDE.md` is the fastest way to understand the namespaces (`f4cf::`, `f4cf::game`, `f4cf::input`, `f4cf::vrui`, `f4cf::common`) and the `ModBase` lifecycle hooks.
 
 ## Build
 
@@ -21,7 +21,7 @@ The project is built on top of [FO4-CommonFramework](external/FO4-CommonFramewor
 cmake --preset default        # uses vs2026 by default
 ```
 For local development, copy `CMakeUserPresets.json.template` → `CMakeUserPresets.json` and set:
-- `POST_BUILD_COPY_PLUGIN: true` and `COPY_PLUGIN_BASE_PATH` to your MO2 mod folder(s) (semicolon-separated for multiple) — this auto-copies `FRIK.dll` + `.pdb` to `<path>/F4SE/Plugins/` after every build, and `data/mod`'s changed files to `<path>/` on every build, even when the DLL is up to date (the framework's `f4cf_copy_to_game`).
+- `POST_BUILD_COPY_PLUGIN: true` and `COPY_PLUGIN_BASE_PATH` to your MO2 mod folder(s) (semicolon-separated for multiple) — this auto-copies `FRIK.dll` + `.pdb` to `<path>/F4SE/Plugins/` after every build, and `data/mod`'s changed files to `<path>/`, and the texts of `data/strings/` to `<path>/Interface/Translations/`, on every build, even when the DLL is up to date (the framework's `f4cf_copy_to_game`).
 - `COPY_PLUGIN_CONFIGURATIONS` to limit that copy to some build configurations: `all` (default) or a `;` list such as `Release` or `Debug;RelWithDebInfo` (case-insensitive, unknown names fail at configure). Resolved per configuration with `$<CONFIG:...>` in the framework's `cmake/copy-to-game.cmake`, so it holds for build presets, `cmake --build` and the VS IDE alike. Set it to `Release;Tracy` to keep a debugging build from landing on a test rig.
 - `F4VR_COMMON_FRAMEWORK_PATH` to point to a sibling checkout of FO4-CommonFramework if you want to develop against it instead of the submodule.
 
@@ -33,7 +33,7 @@ Then read `build_output.txt`. The solution is multi-config, so without `--config
 
 The `Tracy` configuration (build preset `tracy`, or `custom-tracy` from the user template) is the Release build plus the Tracy profiler client, copied to the mod folder like any other build. The framework adds it; anything `CMakeLists.txt` gives Release only it gives `$<CONFIG:Release,Tracy>`. See the framework's [perf README](external/FO4-CommonFramework/src/core/perf/README.md#tracy).
 
-**Tests:** `ctest --test-dir build -C Release` after a build runs the Catch2 unit tests for pure logic with no game dependency: FRIK's own in [tests/](tests/) and the framework's in its `tests/`, which FRIK turns on (`F4CF_BUILD_TESTS`) so a normal build builds both. `-DFRIK_BUILD_TESTS=OFF` drops both. A test of framework code belongs in the framework.
+**Tests:** `ctest --test-dir build -C Release` after a build runs the Catch2 unit tests, which need no game: FRIK's own in [tests/](tests/) and the framework's in its `tests/`, which FRIK turns on (`F4CF_BUILD_TESTS`) so a normal build builds both. `-DFRIK_BUILD_TESTS=OFF` drops both. A test of framework code belongs in the framework. FRIK's are built of the framework's test pieces ([mod-tests.md](external/FO4-CommonFramework/docs/mod-tests.md)) as two executables: `FRIK_tests` compiles plain-std sources by themselves (the first choice: keep pure logic in such files), and `FRIK_linked_tests` (`tests/linked/`) links FRIK's sources with the framework and CommonLibF4, with no game in the process. Test files sit in a folder per `src/` area (`tests/weapon-position/`, `tests/linked/`), which starts each CTest name (`weapon-position: Grip mode: ...`); a file is named `*Tests.cpp`, unique across folders, and its tests `"Subject: ..."`. `tests/linked/TextsTests.cpp` checks FRIK's texts (see Texts below).
 
 ## Architecture
 
@@ -56,9 +56,9 @@ The `Tracy` configuration (build preset `tracy`, or `custom-tracy` from the user
 4. `PlayerControlsHandler::onFrameUpdate` — enable/disable player movement based on UI state
 5. `WeaponPositionAdjuster::onFrameUpdate` — weapon offsets, offhand grip, reposition mode
 6. `Pipboy::onFrameUpdate` — wrist Pipboy logic, finger interaction, flashlight
-7. `vrui::uiManager().onFrameUpdate` — VR UI widgets (driven by `FrameUpdateContext` adapter that exposes the offhand index-finger tip and hand-pointing pose)
+7. `vrui::uiManager().onFrameUpdate` — VR UI widgets. FRIK calls it here, so the framework skips its own call after `onFrameUpdate`; in a frame with no skeleton the framework's call runs. The framework finds the pressing fingertip, and points the hand through the handler FRIK sets in `onGameLoaded` (`setHandPointingHandler` → `HandPose::setForceHandPointingPose`)
 8. `MainConfigMode` + `PipboyConfigMode` — config UI rendering
-9. `updateWorldFinal` — three engine-level scene-graph updates (`BSFadeNode_MergeWorldBounds`, `BSFlattenedBoneTree_UpdateBoneArray`, `BSFadeNode_UpdateGeomArray`) needed for cull geometry, finger position, and Pipboy interaction to work correctly
+9. `updateWorldFinal` — three engine-level scene-graph updates (`BSFadeNode::MergeWorldBounds`, `BSFlattenedBoneTree::UpdateBoneArray`, `BSFadeNode::UpdateGeomArray`) needed for cull geometry, finger position, and Pipboy interaction to work correctly
 
 `FRIK::smoothMovement` is invoked from a separate hook (not from `onFrameUpdate`).
 
@@ -84,13 +84,21 @@ The `Tracy` configuration (build preset `tracy`, or `custom-tracy` from the user
 ### Config
 
 [src/Config.h](src/Config.h) / [src/Config.cpp](src/Config.cpp) extends `f4cf::ConfigBase`. Files live under `%USERPROFILE%\Documents\My Games\Fallout4VR\FRIK_Config\`:
-- `FRIK.toml` — main settings (also embedded as RCDATA `IDR_FRIK_CONFIG` from `data/config/FRIK.toml`, extracted on first run). `Config::loadConfigInternal` reads each value as `config[section][key].value_or(default)`; the in-game menus save through `Config::save()`, one `saveConfigValues` for all the values they change, and single toggles through `saveConfigValue`. A player's `FRIK.ini` from before the move to TOML is imported by the framework on the first run, as version 0 of the TOML updated to the shipped version, and kept as `FRIK_backup_v<N>.ini`. Bump `[Debug] iVersion` when the shipped file changes; a value that changes type or name is moved in `updateConfigToLatestVersionCustom`, where FRIK moves an imported `FRIK.ini`'s three legacy grip flags (version 0) to `iTwoHandedGripMode`
+- `FRIK.toml` — main settings (also embedded as RCDATA `IDR_FRIK_CONFIG` from `data/config/FRIK.toml`, extracted on first run). `Config::loadConfigInternal` reads each value as `config[section][key].value_or(default)`; the in-game configs keep their changes through `Config::saveMainValues` (the body adjustment's Save through `saveBodyAdjustment`), which hands them to Mods Config FO4 VR's menu as pending edits while an adjustment was opened from its page there (`Config::setEditingForModsConfig`), and otherwise writes them to the file and has the menu read FRIK's values again. FRIK sets a value in memory before it hands it over: the menu's preview of a handed-over value only records the override, without reloading the config. A value the menu refuses, as one past the end of its slider, is put back to the last one it took, so an adjustment stops at the slider's end; it is never written to the file instead. A player's `FRIK.ini` from before the move to TOML is imported by the framework on the first run, as version 0 of the TOML updated to the shipped version, and kept as `FRIK_backup_v<N>.ini`. Bump `[Debug] iVersion` when the shipped file changes; a value that changes type or name is moved in `updateConfigToLatestVersionCustom`, where FRIK moves an imported `FRIK.ini`'s three legacy grip flags (version 0) to `iTwoHandedGripMode`
 - `FRIK_FOLVR.toml` — Fallout London VR settings. `Config::reloadForFalloutLondonVR()` **switches** the config to this file (`ConfigBase::switchConfigFile`); it is not merged over `FRIK.toml`, so any key absent from it falls back to the hardcoded default in `Config.cpp`, not to the user's `FRIK.toml` value. The file is not shipped in `data/` and is not an embedded resource: a first run creates it from FRIK's embedded default, or imports a `FRIK_FOLVR.ini` beside it
 - `Mesh_Hide/face.ini`, `skins.ini`, `slots.ini` — geometry hide lists
 - `Pipboy_Offsets/*.json` — per-Pipboy-style world offsets
 - `Weapons_Offsets/*.json` — per-weapon offsets, by mode (`WeaponOffsetsMode`: Weapon / PrimaryHand / OffHand / Throwable / BackOfHandUI) with `_PA` and `_left` suffix variants
 
 `g_config.fEqual()` and friends — see "Conventions" below for float comparisons. The base class auto-reloads on file change via the file watcher.
+
+### Texts
+
+Every text the player sees is translatable, through the framework's `common::Texts` ([common README](external/FO4-CommonFramework/src/core/common/README.md#a-mods-texts), [translations.md](external/FO4-CommonFramework/docs/translations.md)):
+- [data/strings/FRIK_en.txt](data/strings/FRIK_en.txt) is the English: one `$key<TAB>text` a line, `{}` a value, `\n` a line break. Beside it, `FRIK_<language>.txt` per language (11, machine-translated). The build and the package write them into `Interface\Translations\`, the English followed by the framework's `f4cf.` keys; `FRIK::onGameLoaded` loads them in the game's language, or in Mods Config's menu language, which the framework follows.
+- Keys start with `frikText.`: F4SE loads a UTF-16 `FRIK_<language>.txt` into the game's shared table for `FRIK.esp`, and `frik.` is taken by FRIK's hand pose and API tags, which the texts test would read as keys. Then the area: `main.` / `body.` / `pipboy.` / `weapon.` / `common.` / `footer.` / `selfie.` for the in-VR configs (capitals, short button lines), `notify.` for HUD messages, `config.` for the Mods Config page (a setting is `config.<its TOML key>`, with `.help` and `.<option>`; a label several rows share is `config.label.*`).
+- Code shows a text with `common::text("frikText...")` / `common::formatText(...)`, the key written whole as a literal so the test sees it. The config spec and the quick launch entry use `$frikText.config.*` tokens, which Mods Config resolves from the same files. Spaces around a footer label stay in the code, not the file.
+- `tests/linked/TextsTests.cpp` fails on an English key no code or spec shows, a key shown that the English lacks, and a translation missing a key, a `{}`, a `\n` or a tag. So a new text goes in `FRIK_en.txt` and in every translation, translated there too ([docs/translating.md](docs/translating.md) is the translators' guide).
 
 ### Public C API for other mods
 
@@ -117,6 +125,7 @@ For mods that want a button in FRIK's main config menu: they call `registerOpenM
 - **ROCK (two-handed grips, hand claims)** — publishes hand transforms from a `BeforeArmSolve` frame callback, reports its grips with `setOffHandGripping` (so `FRIK::isOffHandGrippingWeapon` and the Pip-Boy guards honour them), and parents the weapon under the left hand with `setWeaponNodeParentHand` (`FRIK::isWeaponInLeftHand` is what the skeleton, hand pose and recoil key on). While `blockPrimaryWeaponNodeOwnership` is held FRIK leaves the weapon node as the mod set it; the arm update presents FRIK's glue to the game and restores the node, so the hands still follow the controllers.
 - **Fallout London VR** — detected via `isFalloutLondonVRModLoaded()`; loads `FRIK_FOLVR.ini` overrides and switches Pipboy to "Attaboy" mode. Can be force-disabled with `ignoreFalloutLondonVR`.
 - **Immersive Flashlight VR** — if loaded, FRIK skips its embedded flashlight to avoid conflict.
+- **Mods Config FO4 VR** — FRIK's pages in the menu are the config spec [data/mod/ModsConfigFO4/Config/FRIK/spec.json](data/mod/ModsConfigFO4/Config/FRIK/spec.json), its texts `$frikText.config.*` tokens (see Texts). `cmake -P cmake/check-config-spec.cmake` (pre-commit and CI) checks it as the menu reads it, against `data/config/FRIK.toml`, with the texts staged so the tokens resolve. Its settings are `live`: the framework previews each change as a session override of the file FRIK loaded, which the spec's file follows with `pathFromClientState: configFile` (so it edits `FRIK_FOLVR.toml` under Fallout London VR). `FRIK::registerModsConfigEntry` adds FRIK's part of the client: the quick launch entry and the functions of the spec's buttons, which open FRIK's configs at once (the menu calls on the game thread) with the menu minimized until the last of them closes (`restoreModsConfigMenuOnConfigClose`), an adjustment opened from its page handing its changes to the menu with `setPendingValue` so its Save writes them and its Discard takes them back (body adjustment and the Pip-Boy model scale have no Save then: they hand their values over as they change; see Config above), while FRIK's main config, opened from the quick launch entry, saves as it does without Mods Config, and the `pipboyPlacement` state, the game's own Pip-Boy location (FO4-CommonLib's `RE::VRSettings::GetPipboyPlacement`/`SetPipboyPlacement`), which a stepper sets and the wrist-only rows key on.
 
 ## Conventions
 
@@ -126,3 +135,4 @@ For mods that want a button in FRIK's main config menu: they call `registerOpenM
 - **PCH:** [src/PCH.h](src/PCH.h) is precompiled — `F4SE/F4SE.h`, `RE/Fallout.h`, `REL/Relocation.h`, `Logger.h`, `Version.h`, and `using namespace f4cf` are implicit in every TU.
 - **Logging:** Use `logger::trace/debug/info/warn/error` (spdlog wrappers). `logger::sample(ms, ...)` rate-limits noisy logs to once per `ms`.
 - **No in-source builds:** CMake hard-fails if you try.
+- **Player-visible text:** never a string literal in the code or the config spec: a `frikText.` key of `data/strings/FRIK_en.txt` (see Texts). Log messages stay English literals.
