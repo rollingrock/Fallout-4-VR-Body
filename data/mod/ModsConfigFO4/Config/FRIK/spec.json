@@ -2,7 +2,7 @@
   "minSchemaVersion": 1,
   "modName": "FRIK",
   "displayName": "FRIK",
-  "help": "Your full body in VR: its size and posture, the Pip-Boy, the flashlight, two-handed weapons, and smooth movement.",
+  "help": "$frikText.config.help",
   "category": "VR",
   "specVersion": 1,
   "f4sePluginRequirements": ["F4VRBody"],
@@ -29,29 +29,29 @@
     },
     {
       "type": "text",
-      "text": "<font color='#AAAAAA' size=13>Version: {clientState:modVersion}</font>",
+      "text": "$frikText.config.version",
       "html": true
     },
     {
       "type": "section",
-      "text": "About",
+      "text": "$frikText.config.section.about",
       "content": [
         {
           "type": "text",
-          "text": "FRIK brings your full body to Fallout 4 VR. Full-body inverse kinematics move the arms and legs from where your headset and controllers are, so you see your own body, in power armor too."
+          "text": "$frikText.config.about"
         }
       ]
     },
     { "type": "spacer" },
     {
       "type": "section",
-      "text": "Help",
+      "text": "$frikText.config.section.help",
       "content": [
         {
           "type": "button",
-          "text": "FRIK wiki",
-          "help": "Opens the FRIK wiki in your browser. Take off the headset to read it on your monitor.",
-          "buttonText": "Open",
+          "text": "$frikText.config.frikWiki",
+          "help": "$frikText.config.frikWiki.help",
+          "buttonText": "$frikText.config.button.open",
           "action": {
             "type": "OpenURL",
             "url": "https://github.com/rollingrock/Fallout-4-VR-Body/blob/main/docs/README.md"
@@ -60,27 +60,27 @@
         { "type": "spacer" },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Your body:</font> On the Body page, select \"Adjust the body in the game\" to align your virtual body with your headset. While adjusting, press A on your primary hand (X when left-handed) to see yourself in selfie mode.",
+          "text": "$frikText.config.guide.yourBody",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Wrist Pip-Boy:</font> Set the game's Pip-Boy location to Wrist. Look at your wrist to open it, or tap your offhand trigger while looking at it. Look away or tap your offhand grip to close it.",
+          "text": "$frikText.config.guide.wristPipBoy",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Weapon alignment:</font> Draw a weapon, then select \"Adjust the weapon in the game\" on the Weapons page to fine-tune its position in your hand and where your offhand grips it. Settings are saved separately for each weapon.",
+          "text": "$frikText.config.guide.weaponAlignment",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Two-handed weapons:</font> Bring your offhand to the weapon's barrel and hold the grip button to aim with both hands. Release the button to let go.",
+          "text": "$frikText.config.guide.twoHandedWeapons",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Flashlight:</font> With the light on, bring a hand to your head until you feel a vibration, then tap that hand's grip button to take the light. Bring it back to your head and tap grip again to return it.",
+          "text": "$frikText.config.guide.flashlight",
           "html": true,
           "visibleWhen": {
             "not": {
@@ -90,7 +90,7 @@
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Camera smoothing:</font> Reduces camera shaking when walking over stairs and uneven ground. Adjust it or turn it off on the Smooth movement page.",
+          "text": "$frikText.config.guide.cameraSmoothing",
           "html": true
         }
       ]
@@ -98,21 +98,21 @@
     { "type": "spacer" },
     {
       "type": "section",
-      "text": "Developer",
+      "text": "$frikText.config.section.developer",
       "isCollapsible": true,
       "collapsed": true,
       "content": [
         {
           "type": "stepper",
           "valueType": "int",
-          "text": "Log level",
-          "help": "How much FRIK writes to FRIK.log.",
+          "text": "$frikText.config.logLevel",
+          "help": "$frikText.config.logLevel.help",
           "default": 2,
           "valueOptions": {
             "options": [
-              { "value": 2, "text": "Info", "help": "The basic log." },
-              { "value": 1, "text": "Debug", "help": "More logs, to find a problem." },
-              { "value": 0, "text": "Trace", "help": "A lot of logs, every frame. Slows the game." }
+              { "value": 2, "text": "$frikText.config.logLevel.info", "help": "$frikText.config.logLevel.info.help" },
+              { "value": 1, "text": "$frikText.config.logLevel.debug", "help": "$frikText.config.logLevel.debug.help" },
+              { "value": 0, "text": "$frikText.config.logLevel.trace", "help": "$frikText.config.logLevel.trace.help" }
             ]
           },
           "storage": { "path": ["Debug", "iLogLevel"] }
@@ -120,16 +120,16 @@
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "VR UI dev layout",
-          "help": "Tunes the placement of FRIK's in-world config UI through a dev layout file while the game runs.",
+          "text": "$frikText.config.vruiDevLayout",
+          "help": "$frikText.config.vruiDevLayout.help",
           "default": false,
           "storage": { "path": ["Debug", "bVRUIDevLayout"] }
         },
         {
           "type": "button",
-          "text": "Dev layout file",
-          "help": "Opens the dev layout file on your desktop. Take off the headset to edit it; a saved edit shows in the game at once.",
-          "buttonText": "Open",
+          "text": "$frikText.config.openDevLayoutFile",
+          "help": "$frikText.config.openDevLayoutFile.help",
+          "buttonText": "$frikText.config.button.open",
           "icon": "window",
           "action": {
             "type": "CallNativeFunction",
@@ -142,27 +142,27 @@
   ],
   "pages": [
     {
-      "pageDisplayName": "Body",
-      "help": "Your body under the headset: its posture, what of it is hidden, the arms, and the world scale.",
+      "pageDisplayName": "$frikText.config.page.body",
+      "help": "$frikText.config.page.body.help",
       "content": [
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "Playing seated",
-          "help": "Uses the seated postures below in place of the standing ones. Turn it on when you play sitting down.",
+          "text": "$frikText.config.isPlayingSeated",
+          "help": "$frikText.config.isPlayingSeated.help",
           "default": false,
           "storage": { "path": ["Fallout4VRBody", "bIsPlayingSeated"] }
         },
         {
           "type": "section",
-          "text": "Posture",
-          "help": "Where your body is under the headset. Standing, seated, and both in power armor each keep their own values.",
+          "text": "$frikText.config.section.posture",
+          "help": "$frikText.config.section.body.posture.help",
           "content": [
             {
               "type": "button",
-              "text": "Adjust the body in the game",
-              "help": "Opens FRIK's body adjustment in the game, to set the posture you are in now while you see your body.",
-              "buttonText": "Open",
+              "text": "$frikText.config.openBodyAdjustmentConfig",
+              "help": "$frikText.config.openBodyAdjustmentConfig.help",
+              "buttonText": "$frikText.config.button.open",
               "style": "important",
               "icon": "hand",
               "action": {
@@ -172,15 +172,15 @@
             },
             {
               "type": "section",
-              "text": "Standing",
+              "text": "$frikText.config.section.standing",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Headset up",
-                  "help": "How high the headset is above the body. Higher lowers the body under your view.",
+                  "text": "$frikText.config.label.headsetUp",
+                  "help": "$frikText.config.label.headsetUp.help",
                   "default": 8.6,
                   "valueOptions": {
                     "min": -20.0,
@@ -194,8 +194,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body up",
-                  "help": "Raises or lowers the body under the headset.",
+                  "text": "$frikText.config.label.bodyUp",
+                  "help": "$frikText.config.label.bodyUp.help",
                   "default": -4.2,
                   "valueOptions": {
                     "min": -30.0,
@@ -209,8 +209,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Leg slack",
-                  "help": "How much the knees bend. Higher bends them more.",
+                  "text": "$frikText.config.label.legSlack",
+                  "help": "$frikText.config.label.legSlack.help",
                   "default": 0.0,
                   "valueOptions": {
                     "min": -10.0,
@@ -224,8 +224,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body forward",
-                  "help": "Moves the body forward or back. Lower moves it back, so you do not see into your chest.",
+                  "text": "$frikText.config.label.bodyForward",
+                  "help": "$frikText.config.label.bodyForward.help",
                   "default": -3.0,
                   "valueOptions": {
                     "min": -30.0,
@@ -240,15 +240,15 @@
             },
             {
               "type": "section",
-              "text": "Standing in power armor",
+              "text": "$frikText.config.section.standingInPowerArmor",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Headset up",
-                  "help": "How high the headset is above the body. Higher lowers the body under your view.",
+                  "text": "$frikText.config.label.headsetUp",
+                  "help": "$frikText.config.label.headsetUp.help",
                   "default": 23.0,
                   "valueOptions": {
                     "min": -20.0,
@@ -262,8 +262,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body up",
-                  "help": "Raises or lowers the body under the headset.",
+                  "text": "$frikText.config.label.bodyUp",
+                  "help": "$frikText.config.label.bodyUp.help",
                   "default": -8.0,
                   "valueOptions": {
                     "min": -30.0,
@@ -277,8 +277,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Leg slack",
-                  "help": "How much the knees bend. Higher bends them more.",
+                  "text": "$frikText.config.label.legSlack",
+                  "help": "$frikText.config.label.legSlack.help",
                   "default": 0.0,
                   "valueOptions": {
                     "min": -10.0,
@@ -292,8 +292,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body forward",
-                  "help": "Moves the body forward or back. Lower moves it back, so you do not see into your chest.",
+                  "text": "$frikText.config.label.bodyForward",
+                  "help": "$frikText.config.label.bodyForward.help",
                   "default": -15.0,
                   "valueOptions": {
                     "min": -30.0,
@@ -308,15 +308,15 @@
             },
             {
               "type": "section",
-              "text": "Seated",
+              "text": "$frikText.config.section.seated",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Headset up",
-                  "help": "How high the headset is above the body. Higher lowers the body under your view.",
+                  "text": "$frikText.config.label.headsetUp",
+                  "help": "$frikText.config.label.headsetUp.help",
                   "default": 35.0,
                   "valueOptions": {
                     "min": -20.0,
@@ -330,8 +330,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body up",
-                  "help": "Raises or lowers the body under the headset.",
+                  "text": "$frikText.config.label.bodyUp",
+                  "help": "$frikText.config.label.bodyUp.help",
                   "default": -5.0,
                   "valueOptions": {
                     "min": -30.0,
@@ -345,8 +345,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Leg slack",
-                  "help": "How much the knees bend. Higher bends them more.",
+                  "text": "$frikText.config.label.legSlack",
+                  "help": "$frikText.config.label.legSlack.help",
                   "default": 12.0,
                   "valueOptions": {
                     "min": -10.0,
@@ -360,8 +360,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body forward",
-                  "help": "Moves the body forward or back. Lower moves it back, so you do not see into your chest.",
+                  "text": "$frikText.config.label.bodyForward",
+                  "help": "$frikText.config.label.bodyForward.help",
                   "default": -3.0,
                   "valueOptions": {
                     "min": -30.0,
@@ -376,15 +376,15 @@
             },
             {
               "type": "section",
-              "text": "Seated in power armor",
+              "text": "$frikText.config.section.seatedInPowerArmor",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Headset up",
-                  "help": "How high the headset is above the body. Higher lowers the body under your view.",
+                  "text": "$frikText.config.label.headsetUp",
+                  "help": "$frikText.config.label.headsetUp.help",
                   "default": 53.0,
                   "valueOptions": {
                     "min": -20.0,
@@ -398,8 +398,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body up",
-                  "help": "Raises or lowers the body under the headset.",
+                  "text": "$frikText.config.label.bodyUp",
+                  "help": "$frikText.config.label.bodyUp.help",
                   "default": -7.0,
                   "valueOptions": {
                     "min": -30.0,
@@ -413,8 +413,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Leg slack",
-                  "help": "How much the knees bend. Higher bends them more.",
+                  "text": "$frikText.config.label.legSlack",
+                  "help": "$frikText.config.label.legSlack.help",
                   "default": 0.0,
                   "valueOptions": {
                     "min": -10.0,
@@ -428,8 +428,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body forward",
-                  "help": "Moves the body forward or back. Lower moves it back, so you do not see into your chest.",
+                  "text": "$frikText.config.label.bodyForward",
+                  "help": "$frikText.config.label.bodyForward.help",
                   "default": -9.0,
                   "valueOptions": {
                     "min": -30.0,
@@ -444,16 +444,16 @@
             },
             {
               "type": "section",
-              "text": "Advanced",
-              "help": "The body's height, the knee bend the body adjustment aims for, and comfort sneak.",
+              "text": "$frikText.config.section.advanced",
+              "help": "$frikText.config.section.body.postureAdvanced.help",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Body height",
-                  "help": "The height of your body. It scales the skeleton, so a change moves your hands away from where weapons are aligned to them.",
+                  "text": "$frikText.config.playerHeight",
+                  "help": "$frikText.config.playerHeight.help",
                   "default": 120.482803,
                   "valueOptions": { "min": 90.0, "max": 150.0, "step": 0.5 },
                   "display": { "decimals": 1 },
@@ -463,7 +463,7 @@
                         "setting": "PlayerHeight:Fallout4VRBody",
                         "notEquals": 120.482803
                       },
-                      "text": "Weapons are aligned to the default height."
+                      "text": "$frikText.config.playerHeight.warning"
                     }
                   ],
                   "storage": { "path": ["Fallout4VRBody", "PlayerHeight"] }
@@ -471,8 +471,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Leg slack target",
-                  "help": "The knee bend the body adjustment keeps as it sets the leg slack, so the legs are never straight.",
+                  "text": "$frikText.config.skeletonLegSlackTarget",
+                  "help": "$frikText.config.skeletonLegSlackTarget.help",
                   "default": 2.0,
                   "valueOptions": { "min": 0.0, "max": 10.0, "step": 0.1 },
                   "storage": {
@@ -482,11 +482,11 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Comfort sneak body pitch",
-                  "help": "Holds the body at this pitch while comfort sneak lowers you, so the body and what is on it stay in place. 0 for the regular pitch.",
+                  "text": "$frikText.config.comfortSneakHackStaticBodyPitchAngle",
+                  "help": "$frikText.config.comfortSneakHackStaticBodyPitchAngle.help",
                   "default": 10.0,
                   "valueOptions": { "min": 0.0, "max": 45.0, "step": 1.0 },
-                  "display": { "unit": "°" },
+                  "display": { "unit": "$frikText.config.unit.degrees" },
                   "storage": {
                     "path": ["Fallout4VRBody", "fComfortSneakHackStaticBodyPitchAngle"]
                   }
@@ -498,14 +498,14 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Head",
-          "help": "What of your head is hidden or moved, so it does not block your view. Hiding a part does not change where you can be hit.",
+          "text": "$frikText.config.label.head",
+          "help": "$frikText.config.section.body.head.help",
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Hide head equipment",
-              "help": "Hides what you wear on your head, as hats and helmets, by the slots Mesh_Hide\\slots.ini names.",
+              "text": "$frikText.config.hidePlayerHeadEquipment",
+              "help": "$frikText.config.hidePlayerHeadEquipment.help",
               "default": true,
               "storage": {
                 "path": ["Fallout4VRBody", "bHidePlayerHeadEquipment"]
@@ -514,8 +514,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Show all in selfie mode",
-              "help": "In selfie mode, shows what the settings of this section hide or move.",
+              "text": "$frikText.config.selfieIgnoreHideFlags",
+              "help": "$frikText.config.selfieIgnoreHideFlags.help",
               "default": true,
               "storage": {
                 "path": ["Fallout4VRBody", "bSelfieIgnoreHideFlags"]
@@ -523,16 +523,16 @@
             },
             {
               "type": "section",
-              "text": "Advanced",
-              "help": "Hiding the head and the skin, and moving the head back.",
+              "text": "$frikText.config.section.advanced",
+              "help": "$frikText.config.section.body.headAdvanced.help",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "switcher",
                   "valueType": "bool",
-                  "text": "Hide the head",
-                  "help": "Hides the head, as Mesh_Hide\\face.ini names its parts. Your shadow is headless then: Head back offset keeps it.",
+                  "text": "$frikText.config.hidePlayerHead",
+                  "help": "$frikText.config.hidePlayerHead.help",
                   "default": false,
                   "storage": { "path": ["Fallout4VRBody", "bHidePlayerHead"] }
                 },
@@ -540,16 +540,16 @@
                 {
                   "type": "switcher",
                   "valueType": "bool",
-                  "text": "Hide skin and clothes",
-                  "help": "Hides skin and clothes, as Mesh_Hide\\skins.ini names them.",
+                  "text": "$frikText.config.hidePlayerSkin",
+                  "help": "$frikText.config.hidePlayerSkin.help",
                   "default": false,
                   "storage": { "path": ["Fallout4VRBody", "bHidePlayerSkin"] }
                 },
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Head back offset",
-                  "help": "Moves the head back so it does not block your view. Unlike hiding it, it keeps the head's shadow.",
+                  "text": "$frikText.config.headBackPositionOffset",
+                  "help": "$frikText.config.headBackPositionOffset.help",
                   "default": 5.0,
                   "valueOptions": { "min": 0.0, "max": 15.0, "step": 0.5 },
                   "storage": {
@@ -563,33 +563,33 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Arms",
-          "help": "How long the arms are, how the elbow bends, and how the shoulder follows the hand.",
+          "text": "$frikText.config.section.arms",
+          "help": "$frikText.config.section.body.arms.help",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Arm length",
-              "help": "The length of the arms. Set it so your arms in the game straighten when your own do.",
+              "text": "$frikText.config.armLength",
+              "help": "$frikText.config.armLength.help",
               "default": 36.0,
               "valueOptions": { "min": 25.0, "max": 50.0, "step": 0.5 },
               "storage": { "path": ["Fallout4VRBody", "armLength"] }
             },
             {
               "type": "section",
-              "text": "Advanced",
-              "help": "How the arm solver bends the elbow, moves the shoulder, and twists the forearm.",
+              "text": "$frikText.config.section.advanced",
+              "help": "$frikText.config.section.body.armsAdvanced.help",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Least elbow bend",
-                  "help": "The elbow keeps at least this bend at full reach, so it does not spin when the arm is straight. Try 6 to 14.",
+                  "text": "$frikText.config.armElbowMinFlexionDeg",
+                  "help": "$frikText.config.armElbowMinFlexionDeg.help",
                   "default": 10.0,
                   "valueOptions": { "min": 0.0, "max": 30.0, "step": 1.0 },
-                  "display": { "unit": "°" },
+                  "display": { "unit": "$frikText.config.unit.degrees" },
                   "storage": {
                     "path": ["Fallout4VRBody", "fArmElbowMinFlexionDeg"]
                   }
@@ -597,11 +597,11 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Most elbow bend",
-                  "help": "The elbow bends at most this much as the hand comes near the shoulder. Past it the upper arm shortens, so the arm does not flip.",
+                  "text": "$frikText.config.armElbowMaxFlexionDeg",
+                  "help": "$frikText.config.armElbowMaxFlexionDeg.help",
                   "default": 145.0,
                   "valueOptions": { "min": 90.0, "max": 170.0, "step": 1.0 },
-                  "display": { "unit": "°" },
+                  "display": { "unit": "$frikText.config.unit.degrees" },
                   "storage": {
                     "path": ["Fallout4VRBody", "fArmElbowMaxFlexionDeg"]
                   }
@@ -609,11 +609,11 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Elbow twist window",
-                  "help": "The least width of the range in which the wrist's twist steers the elbow, so it still does in a low-ready or a reload.",
+                  "text": "$frikText.config.armTwistWindowMinDeg",
+                  "help": "$frikText.config.armTwistWindowMinDeg.help",
                   "default": 15.0,
                   "valueOptions": { "min": 0.0, "max": 45.0, "step": 1.0 },
-                  "display": { "unit": "°" },
+                  "display": { "unit": "$frikText.config.unit.degrees" },
                   "storage": {
                     "path": ["Fallout4VRBody", "fArmTwistWindowMinDeg"]
                   }
@@ -621,16 +621,16 @@
                 {
                   "type": "switcher",
                   "valueType": "bool",
-                  "text": "Smooth blends",
-                  "help": "Blends the elbow where its rules switch, so it does not jump.",
+                  "text": "$frikText.config.armSmoothBlends",
+                  "help": "$frikText.config.armSmoothBlends.help",
                   "default": true,
                   "storage": { "path": ["Fallout4VRBody", "bArmSmoothBlends"] }
                 },
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Shoulder reach",
-                  "help": "How far the shoulder moves toward the hand at full reach, as a part of the arm's length. 0.08 is the original, 0.225 Skyrim VRIK.",
+                  "text": "$frikText.config.armShoulderReachFraction",
+                  "help": "$frikText.config.armShoulderReachFraction.help",
                   "default": 0.15,
                   "valueOptions": { "min": 0.0, "max": 0.3, "step": 0.005 },
                   "display": { "decimals": 3 },
@@ -641,8 +641,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Shoulder downward reach",
-                  "help": "Scales how far the shoulder moves down toward the hand. 1 is the original, 0.4 Skyrim VRIK.",
+                  "text": "$frikText.config.armShoulderDownwardDamp",
+                  "help": "$frikText.config.armShoulderDownwardDamp.help",
                   "default": 0.4,
                   "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.05 },
                   "storage": {
@@ -652,8 +652,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Upper arm twist split",
-                  "help": "Experimental: the part of the upper arm's roll moved to the shoulder's twist bone. Leave at 0 unless you are testing it.",
+                  "text": "$frikText.config.armUpperTwistSplit",
+                  "help": "$frikText.config.armUpperTwistSplit.help",
                   "default": 0.0,
                   "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.05 },
                   "warnings": [
@@ -662,7 +662,7 @@
                         "setting": "fArmUpperTwistSplit:Fallout4VRBody",
                         "greaterThan": 0.0
                       },
-                      "text": "Experimental: it can disturb what other mods read of the body."
+                      "text": "$frikText.config.armUpperTwistSplit.warning"
                     }
                   ],
                   "storage": {
@@ -672,8 +672,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Forearm twist at the elbow",
-                  "help": "The part of the forearm's roll the bone at the elbow takes. A taper from the elbow, as 0.1, 0.35, 0.55, twists the skin more evenly.",
+                  "text": "$frikText.config.armForearmTwistWeight1",
+                  "help": "$frikText.config.armForearmTwistWeight1.help",
                   "default": 0.0,
                   "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.05 },
                   "storage": {
@@ -683,8 +683,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Forearm twist in the middle",
-                  "help": "The part of the forearm's roll the middle bone takes.",
+                  "text": "$frikText.config.armForearmTwistWeight2",
+                  "help": "$frikText.config.armForearmTwistWeight2.help",
                   "default": 0.5,
                   "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.05 },
                   "storage": {
@@ -694,8 +694,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Forearm twist at the wrist",
-                  "help": "The part of the forearm's roll the bone at the wrist takes.",
+                  "text": "$frikText.config.armForearmTwistWeight3",
+                  "help": "$frikText.config.armForearmTwistWeight3.help",
                   "default": 0.5,
                   "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.05 },
                   "storage": {
@@ -705,8 +705,8 @@
                 {
                   "type": "switcher",
                   "valueType": "bool",
-                  "text": "Smoothing at any frame rate",
-                  "help": "Hand damping and elbow smoothing feel the same at any frame rate. Off, they lag more when reprojection halves the frame rate.",
+                  "text": "$frikText.config.armFrameRateIndependentSmoothing",
+                  "help": "$frikText.config.armFrameRateIndependentSmoothing.help",
                   "default": true,
                   "storage": {
                     "path": ["Fallout4VRBody", "bArmFrameRateIndependentSmoothing"]
@@ -719,14 +719,14 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "World scale",
-          "help": "How large the world looks to you, which FRIK sets as the game starts.",
+          "text": "$frikText.config.label.worldScale",
+          "help": "$frikText.config.section.body.worldScale.help",
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Set the world scale",
-              "help": "Sets the world scale below as the game starts. Off leaves fVrScale as Fallout4Custom.ini has it.",
+              "text": "$frikText.config.setScale",
+              "help": "$frikText.config.setScale.help",
               "default": true,
               "applies": "restart",
               "storage": { "path": ["Fallout4VRBody", "setScale"] }
@@ -734,8 +734,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "World scale",
-              "help": "How large the world looks, as fVrScale. Higher makes the world look smaller.",
+              "text": "$frikText.config.label.worldScale",
+              "help": "$frikText.config.vrScale.help",
               "default": 71.0,
               "valueOptions": { "min": 50.0, "max": 90.0, "step": 0.5 },
               "visibleWhen": {
@@ -749,14 +749,14 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Other",
-          "help": "Selfie mode and the power armor HUD.",
+          "text": "$frikText.config.section.other",
+          "help": "$frikText.config.section.body.other.help",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Selfie distance",
-              "help": "How far in front of you your body is in selfie mode.",
+              "text": "$frikText.config.selfieOutFrontDistance",
+              "help": "$frikText.config.selfieOutFrontDistance.help",
               "default": 120.0,
               "valueOptions": { "min": 50.0, "max": 300.0, "step": 5.0 },
               "storage": {
@@ -766,8 +766,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "HUD in power armor",
-              "help": "Shows the power armor's HUD. Off hides it.",
+              "text": "$frikText.config.showPAHUD",
+              "help": "$frikText.config.showPAHUD.help",
               "default": true,
               "storage": { "path": ["Fallout4VRBody", "showPAHUD"] }
             }
@@ -776,19 +776,19 @@
       ]
     },
     {
-      "pageDisplayName": "Pip-Boy",
-      "help": "The Pip-Boy on your wrist: its model and screen, how it opens and closes, and how you operate it.",
+      "pageDisplayName": "$frikText.config.page.pipBoy",
+      "help": "$frikText.config.page.pipBoy.help",
       "content": [
         {
           "type": "section",
-          "text": "Wrist model",
-          "help": "The Pip-Boy model on your wrist.",
+          "text": "$frikText.config.section.wristModel",
+          "help": "$frikText.config.section.pipBoy.wristModel.help",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Model scale",
-              "help": "The size of the Pip-Boy model on your wrist.",
+              "text": "$frikText.config.pipboyScale",
+              "help": "$frikText.config.pipboyScale.help",
               "default": 1.0,
               "valueOptions": { "min": 0.5, "max": 1.5, "step": 0.01 },
               "display": { "decimals": 2 },
@@ -796,24 +796,24 @@
             },
             {
               "type": "section",
-              "text": "Advanced",
-              "help": "Hiding the model, and the model kept with the holo screen.",
+              "text": "$frikText.config.section.advanced",
+              "help": "$frikText.config.section.pipBoy.wristModelAdvanced.help",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "switcher",
                   "valueType": "bool",
-                  "text": "Hide model",
-                  "help": "Hides the Pip-Boy model on your wrist.",
+                  "text": "$frikText.config.hidePipboy",
+                  "help": "$frikText.config.hidePipboy.help",
                   "default": false,
                   "storage": { "path": ["Fallout4VRBody", "hidePipboy"] }
                 },
                 {
                   "type": "switcher",
                   "valueType": "bool",
-                  "text": "Keep the regular model",
-                  "help": "With the holo screen, keeps the regular Pip-Boy model on your wrist in place of the holo emitter. The holo screen still opens.",
+                  "text": "$frikText.config.holoPipBoyKeepWristModel",
+                  "help": "$frikText.config.holoPipBoyKeepWristModel.help",
                   "default": false,
                   "visibleWhen": { "clientState": "pipboyPlacement", "equals": 0 },
                   "enabledWhen": {
@@ -832,15 +832,15 @@
         {
           "type": "stepper",
           "valueType": "int",
-          "text": "Game Pip-Boy location",
-          "help": "Where the Pip-Boy opens. It is the game's own VR setting, set here for you. FRIK's Pip-Boy is the one on the wrist.",
+          "text": "$frikText.config.gamePipBoyLocation",
+          "help": "$frikText.config.gamePipBoyLocation.help",
           "default": 0,
           "applies": "live",
           "valueOptions": {
             "options": [
-              { "value": 0, "text": "Wrist", "help": "On your wrist, with FRIK's screen, finger use, and the settings below." },
-              { "value": 1, "text": "In front", "help": "The whole Pip-Boy opens in front of you." },
-              { "value": 2, "text": "Projected", "help": "Only the Pip-Boy's screen opens in front of you." }
+              { "value": 0, "text": "$frikText.config.gamePipBoyLocation.wrist", "help": "$frikText.config.gamePipBoyLocation.wrist.help" },
+              { "value": 1, "text": "$frikText.config.gamePipBoyLocation.inFront", "help": "$frikText.config.gamePipBoyLocation.inFront.help" },
+              { "value": 2, "text": "$frikText.config.gamePipBoyLocation.projected", "help": "$frikText.config.gamePipBoyLocation.projected.help" }
             ]
           },
           "storage": { "clientState": "pipboyPlacement" }
@@ -848,34 +848,34 @@
         { "type": "spacer" },
         {
           "type": "text",
-          "text": "FRIK's Pip-Boy settings are for the Pip-Boy on the wrist. Set the location to Wrist to change them.",
+          "text": "$frikText.config.gamePipBoyLocation.note",
           "visibleWhen": { "clientState": "pipboyPlacement", "notEquals": 0 }
         },
         {
           "type": "section",
-          "text": "Screen",
-          "help": "Where the Pip-Boy's screen is when it opens.",
+          "text": "$frikText.config.section.screen",
+          "help": "$frikText.config.section.pipBoy.screen.help",
           "visibleWhen": { "clientState": "pipboyPlacement", "equals": 0 },
           "content": [
             {
               "type": "stepper",
               "valueType": "bool",
-              "text": "Screen type",
-              "help": "Regular is the screen on the Pip-Boy. Holo is a larger screen that floats above your wrist.",
+              "text": "$frikText.config.holoPipBoyEnabled",
+              "help": "$frikText.config.holoPipBoyEnabled.help",
               "default": true,
               "valueOptions": {
                 "options": [
-                  { "value": false, "text": "Regular" },
-                  { "value": true, "text": "Holo" }
+                  { "value": false, "text": "$frikText.config.holoPipBoyEnabled.regular" },
+                  { "value": true, "text": "$frikText.config.holoPipBoyEnabled.holo" }
                 ]
               },
               "storage": { "path": ["Fallout4VRBody", "HoloPipBoyEnabled"] }
             },
             {
               "type": "button",
-              "text": "Adjust the screen in the game",
-              "help": "Opens FRIK's Pip-Boy config in the game, to move the screen and scale the model. Open the Pip-Boy on your wrist first.",
-              "buttonText": "Open",
+              "text": "$frikText.config.openPipboyScreenAdjustmentConfig",
+              "help": "$frikText.config.openPipboyScreenAdjustmentConfig.help",
+              "buttonText": "$frikText.config.button.open",
               "style": "important",
               "icon": "hand",
               "action": {
@@ -888,23 +888,23 @@
         { "type": "spacer", "visibleWhen": { "clientState": "pipboyPlacement", "equals": 0 } },
         {
           "type": "section",
-          "text": "Opening and closing",
-          "help": "When the Pip-Boy opens and closes: as you look at it, or with a button.",
+          "text": "$frikText.config.section.openingAndClosing",
+          "help": "$frikText.config.section.pipBoy.openingAndClosing.help",
           "visibleWhen": { "clientState": "pipboyPlacement", "equals": 0 },
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Open when looked at",
-              "help": "Opens the Pip-Boy when you look at it on your wrist.",
+              "text": "$frikText.config.pipBoyOpenWhenLookAt",
+              "help": "$frikText.config.pipBoyOpenWhenLookAt.help",
               "default": true,
               "storage": { "path": ["Fallout4VRBody", "PipBoyOpenWhenLookAt"] }
             },
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Close when looked away",
-              "help": "Closes the Pip-Boy when you look away from it.",
+              "text": "$frikText.config.pipBoyCloseWhenLookAway",
+              "help": "$frikText.config.pipBoyCloseWhenLookAway.help",
               "default": true,
               "storage": {
                 "path": ["Fallout4VRBody", "PipBoyCloseWhenLookAway"]
@@ -913,8 +913,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Open button only when looked at",
-              "help": "The open button works only while you look at the Pip-Boy, so it is not opened by accident.",
+              "text": "$frikText.config.pipBoyOpenWithButtonOnlyWhenLookingAt",
+              "help": "$frikText.config.pipBoyOpenWithButtonOnlyWhenLookingAt.help",
               "default": true,
               "storage": {
                 "path": ["Fallout4VRBody", "PipBoyOpenWithButtonOnlyWhenLookingAt"]
@@ -923,8 +923,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Close by moving",
-              "help": "Moving while you do not look at the Pip-Boy closes it at once, without the close delay.",
+              "text": "$frikText.config.allowMovementWhenNotLookingAtPipboy",
+              "help": "$frikText.config.allowMovementWhenNotLookingAtPipboy.help",
               "default": true,
               "storage": {
                 "path": ["Fallout4VRBody", "AllowMovementWhenNotLookingAtPipboy"]
@@ -932,16 +932,16 @@
             },
             {
               "type": "section",
-              "text": "Advanced",
-              "help": "How directly you look, and for how long, for the Pip-Boy to open and close.",
+              "text": "$frikText.config.section.advanced",
+              "help": "$frikText.config.section.pipBoy.openingAndClosingAdvanced.help",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Look-at threshold",
-                  "help": "How directly you look at the Pip-Boy for it to open. Higher needs a more direct look.",
+                  "text": "$frikText.config.pipBoyLookAtThreshold",
+                  "help": "$frikText.config.pipBoyLookAtThreshold.help",
                   "default": 0.75,
                   "valueOptions": { "min": 0.3, "max": 1.0, "step": 0.05 },
                   "enabledWhen": {
@@ -955,8 +955,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Look-away threshold",
-                  "help": "How far you look away from the Pip-Boy for it to close. Lower needs you to look farther away.",
+                  "text": "$frikText.config.pipBoyLookAwayThreshold",
+                  "help": "$frikText.config.pipBoyLookAwayThreshold.help",
                   "default": 0.6,
                   "valueOptions": { "min": 0.1, "max": 1.0, "step": 0.05 },
                   "enabledWhen": {
@@ -970,11 +970,11 @@
                 {
                   "type": "slider",
                   "valueType": "int",
-                  "text": "Open delay",
-                  "help": "How long you look at the Pip-Boy before it opens.",
+                  "text": "$frikText.config.pipBoyOnDelay",
+                  "help": "$frikText.config.pipBoyOnDelay.help",
                   "default": 400,
                   "valueOptions": { "min": 0, "max": 2000, "step": 50 },
-                  "display": { "unit": "ms" },
+                  "display": { "unit": "$frikText.config.unit.ms" },
                   "enabledWhen": {
                     "setting": "PipBoyOpenWhenLookAt:Fallout4VRBody",
                     "equals": true
@@ -984,11 +984,11 @@
                 {
                   "type": "slider",
                   "valueType": "int",
-                  "text": "Close delay",
-                  "help": "How long you look away from the Pip-Boy before it closes.",
+                  "text": "$frikText.config.pipBoyOffDelay",
+                  "help": "$frikText.config.pipBoyOffDelay.help",
                   "default": 1000,
                   "valueOptions": { "min": 0, "max": 3000, "step": 50 },
-                  "display": { "unit": "ms" },
+                  "display": { "unit": "$frikText.config.unit.ms" },
                   "enabledWhen": {
                     "setting": "PipBoyCloseWhenLookAway:Fallout4VRBody",
                     "equals": true
@@ -998,8 +998,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Open button look-at threshold",
-                  "help": "How directly you look at the Pip-Boy for the open button to work. Keep it below the look-at threshold.",
+                  "text": "$frikText.config.pipBoyButtonLookAtThreshold",
+                  "help": "$frikText.config.pipBoyButtonLookAtThreshold.help",
                   "default": 0.6,
                   "valueOptions": { "min": 0.3, "max": 1.0, "step": 0.05 },
                   "enabledWhen": {
@@ -1017,24 +1017,24 @@
         { "type": "spacer", "visibleWhen": { "clientState": "pipboyPlacement", "equals": 0 } },
         {
           "type": "section",
-          "text": "Screen dampening",
-          "help": "Steadies the Pip-Boy's screen against the shake of your arm.",
+          "text": "$frikText.config.section.screenDampening",
+          "help": "$frikText.config.section.pipBoy.screenDampening.help",
           "visibleWhen": { "clientState": "pipboyPlacement", "equals": 0 },
           "content": [
             {
               "type": "stepper",
               "valueType": "int",
-              "text": "Mode",
-              "help": "How the screen is steadied.",
+              "text": "$frikText.config.dampenPipboyScreenMode",
+              "help": "$frikText.config.dampenPipboyScreenMode.help",
               "default": 1,
               "valueOptions": {
                 "options": [
-                  { "value": 0, "text": "Off", "help": "The screen moves with your wrist, shake and all." },
-                  { "value": 1, "text": "Smooth", "help": "The screen follows your wrist with less shake." },
+                  { "value": 0, "text": "$frikText.config.dampenPipboyScreenMode.off", "help": "$frikText.config.dampenPipboyScreenMode.off.help" },
+                  { "value": 1, "text": "$frikText.config.dampenPipboyScreenMode.smooth", "help": "$frikText.config.dampenPipboyScreenMode.smooth.help" },
                   {
                     "value": 2,
-                    "text": "Hold in place",
-                    "help": "The screen stays where it opened. Hold the hold button to move it."
+                    "text": "$frikText.config.dampenPipboyScreenMode.holdInPlace",
+                    "help": "$frikText.config.dampenPipboyScreenMode.holdInPlace.help"
                   }
                 ]
               },
@@ -1045,8 +1045,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Snap distance",
-              "help": "When the Pip-Boy moves more than this in a frame, the screen jumps to it in place of lagging behind.",
+              "text": "$frikText.config.dampenPipboyThreshold",
+              "help": "$frikText.config.dampenPipboyThreshold.help",
               "default": 1.0,
               "valueOptions": { "min": 0.1, "max": 5.0, "step": 0.1 },
               "enabledWhen": {
@@ -1060,8 +1060,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Strength",
-              "help": "How much the screen's movement is smoothed. Higher is steadier, and lags more.",
+              "text": "$frikText.config.dampenPipboyMultiplier",
+              "help": "$frikText.config.dampenPipboyMultiplier.help",
               "default": 0.7,
               "valueOptions": { "min": 0.0, "max": 0.95, "step": 0.05 },
               "enabledWhen": {
@@ -1077,15 +1077,15 @@
         { "type": "spacer", "visibleWhen": { "clientState": "pipboyPlacement", "equals": 0 } },
         {
           "type": "section",
-          "text": "Operating",
-          "help": "Using the Pip-Boy with your primary hand: its controller, or your finger.",
+          "text": "$frikText.config.section.operating",
+          "help": "$frikText.config.section.pipBoy.operating.help",
           "visibleWhen": { "clientState": "pipboyPlacement", "equals": 0 },
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Primary hand controller",
-              "help": "Scroll and select in the Pip-Boy with the primary hand's controller. The off hand works either way.",
+              "text": "$frikText.config.pipboyUIPrimaryController",
+              "help": "$frikText.config.pipboyUIPrimaryController.help",
               "default": true,
               "storage": {
                 "path": ["Fallout4VRBody", "PipboyUIPrimaryController"]
@@ -1094,8 +1094,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Holster the weapon to use the finger",
-              "help": "Holsters the weapon when you look at the Pip-Boy with the finger in range. Off, holster it yourself, and you need not look.",
+              "text": "$frikText.config.holsterWeaponForOperation",
+              "help": "$frikText.config.holsterWeaponForOperation.help",
               "default": false,
               "warnings": [
                 {
@@ -1103,7 +1103,7 @@
                     "setting": "bHolsterWeaponForOperation:Fallout4VRBody",
                     "equals": true
                   },
-                  "text": "Players report the weapon holstered by accident, in combat too."
+                  "text": "$frikText.config.holsterWeaponForOperation.warning"
                 }
               ],
               "storage": {
@@ -1113,8 +1113,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Finger detection range",
-              "help": "How near the primary hand comes to the Pip-Boy to point a finger and touch it. 0 turns it off.",
+              "text": "$frikText.config.pipboyOperationFingerDetectionRange",
+              "help": "$frikText.config.pipboyOperationFingerDetectionRange.help",
               "default": 12.0,
               "valueOptions": { "min": 0.0, "max": 30.0, "step": 0.5 },
               "storage": {
@@ -1126,14 +1126,14 @@
       ]
     },
     {
-      "pageDisplayName": "Weapons",
-      "help": "Where weapons sit in your hands, holding a weapon with both hands, steadying the hands, and scopes.",
+      "pageDisplayName": "$frikText.config.page.weapons",
+      "help": "$frikText.config.page.weapons.help",
       "content": [
         {
           "type": "button",
-          "text": "Adjust the weapon in the game",
-          "help": "Opens FRIK's weapon adjustment in the game, to place the weapon you hold in your hand and where your offhand grips it. Each weapon keeps its own place. Draw the weapon first.",
-          "buttonText": "Open",
+          "text": "$frikText.config.openWeaponAdjustmentConfig",
+          "help": "$frikText.config.openWeaponAdjustmentConfig.help",
+          "buttonText": "$frikText.config.button.open",
           "style": "important",
           "icon": "hand",
           "action": {
@@ -1144,44 +1144,44 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Two-handed grip",
-          "help": "Holding a weapon's barrel with your off hand.",
+          "text": "$frikText.config.section.twoHandedGrip",
+          "help": "$frikText.config.section.weapons.twoHandedGrip.help",
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Enabled",
-              "help": "Grip the weapon with your off hand to aim it with both hands.",
+              "text": "$frikText.config.label.enabled",
+              "help": "$frikText.config.enableOffHandGripping.help",
               "default": true,
               "storage": { "path": ["Fallout4VRBody", "EnableOffHandGripping"] }
             },
             {
               "type": "stepper",
               "valueType": "int",
-              "text": "Grip mode",
-              "help": "How your off hand grips the barrel and lets go.",
+              "text": "$frikText.config.twoHandedGripMode",
+              "help": "$frikText.config.twoHandedGripMode.help",
               "default": 3,
               "valueOptions": {
                 "options": [
                   {
                     "value": 1,
-                    "text": "1: Auto / move away",
-                    "help": "The hand grips automatically when near the barrel. Move it away quickly to let go."
+                    "text": "$frikText.config.twoHandedGripMode.mode1",
+                    "help": "$frikText.config.twoHandedGripMode.mode1.help"
                   },
                   {
                     "value": 2,
-                    "text": "2: Auto / press",
-                    "help": "The hand grips automatically when near the barrel. Press the grip button to let go."
+                    "text": "$frikText.config.twoHandedGripMode.mode2",
+                    "help": "$frikText.config.twoHandedGripMode.mode2.help"
                   },
                   {
                     "value": 3,
-                    "text": "3: Hold / release",
-                    "help": "Hold the grip button to grip the barrel. Release it to let go."
+                    "text": "$frikText.config.twoHandedGripMode.mode3",
+                    "help": "$frikText.config.twoHandedGripMode.mode3.help"
                   },
                   {
                     "value": 4,
-                    "text": "4: Press / press",
-                    "help": "Press the grip button to grip the barrel. Press it again to let go."
+                    "text": "$frikText.config.twoHandedGripMode.mode4",
+                    "help": "$frikText.config.twoHandedGripMode.mode4.help"
                   }
                 ]
               },
@@ -1194,8 +1194,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Let-go threshold",
-              "help": "How quickly the hand moves away from the barrel to let go. Higher needs a quicker move.",
+              "text": "$frikText.config.gripLetGoThreshold",
+              "help": "$frikText.config.gripLetGoThreshold.help",
               "default": 2.5,
               "valueOptions": { "min": 0.5, "max": 10.0, "step": 0.1 },
               "enabledWhen": {
@@ -1211,22 +1211,22 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Dampen hands",
-          "help": "Steadies your hands, so the weapon shakes less.",
+          "text": "$frikText.config.section.dampenHands",
+          "help": "$frikText.config.section.weapons.dampenHands.help",
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Enabled",
-              "help": "Steadies the movement of your hands.",
+              "text": "$frikText.config.label.enabled",
+              "help": "$frikText.config.dampenHands.help",
               "default": true,
               "storage": { "path": ["Fallout4VRBody", "DampenHands"] }
             },
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Also in a scope",
-              "help": "Steadies the hands in the game's scope too. Fine aiming is harder then.",
+              "text": "$frikText.config.dampenHandsInVanillaScope",
+              "help": "$frikText.config.dampenHandsInVanillaScope.help",
               "default": false,
               "enabledWhen": {
                 "setting": "DampenHands:Fallout4VRBody",
@@ -1238,8 +1238,8 @@
             },
             {
               "type": "section",
-              "text": "Advanced",
-              "help": "How strongly the hands are steadied, out of and in a scope. 0 is none.",
+              "text": "$frikText.config.section.advanced",
+              "help": "$frikText.config.section.weapons.dampenHandsAdvanced.help",
               "isCollapsible": true,
               "collapsed": true,
               "enabledWhen": {
@@ -1250,8 +1250,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Rotation",
-                  "help": "How strongly the turning of your hands is steadied. Higher is steadier, and lags more.",
+                  "text": "$frikText.config.dampenHandsRotation",
+                  "help": "$frikText.config.dampenHandsRotation.help",
                   "default": 0.6,
                   "valueOptions": { "min": 0.0, "max": 0.95, "step": 0.05 },
                   "storage": { "path": ["Fallout4VRBody", "DampenHandsRotation"] }
@@ -1259,8 +1259,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Movement",
-                  "help": "How strongly the movement of your hands is steadied. Higher is steadier, and lags more.",
+                  "text": "$frikText.config.dampenHandsTranslation",
+                  "help": "$frikText.config.dampenHandsTranslation.help",
                   "default": 0.6,
                   "valueOptions": { "min": 0.0, "max": 0.95, "step": 0.05 },
                   "storage": {
@@ -1270,8 +1270,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Rotation in a scope",
-                  "help": "How strongly the turning of your hands is steadied in the game's scope.",
+                  "text": "$frikText.config.dampenHandsRotationInVanillaScope",
+                  "help": "$frikText.config.dampenHandsRotationInVanillaScope.help",
                   "default": 0.2,
                   "valueOptions": { "min": 0.0, "max": 0.95, "step": 0.05 },
                   "enabledWhen": {
@@ -1285,8 +1285,8 @@
                 {
                   "type": "slider",
                   "valueType": "float",
-                  "text": "Movement in a scope",
-                  "help": "How strongly the movement of your hands is steadied in the game's scope.",
+                  "text": "$frikText.config.dampenHandsTranslationInVanillaScope",
+                  "help": "$frikText.config.dampenHandsTranslationInVanillaScope.help",
                   "default": 0.2,
                   "valueOptions": { "min": 0.0, "max": 0.95, "step": 0.05 },
                   "enabledWhen": {
@@ -1304,14 +1304,14 @@
         { "type": "spacer" },
         {
           "type": "section",
-          "text": "Scopes",
-          "help": "Looking through the game's own scopes.",
+          "text": "$frikText.config.section.scopes",
+          "help": "$frikText.config.section.weapons.scopes.help",
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Hide the body in a scope",
-              "help": "Hides your body as you look through the game's scope. A scope mod that keeps the body shown, as True Scopes, overrides it.",
+              "text": "$frikText.config.hideBodyInVanillaScope",
+              "help": "$frikText.config.hideBodyInVanillaScope.help",
               "default": true,
               "storage": {
                 "path": ["Fallout4VRBody", "HideBodyInVanillaScope"]
@@ -1320,8 +1320,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "BetterScopesVR zoom reach",
-              "help": "How near the offhand comes to the scope for A or X to change its zoom.",
+              "text": "$frikText.config.scopeAdjustDistance",
+              "help": "$frikText.config.scopeAdjustDistance.help",
               "default": 15.0,
               "valueOptions": { "min": 5.0, "max": 40.0, "step": 0.5 },
               "visibleWhen": { "f4sePlugin": "FO4VRBETTERSCOPES" },
@@ -1334,15 +1334,15 @@
       ]
     },
     {
-      "pageDisplayName": "Flashlight",
-      "help": "FRIK's flashlight: whether it is used, and where it is on you.",
+      "pageDisplayName": "$frikText.config.page.flashlight",
+      "help": "$frikText.config.page.flashlight.help",
       "visibleWhen": { "not": { "f4sePlugin": "ImmersiveFlashlightVR" } },
       "content": [
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "Remove FRIK's flashlight",
-          "help": "Turns off FRIK's flashlight, for the game's own or another flashlight mod.",
+          "text": "$frikText.config.removeFlashlight",
+          "help": "$frikText.config.removeFlashlight.help",
           "default": false,
           "applies": "restart",
           "storage": { "path": ["Fallout4VRBody", "bRemoveFlashlight"] }
@@ -1350,14 +1350,14 @@
         {
           "type": "dropdown",
           "valueType": "int",
-          "text": "Position",
-          "help": "Where the flashlight is. In the game, press grip with a hand near the top of your head to move it to that hand.",
+          "text": "$frikText.config.flashlightLocation",
+          "help": "$frikText.config.flashlightLocation.help",
           "default": 0,
           "valueOptions": {
             "options": [
-              { "value": 0, "text": "Head" },
-              { "value": 1, "text": "Left arm" },
-              { "value": 2, "text": "Right arm" }
+              { "value": 0, "text": "$frikText.config.label.head" },
+              { "value": 1, "text": "$frikText.config.flashlightLocation.leftArm" },
+              { "value": 2, "text": "$frikText.config.flashlightLocation.rightArm" }
             ]
           },
           "enabledWhen": {
@@ -1369,21 +1369,21 @@
       ]
     },
     {
-      "pageDisplayName": "Smooth movement",
-      "help": "Smooths the camera's stutter as you move, up and down and from side to side.",
+      "pageDisplayName": "$frikText.config.page.smoothMovement",
+      "help": "$frikText.config.page.smoothMovement.help",
       "content": [
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "Turn off smooth movement",
-          "help": "The camera follows the game's movement as it is, without smoothing.",
+          "text": "$frikText.config.disableSmoothMovement",
+          "help": "$frikText.config.disableSmoothMovement.help",
           "default": false,
           "storage": { "path": ["SmoothMovementVR", "DisableSmoothMovement"] }
         },
         {
           "type": "section",
-          "text": "Up and down",
-          "help": "Smoothing of your height, as on stairs and uneven ground.",
+          "text": "$frikText.config.section.upAndDown",
+          "help": "$frikText.config.section.smoothMovement.upAndDown.help",
           "visibleWhen": {
             "setting": "DisableSmoothMovement:SmoothMovementVR",
             "equals": false
@@ -1392,8 +1392,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Smoothing",
-              "help": "Higher hides more stutter, and takes longer to come back to your height.",
+              "text": "$frikText.config.label.smoothing",
+              "help": "$frikText.config.smoothAmount.help",
               "default": 5.0,
               "valueOptions": { "min": 0.1, "max": 20.0, "step": 0.1 },
               "storage": { "path": ["SmoothMovementVR", "SmoothAmount"] }
@@ -1401,8 +1401,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Damping",
-              "help": "Higher takes longer to come back to your height.",
+              "text": "$frikText.config.label.damping",
+              "help": "$frikText.config.damping.help",
               "default": 1.0,
               "valueOptions": { "min": 0.1, "max": 10.0, "step": 0.1 },
               "storage": { "path": ["SmoothMovementVR", "Damping"] }
@@ -1410,8 +1410,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Stopping",
-              "help": "How quickly you come back to your height when you stop. Lower is quicker.",
+              "text": "$frikText.config.label.stopping",
+              "help": "$frikText.config.stoppingMultiplier.help",
               "default": 0.5,
               "valueOptions": { "min": 0.01, "max": 1.0, "step": 0.01 },
               "storage": { "path": ["SmoothMovementVR", "StoppingMultiplier"] }
@@ -1419,8 +1419,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Off indoors",
-              "help": "Turns it off indoors, where some players see more jitter.",
+              "text": "$frikText.config.label.offIndoors",
+              "help": "$frikText.config.disableInteriorSmoothing.help",
               "default": false,
               "storage": {
                 "path": ["SmoothMovementVR", "DisableInteriorSmoothing"]
@@ -1430,8 +1430,8 @@
         },
         {
           "type": "section",
-          "text": "Side to side",
-          "help": "Smoothing as you move from side to side.",
+          "text": "$frikText.config.section.sideToSide",
+          "help": "$frikText.config.section.smoothMovement.sideToSide.help",
           "visibleWhen": {
             "setting": "DisableSmoothMovement:SmoothMovementVR",
             "equals": false
@@ -1440,8 +1440,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Smoothing",
-              "help": "Higher hides more stutter, and slides more when you strafe.",
+              "text": "$frikText.config.label.smoothing",
+              "help": "$frikText.config.smoothAmountHorizontal.help",
               "default": 5.0,
               "valueOptions": { "min": 0.0, "max": 20.0, "step": 0.1 },
               "storage": {
@@ -1451,8 +1451,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Damping",
-              "help": "Higher takes longer to come back in line. 0 turns smoothing from side to side off.",
+              "text": "$frikText.config.label.damping",
+              "help": "$frikText.config.dampingHorizontal.help",
               "default": 1.0,
               "valueOptions": { "min": 0.0, "max": 10.0, "step": 0.1 },
               "storage": { "path": ["SmoothMovementVR", "DampingHorizontal"] }
@@ -1460,8 +1460,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Stopping",
-              "help": "How quickly you come back in line when you stop. Lower is quicker.",
+              "text": "$frikText.config.label.stopping",
+              "help": "$frikText.config.stoppingMultiplierHorizontal.help",
               "default": 0.6,
               "valueOptions": { "min": 0.01, "max": 1.0, "step": 0.01 },
               "storage": {
@@ -1471,8 +1471,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Off indoors",
-              "help": "Turns it off indoors.",
+              "text": "$frikText.config.label.offIndoors",
+              "help": "$frikText.config.disableInteriorSmoothingHorizontal.help",
               "default": false,
               "storage": {
                 "path": ["SmoothMovementVR", "DisableInteriorSmoothingHorizontal"]
@@ -1483,15 +1483,15 @@
       ]
     },
     {
-      "pageDisplayName": "Fallout London VR",
-      "help": "With Fallout London VR, FRIK keeps its settings in FRIK_FOLVR.toml, and the pages here edit that file. Ignore Fallout London VR stays in FRIK.toml.",
+      "pageDisplayName": "$frikText.config.page.falloutLondonVr",
+      "help": "$frikText.config.page.falloutLondonVr.help",
       "visibleWhen": { "plugin": "Fallout London VR.esp" },
       "content": [
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "Ignore Fallout London VR",
-          "help": "Plays as Fallout 4: FRIK's Pip-Boy works, and FRIK reads FRIK.toml in place of FRIK_FOLVR.toml. It is kept in FRIK.toml.",
+          "text": "$frikText.config.ignoreFalloutLondonVR",
+          "help": "$frikText.config.ignoreFalloutLondonVR.help",
           "default": false,
           "applies": "restart",
           "storage": {
@@ -1501,13 +1501,13 @@
         },
         {
           "type": "cf.activationSphere",
-          "text": "Attaboy grab",
-          "help": "Reach a hand to the Attaboy on your belt to open and close the Pip-Boy.",
+          "text": "$frikText.config.frikAttaboyActivationSphere",
+          "help": "$frikText.config.frikAttaboyActivationSphere.help",
           "storage": { "path": ["FRIK_AttaboyActivationSphere"] },
           "keys": {
             "kPrimaryBinding": {
-              "text": "Grab button",
-              "help": "Pressed with the hand in the zone to open or close the Pip-Boy. Off, the Attaboy opens with the open button anywhere.",
+              "text": "$frikText.config.grabButton",
+              "help": "$frikText.config.grabButton.help",
               "default": { "hand": "left", "type": "tap", "button": "grip", "suppress": true }
             },
             "kSecondaryBinding": false,
@@ -1527,33 +1527,33 @@
       ]
     },
     {
-      "pageDisplayName": "Input bindings",
-      "help": "The controller buttons FRIK listens for.",
+      "pageDisplayName": "$frikText.config.page.inputBindings",
+      "help": "$frikText.config.page.inputBindings.help",
       "content": [
         {
           "type": "section",
-          "text": "Pip-Boy",
-          "help": "Opening, closing and configuring the Pip-Boy on the wrist.",
+          "text": "$frikText.config.page.pipBoy",
+          "help": "$frikText.config.section.inputBindings.pipBoy.help",
           "enabledWhen": { "clientState": "pipboyPlacement", "equals": 0 },
           "content": [
             {
               "type": "cf.inputBinding",
-              "text": "Open button",
-              "help": "Opens the Pip-Boy.",
+              "text": "$frikText.config.pipboyOpenButton",
+              "help": "$frikText.config.pipboyOpenButton.help",
               "default": { "hand": "offhand", "type": "tap", "button": "trigger" },
               "storage": { "path": ["Fallout4VRBody", "kPipboyOpenButton"] }
             },
             {
               "type": "cf.inputBinding",
-              "text": "Close button",
-              "help": "Closes the Pip-Boy.",
+              "text": "$frikText.config.pipboyCloseButton",
+              "help": "$frikText.config.pipboyCloseButton.help",
               "default": { "hand": "offhand", "type": "tap", "button": "grip" },
               "storage": { "path": ["Fallout4VRBody", "kPipboyCloseButton"] }
             },
             {
               "type": "cf.inputBinding",
-              "text": "Hold button",
-              "help": "Held to move the screen while screen dampening holds it in place.",
+              "text": "$frikText.config.holdPipboyScreenButton",
+              "help": "$frikText.config.holdPipboyScreenButton.help",
               "default": { "hand": "offhand", "type": "hold", "button": "grip", "duration": 0.3 },
               "enabledWhen": {
                 "setting": "iDampenPipboyScreenMode:Fallout4VRBody",
@@ -1567,20 +1567,20 @@
         },
         {
           "type": "section",
-          "text": "Two-handed grip",
-          "help": "Gripping a weapon's barrel with your off hand.",
+          "text": "$frikText.config.section.twoHandedGrip",
+          "help": "$frikText.config.section.inputBindings.twoHandedGrip.help",
           "content": [
             {
               "type": "cf.inputBinding",
-              "text": "Grip button",
-              "help": "Pressed to grip the barrel, and to let go in grip modes 2 and 4.",
+              "text": "$frikText.config.gripButton",
+              "help": "$frikText.config.gripButton.help",
               "default": { "hand": "offhand", "type": "press", "button": "grip" },
               "storage": { "path": ["Fallout4VRBody", "kGripButton"] }
             },
             {
               "type": "cf.inputBinding",
-              "text": "Grip hold button",
-              "help": "Held to keep the grip in grip mode 3.",
+              "text": "$frikText.config.gripHoldButton",
+              "help": "$frikText.config.gripHoldButton.help",
               "default": { "hand": "offhand", "type": "hold", "button": "grip" },
               "storage": { "path": ["Fallout4VRBody", "kGripHoldButton"] }
             }
@@ -1588,14 +1588,14 @@
         },
         {
           "type": "section",
-          "text": "Flashlight",
-          "help": "Moving the flashlight between your head and a hand.",
+          "text": "$frikText.config.page.flashlight",
+          "help": "$frikText.config.section.inputBindings.flashlight.help",
           "visibleWhen": { "not": { "f4sePlugin": "ImmersiveFlashlightVR" } },
           "content": [
             {
               "type": "cf.inputBinding",
-              "text": "Move with the left hand",
-              "help": "Pressed with the left hand near your head to move the flashlight between your head and that hand.",
+              "text": "$frikText.config.switchTorchLeftButton",
+              "help": "$frikText.config.switchTorchLeftButton.help",
               "default": { "hand": "left", "type": "tap", "button": "grip" },
               "storage": {
                 "path": ["Fallout4VRBody", "kSwitchTorchLeftButton"]
@@ -1603,8 +1603,8 @@
             },
             {
               "type": "cf.inputBinding",
-              "text": "Move with the right hand",
-              "help": "Pressed with the right hand near your head to move the flashlight between your head and that hand.",
+              "text": "$frikText.config.switchTorchRightButton",
+              "help": "$frikText.config.switchTorchRightButton.help",
               "default": { "hand": "right", "type": "tap", "button": "grip" },
               "storage": {
                 "path": ["Fallout4VRBody", "kSwitchTorchRightButton"]
@@ -1614,13 +1614,13 @@
         },
         {
           "type": "section",
-          "text": "Other",
-          "help": "Opening FRIK's config, and selfie mode.",
+          "text": "$frikText.config.section.other",
+          "help": "$frikText.config.section.inputBindings.other.help",
           "content": [
             {
               "type": "cf.inputBinding",
-              "text": "Config button",
-              "help": "Opens FRIK's own config in the game. Mods Config FO4 VR takes the button while it is installed.",
+              "text": "$frikText.config.openConfigButton",
+              "help": "$frikText.config.openConfigButton.help",
               "default": {
                 "hand": "primary",
                 "type": "longpress",
@@ -1632,8 +1632,8 @@
             },
             {
               "type": "cf.inputBinding",
-              "text": "Selfie button",
-              "help": "Turns selfie mode on and off while FRIK's own config is open and the Pip-Boy is closed.",
+              "text": "$frikText.config.toggleSelfieButton",
+              "help": "$frikText.config.toggleSelfieButton.help",
               "default": { "hand": "primary", "type": "tap", "button": "a" },
               "storage": { "path": ["Fallout4VRBody", "kToggleSelfieButton"] }
             }

@@ -35,14 +35,13 @@ repos:
 
   # The config spec, read as Mods Config FO4 VR reads it, against the config FRIK ships: what the menu would report,
   # a missing key, and a value that is not its setting's default. The framework carries the checker
-  # (external/FO4-CommonFramework/tools/config-spec-check/); it runs on Windows, so the Linux CI skips it and the build
-  # runs it.
+  # (external/FO4-CommonFramework/tools/config-spec-check/), run by cmake/check-config-spec.cmake with FRIK's texts,
+  # which the spec's tokens are; it runs on Windows, so the Linux CI skips it and the build runs it.
   - repo: local
     hooks:
       - id: config-spec-check
         name: config spec matches the config
-        entry: external/FO4-CommonFramework/tools/config-spec-check/ModsConfigSpecCheck.exe data/mod/ModsConfigFO4/Config/FRIK --data data/mod --file config=data/config/FRIK.toml
-        # a path from the repository's root, which "system" does not find on Windows
-        language: script
+        entry: cmake -P cmake/check-config-spec.cmake
+        language: system
         pass_filenames: false
-        files: ^data/(mod|config)/
+        files: ^(data/(mod|config|strings)/|cmake/check-config-spec\.cmake$)

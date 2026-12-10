@@ -90,7 +90,7 @@ namespace frik
         // opens from the menu's quick launch entry, and saves as it does without Mods Config FO4 VR
         const auto openConfig = [this](const auto& open, const bool handOver) {
             if (!isSkeletonReady()) {
-                return FunctionResult{ .done = false, .message = "FRIK's configuration opens once a game is loaded." };
+                return FunctionResult{ .done = false, .message = common::text("frikText.config.openConfig.noGame") };
             }
             if (!api::core::isConfigOpen()) {
                 g_config.setEditingForModsConfig(handOver);
@@ -103,9 +103,8 @@ namespace frik
 
         auto& client = ModsConfigFO4Client::get();
         client.addQuickLaunch("openMainConfig",
-            { .text = "FRIK Configuration",
-                .help = "Opens FRIK's own configuration in the world: body height, arm length, and the weapon and Pip-Boy positions.",
-                .buttonText = {} },
+            // tokens of FRIK's texts, which the menu looks up in FRIK's translation files as the config spec's
+            { .text = "$frikText.config.quickLaunch", .help = "$frikText.config.quickLaunch.help", .buttonText = {} },
             [this, openConfig](const Params&) {
                 return openConfig(
                     [this] {
@@ -124,7 +123,7 @@ namespace frik
 
         client.addFunction("openPipboyScreenAdjustmentConfig", [this, openConfig](const Params&) {
             if (!isPipboyEnabled()) {
-                return FunctionResult{ .done = false, .message = "FRIK's Pip-Boy is turned off by another mod." };
+                return FunctionResult{ .done = false, .message = common::text("frikText.config.openConfig.pipboyOff") };
             }
             return openConfig(
                 [this] {
@@ -135,7 +134,7 @@ namespace frik
 
         client.addFunction("openWeaponAdjustmentConfig", [this, openConfig](const Params&) {
             if (!isWeaponPositionEnabled()) {
-                return FunctionResult{ .done = false, .message = "FRIK's weapon positioning is turned off by another mod." };
+                return FunctionResult{ .done = false, .message = common::text("frikText.config.openConfig.weaponPositionOff") };
             }
             return openConfig(
                 [this] {
