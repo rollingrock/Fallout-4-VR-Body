@@ -6,7 +6,7 @@
 
 #include "FRIK.h"
 #include "api/ApiCore.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 
 namespace
 {
@@ -69,14 +69,14 @@ namespace
     // fix power-armor 3d mesh hooks
     void fixPA3D()
     {
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         player->ReEquipAll();
         player->currentProcess->Set3DUpdateFlag(POWER_ARMOR_3D_UPDATE_FLAGS);
     }
 
     void fixPA3DEnter(RE::ExtraDataList* extraList, RE::TESObjectREFR* ref)
     {
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         extraList->SetMultiBoundRef(ref);
         player->currentProcess->Set3DUpdateFlag(POWER_ARMOR_3D_UPDATE_FLAGS);
     }
@@ -90,8 +90,8 @@ namespace
 
     void hookMainUpdatePlayer(const uint64_t rcx, const uint64_t rdx)
     {
-        const auto player = f4vr::getPlayer();
-        const auto playerCamera = f4vr::getPlayerCamera();
+        const auto player = game::getPlayer();
+        const auto playerCamera = game::getPlayerCamera();
         if (player && playerCamera && playerCamera->cameraRoot && player->loadedData && player->loadedData->data3D) {
             const auto body = player->loadedData->data3D.get();
             const auto& cameraPos = playerCamera->cameraRoot->world.translate;

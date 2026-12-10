@@ -236,6 +236,7 @@ namespace frik::api
          */
         struct OpenExternalModConfigData
         {
+            // required but not drawn: the button shows callbackReceiverName in capitals
             const char* buttonIconNifPath;
             const char* callbackReceiverName;
             std::uint32_t callbackMessageType;

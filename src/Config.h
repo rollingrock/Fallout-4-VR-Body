@@ -4,12 +4,12 @@
 #include <optional>
 #include <unordered_set>
 
-#include "common/CommonUtils.h"
-#include "config/ConfigBase.h"
-#include "f4vr/WandActivationSphere.h"
-#include "modsconfig/ModsConfigFO4Api.h"
+#include "core/common/CommonUtils.h"
+#include "core/config/ConfigBase.h"
+#include "core/modsconfig/ModsConfigFO4Api.h"
 #include "resources.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/game/WandActivationSphere.h"
+#include "vr/input/VRControllersManager.h"
 #include "weapon-position/GripMode.h"
 
 namespace frik
@@ -228,31 +228,31 @@ namespace frik
         int pipBoyOnDelay = 0;
         int pipBoyOffDelay = 0;
         // Controller input that opens / closes the Pipboy.
-        vrcf::InputBinding pipboyOpenBinding{ vrcf::Hand::Offhand, vrcf::ActivationType::Tap, vr::k_EButton_SteamVR_Trigger };
-        vrcf::InputBinding pipboyCloseBinding{ vrcf::Hand::Offhand, vrcf::ActivationType::Tap, vr::k_EButton_Grip };
+        input::InputBinding pipboyOpenBinding{ input::Hand::Offhand, input::ActivationType::Tap, vr::k_EButton_SteamVR_Trigger };
+        input::InputBinding pipboyCloseBinding{ input::Hand::Offhand, input::ActivationType::Tap, vr::k_EButton_Grip };
         // Controller input that must be held to move the holo Pipboy screen (see DampenPipboyScreenMode::HoldInPlace).
-        vrcf::InputBinding holdPipboyScreenBinding;
+        input::InputBinding holdPipboyScreenBinding;
 
         // Pipboy Torch/Flashlight
         bool removeFlashlight = false;
         bool flashlightEnabled = false;
         FlashlightLocation flashlightLocation = FlashlightLocation::Head;
         // Switch the torch between head and hand: tapped on whichever hand is near the head (one binding per hand).
-        vrcf::InputBinding switchTorchLeftBinding{ vrcf::Hand::Left, vrcf::ActivationType::Tap, vr::k_EButton_Grip };
-        vrcf::InputBinding switchTorchRightBinding{ vrcf::Hand::Right, vrcf::ActivationType::Tap, vr::k_EButton_Grip };
+        input::InputBinding switchTorchLeftBinding{ input::Hand::Left, input::ActivationType::Tap, vr::k_EButton_Grip };
+        input::InputBinding switchTorchRightBinding{ input::Hand::Right, input::ActivationType::Tap, vr::k_EButton_Grip };
 
         // Fallout London VR support: grab the Attaboy off the belt (a proximity gesture) to toggle the Pipboy.
         // Loaded from the [AttaboyGrab] activation-sphere section; disable by setting kPrimaryBinding = { type = "none" }.
-        f4vr::WandActivationConfig attaboyGrab;
+        game::WandActivationConfig attaboyGrab;
 
         // Weapon offhand grip
         bool enableOffHandGripping = false;
         TwoHandedGripMode twoHandedGripMode = TwoHandedGripMode::Mode3;
         float gripLetGoThreshold = 0;
         // Offhand input that grips / releases a two-handed weapon (press = grab and release toggle, modes 2/3/4).
-        vrcf::InputBinding offhandGripBinding{ vrcf::Hand::Offhand, vrcf::ActivationType::Press, vr::k_EButton_Grip };
+        input::InputBinding offhandGripBinding{ input::Hand::Offhand, input::ActivationType::Press, vr::k_EButton_Grip };
         // Offhand input that must stay held to keep gripping (mode 3 releases the grip when this is no longer held).
-        vrcf::InputBinding offhandGripHoldBinding{ vrcf::Hand::Offhand, vrcf::ActivationType::HoldDown, vr::k_EButton_Grip };
+        input::InputBinding offhandGripHoldBinding{ input::Hand::Offhand, input::ActivationType::HoldDown, vr::k_EButton_Grip };
 
         // Dampen hands
         bool dampenHands = false;
@@ -273,11 +273,11 @@ namespace frik
         float selfieOutFrontDistance = 0;
         bool selfieIgnoreHideFlags = false;
         // Controller input that toggles selfie mode (only when the Pipboy is off, as it shares the button).
-        vrcf::InputBinding toggleSelfieBinding;
+        input::InputBinding toggleSelfieBinding;
         float scopeAdjustDistance = 0;
         // Controller input that opens the in-VR configuration menu. Default: long-press both thumbsticks
         // (primary thumbstick held past the duration while the offhand thumbstick is also held).
-        vrcf::InputBinding openMainConfigBinding;
+        input::InputBinding openMainConfigBinding;
 
         // Smooth Movement
         bool disableSmoothMovement = false;

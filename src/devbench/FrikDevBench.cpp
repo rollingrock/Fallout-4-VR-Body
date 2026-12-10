@@ -10,9 +10,9 @@
 
 #include "Config.h"
 #include "FRIK.h"
-#include "devbench/DevBench.h"
+#include "core/devbench/DevBench.h"
+#include "core/game/GameUtils.h"
 #include "devbench/DevBenchProbe.h"
-#include "f4vr/F4VRUtils.h"
 
 namespace frik::devbench
 {
@@ -178,7 +178,7 @@ namespace frik::devbench
             state.playerPresent = RE::PlayerCharacter::GetSingleton() != nullptr;
             state.skeletonReady = g_frik.isSkeletonReady();
             state.skeleton = !state.playerPresent ? SkeletonState::NoPlayer : state.skeletonReady ? SkeletonState::Ready : SkeletonState::NotReady;
-            state.inPowerArmor = state.playerPresent && f4vr::isInPowerArmor();
+            state.inPowerArmor = state.playerPresent && game::isInPowerArmor();
             state.selfieMode = g_frik.isSelfieModeOn();
 
             state.pipboyOn = g_frik.isPipboyOn();

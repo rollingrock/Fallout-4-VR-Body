@@ -5,7 +5,7 @@
 #include <vector>
 
 #include "FramePhaseRegistry.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 
 namespace perf = f4cf::perf;
 using frik::FRAME_PHASE_COUNT;

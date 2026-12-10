@@ -22,7 +22,7 @@
 # A controller binding is a 'k' key: { hand = "offhand", type = "tap", button = "grip" }, with an optional
 # duration (seconds), suppress (true/false) and modifier = { hand = "offhand", button = "grip" }.
 # { type = "none" } turns it off. The words are case-insensitive.
-# Guide: https://github.com/ArthurHub/F4VR-CommonFramework/blob/main/docs/input-binding.md
+# Guide: https://github.com/ArthurHub/FO4-CommonFramework/blob/main/docs/input-binding.md
 
 
 [Fallout4VRBody]
@@ -285,7 +285,7 @@ kOpenConfigButton = { hand = "primary", type = "longpress", button = "thumbstick
 # To disable and have Attaboy open globally set kPrimaryBinding to { type = "none" }.
 # The binding icon (sShowBindingIcon) shows the grab button's icon while the hand is in the zone; tBindingIcon
 # places it from the zone's center, { pos = [right, up, toward you], scale = size }.
-# https://github.com/ArthurHub/F4VR-CommonFramework/blob/main/docs/input-binding.md
+# https://github.com/ArthurHub/FO4-CommonFramework/blob/main/docs/input-binding.md
 [FRIK_AttaboyActivationSphere]
 tZone = { pos = [5.0, -2.0, 1.0], scale = 24.0 }
 kPrimaryBinding = { hand = "left", type = "tap", button = "grip", suppress = true }
@@ -357,21 +357,21 @@ sFlowText2 = ""
 
 # Selects an in-game live-tuning target; none or blank disables it and restores controller input.
 # Examples: flag123; haptictest; ImmersiveFlashlightVR::tFlashlightInOffhandTransform
-# Guide: https://github.com/ArthurHub/F4VR-CommonFramework/blob/main/docs/debug-config.md
+# Guide: https://github.com/ArthurHub/FO4-CommonFramework/blob/main/docs/debug-config.md
 sAdjustTarget = ""
 
 # Writes named game-state dumps to the mod log and removes each name after it runs.
 # Names: ui_tree, skelly, fp_skelly, geometry, weapon_pos, weapon_muzzle, menus, pipboy, world, all_nodes
 # Example: ["skelly", "weapon_pos"]
 # Timing: "perf_reset" starts a perf window, then "perf" logs what each part of the frame cost since
-# Guide: https://github.com/ArthurHub/F4VR-CommonFramework/blob/main/docs/debug-config.md
+# Guide: https://github.com/ArthurHub/FO4-CommonFramework/blob/main/docs/debug-config.md
 aDumpDataOnce = []
 
 # Runs one-shot inventory adds or dry runs, then clears the array (comments inside it too).
 # Keys: op (get, get-all, print, print-all), category (weapons, throwables, ammo, armor, aid, misc, or
 # an array of them), and the optional filters name, keyword, slot, class.
 # Example: [{ op = "print", category = "weapons", keyword = "laser" }, { op = "get", category = ["ammo", "aid"] }]
-# Guide: https://github.com/ArthurHub/F4VR-CommonFramework/blob/main/docs/debug-config.md
+# Guide: https://github.com/ArthurHub/FO4-CommonFramework/blob/main/docs/debug-config.md
 aAddItemsOnce = []
 
 # Tunes the placement of FRIK's in-world config UI live, through a dev layout file written while this is true.

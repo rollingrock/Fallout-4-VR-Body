@@ -40,7 +40,7 @@ Build for profiling with [Tracy](https://github.com/wolfpld/tracy):
 ```
 cmake --build build --config Tracy
 ```
-- The `Tracy` configuration (build preset `tracy`) is the Release build with the Tracy profiler client compiled in. Connect the Tracy viewer v0.14.1 to FRIK while the game runs to see every timed step of its frame on a timeline. See the framework's [perf README](../external/F4VR-CommonFramework/src/perf/README.md#tracy).
+- The `Tracy` configuration (build preset `tracy`) is the Release build with the Tracy profiler client compiled in. Connect the Tracy viewer v0.14.1 to FRIK while the game runs to see every timed step of its frame on a timeline. See the framework's [perf README](../external/FO4-CommonFramework/src/core/perf/README.md#tracy).
 
 ---
 

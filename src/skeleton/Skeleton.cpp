@@ -10,17 +10,19 @@
 #include "ExternalAuthority.h"
 #include "FRIK.h"
 #include "api/ApiCore.h"
-#include "common/MatrixUtils.h"
-#include "common/Quaternion.h"
-#include "f4vr/F4VRSkelly.h"
-#include "f4vr/F4VRUtils.h"
-#include "perf/Perf.h"
+#include "core/common/MatrixUtils.h"
+#include "core/common/Quaternion.h"
+#include "core/game/GameUtils.h"
+#include "core/perf/Perf.h"
 #include "skeleton/QuaternionSmoothing.h"
 #include "utils.h"
+#include "vr/game/Hands.h"
+#include "vr/game/Skelly.h"
+#include "vr/game/VRPlayerNodes.h"
 
 using namespace common;
-using namespace f4vr;
-using namespace vrcf;
+using namespace game;
+using namespace input;
 
 namespace
 {
@@ -1021,7 +1023,7 @@ namespace frik
         const auto lHand = RE::NiNodeUtils::FindNode(getFirstPersonSkeleton(), "LArm_Hand");
 
         if (!rightWeapon || !rHand || !leftWeapon || !lHand) {
-            logger::sample("Cannot set up weapon nodes for left-handed mode switch");
+            logger::sampleInfo("Cannot set up weapon nodes for left-handed mode switch");
             return;
         }
 

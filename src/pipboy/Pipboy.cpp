@@ -2,12 +2,13 @@
 
 #include "Config.h"
 #include "FRIK.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 #include "skeleton/HandPose.h"
 #include "skeleton/QuaternionSmoothing.h"
 #include "utils.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/game/VRPlayerNodes.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
 
 using namespace common;
 
@@ -50,7 +51,7 @@ namespace frik
           _physicalHandler(skelly, this)
     {
         // force hide if was open before like when fast traveling (force show if not wrist to allow changing mid-game)
-        f4vr::getVRPlayerNodes()->pipboyRootNIFOnlyNode->local.scale = RE::VRSettings::IsPipboyOnWrist() ? 0.0f : 1.0f;
+        game::getVRPlayerNodes()->pipboyRootNIFOnlyNode->local.scale = RE::VRSettings::IsPipboyOnWrist() ? 0.0f : 1.0f;
 
         // if skeleton changed we need to re-attach the pipboy root nif
         detachReplacedPipboyRootNif();
@@ -73,11 +74,11 @@ namespace frik
      */
     bool Pipboy::isPlayerLookingAtPipboy(const float threshold)
     {
-        const auto screen = f4vr::getVRPlayerNodes()->screenNode;
+        const auto screen = game::getVRPlayerNodes()->screenNode;
         if (screen == nullptr) {
             return false;
         }
-        return isCameraLookingAtObject(f4vr::getPlayerCamera()->cameraRoot.get(), screen, threshold);
+        return isCameraLookingAtObject(game::getPlayerCamera()->cameraRoot.get(), screen, threshold);
     }
 
     /**
@@ -108,7 +109,7 @@ namespace frik
         logger::info("Turning Pipboy {}", open ? "ON" : "OFF");
         _isOpen = open;
 
-        const auto pn = f4vr::getVRPlayerNodes();
+        const auto pn = game::getVRPlayerNodes();
         RE::NiNodeUtils::SetVisible(pn->screenNode, open);
         pn->pipboyRootNIFOnlyNode->local.scale = open ? 1.0f : 0.0f;
         turnPipBoyOnOff(open);
@@ -117,7 +118,7 @@ namespace frik
             // prevent immediate closing of Pipboy
             _lastLookingAtPip = nowMillis();
             if (g_frik.isFavoritesMenuOpen()) {
-                f4vr::closeFavoriteMenu();
+                game::closeFavoriteMenu();
             }
         } else {
             // Prevents Pipboy from being turned on again immediately after closing it.
@@ -170,7 +171,7 @@ namespace frik
         turnPipBoyOnOff(false);
         detachReplacedPipboyRootNif();
         updateSetupPipboyNodes();
-        const auto pn = f4vr::getVRPlayerNodes();
+        const auto pn = game::getVRPlayerNodes();
         pn->pipboyRootNIFOnlyNode->local.scale = _isOpen ? 1.0f : 0.0f;
         // the loader hands back the cached nif, its screen still shown/hidden as the last open/close of that model left it
         RE::NiNodeUtils::SetVisible(pn->screenNode, _isOpen);
@@ -220,7 +221,7 @@ namespace frik
         // store the last Pipboy page even if in PA to have the correct dail after existing PA.
         storeLastPipboyPage();
 
-        if (f4vr::isInPowerArmor()) {
+        if (game::isInPowerArmor()) {
             return;
         }
 
@@ -239,7 +240,7 @@ namespace frik
 
         // while looking through a scope only the gesture paths are gated; a button press is explicit intent
         const bool lookingThroughScope = g_frik.isLookingThroughScope();
-        if (_attaboyOnBeltNode && g_config.attaboyGrab.primary.type != vrcf::ActivationType::Disabled) {
+        if (_attaboyOnBeltNode && g_config.attaboyGrab.primary.type != input::ActivationType::Disabled) {
             // Fallout London VR: grabbing the Attaboy off the belt (a proximity gesture) toggles it open/closed.
             if (!lookingThroughScope) {
                 checkAttaboyGrab();
@@ -281,7 +282,7 @@ namespace frik
         } else {
             // Close the Pipboy on first frame if existed PA
             if (_exitPowerArmorFixFirstFrame) {
-                if (RE::VRSettings::IsPipboyOnWrist() && !f4vr::isInPowerArmor())
+                if (RE::VRSettings::IsPipboyOnWrist() && !game::isInPowerArmor())
                     turnPipBoyOnOff(false);
                 _exitPowerArmorFixFirstFrame = false;
             }
@@ -320,7 +321,7 @@ namespace frik
     {
         detachReplacedPipboyRootNif();
 
-        const auto pn = f4vr::getVRPlayerNodes();
+        const auto pn = game::getVRPlayerNodes();
         if (!_originalPipboyRootNifOnlyNode) {
             return;
         }
@@ -349,7 +350,7 @@ namespace frik
     {
         F4CF_PERF_FUNCTION();
 
-        if (f4vr::isInPowerArmor()) {
+        if (game::isInPowerArmor()) {
             return;
         }
 
@@ -366,7 +367,7 @@ namespace frik
 
         if (!g_frik.isPipboyConfigurationModeActive()) {
             // load Pipboy screen adjusted position config
-            f4vr::getVRPlayerNodes()->screenNode->local = g_config.getPipboyOffset();
+            game::getVRPlayerNodes()->screenNode->local = g_config.getPipboyOffset();
         }
 
         updateSetupAttaboyNodes();
@@ -386,7 +387,7 @@ namespace frik
                 _attaboyOnBeltNode = nullptr;
             }
         } else {
-            const auto node = RE::NiNodeUtils::FindNode(f4vr::getCommonNode(), "PipboyBody", 5);
+            const auto node = RE::NiNodeUtils::FindNode(game::getCommonNode(), "PipboyBody", 5);
             _attaboyOnBeltNode = node ? node->IsNode() : nullptr;
             if (_attaboyOnBeltNode) {
                 logger::info("Attaboy on belt node found");
@@ -399,7 +400,7 @@ namespace frik
      */
     void Pipboy::setupPipboyRootNif() const
     {
-        const auto pn = f4vr::getVRPlayerNodes();
+        const auto pn = game::getVRPlayerNodes();
         if (!pn->pipboyParentNode || !pn->pipboyRootNIFOnlyNode) {
             logger::warn("No pipboy parent or root nif nodes found!");
             return;
@@ -414,7 +415,7 @@ namespace frik
 
         const auto pipboyReplacementNifPath = getPipboyReplacementNifPath();
         logger::info("Loading pipboy replacement nif '{}'", pipboyReplacementNifPath);
-        const auto newPipboyRootNifOnlyNode = f4vr::loadNifFromFile(pipboyReplacementNifPath);
+        const auto newPipboyRootNifOnlyNode = game::loadNifFromFile(pipboyReplacementNifPath);
         const auto newScreen = RE::NiNodeUtils::FindNode(newPipboyRootNifOnlyNode, "Screen");
         if (!newScreen) {
             logger::error("Failed to find Pipboy screen node in the loaded nif!");
@@ -490,7 +491,7 @@ namespace frik
             return;
         }
 
-        if (vrcf::VRControllers.check(g_config.pipboyOpenBinding)) {
+        if (input::controllers().check(g_config.pipboyOpenBinding)) {
             logger::info("Open Pipboy with button");
             openClose(true);
         }
@@ -505,7 +506,7 @@ namespace frik
             return;
         }
 
-        if (vrcf::VRControllers.check(g_config.pipboyCloseBinding)) {
+        if (input::controllers().check(g_config.pipboyCloseBinding)) {
             logger::info("Close Pipboy with button");
             openClose(false);
         }
@@ -521,7 +522,7 @@ namespace frik
      */
     void Pipboy::checkAttaboyGrab()
     {
-        _attaboyGrabSphere.onFrameUpdate(_attaboyOnBeltNode, g_config.attaboyGrab, [this](const vrcf::InputBinding&) {
+        _attaboyGrabSphere.onFrameUpdate(_attaboyOnBeltNode, g_config.attaboyGrab, [this](const input::InputBinding&) {
             if (!_isOpen && (g_frik.isMainConfigurationModeActive() || g_frik.isOffHandGrippingWeapon())) {
                 return false;
             }
@@ -578,10 +579,10 @@ namespace frik
             return;
         }
 
-        const auto movingStick = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Offhand);
-        const auto lookingStick = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary);
+        const auto movingStick = input::controllers().getThumbstickValue(input::Hand::Offhand);
+        const auto lookingStick = input::controllers().getThumbstickValue(input::Hand::Primary);
         const bool isPlayerActing = fNotEqual(movingStick.x, 0, 0.3f) || fNotEqual(movingStick.y, 0, 0.3f) || fNotEqual(lookingStick.x, 0, 0.3f) ||
-                                    fNotEqual(lookingStick.y, 0, 0.3f) || vrcf::VRControllers.isPressHeldDown(vrcf::Hand::Primary, vr::k_EButton_SteamVR_Trigger);
+                                    fNotEqual(lookingStick.y, 0, 0.3f) || input::controllers().isPressHeldDown(input::Hand::Primary, vr::k_EButton_SteamVR_Trigger);
 
         const bool closeLookingWayWithDelay =
             g_config.pipboyCloseWhenLookAway && !g_frik.isPipboyConfigurationModeActive() && isNowTimePassed(_lastLookingAtPip, g_config.pipBoyOffDelay);
@@ -619,7 +620,7 @@ namespace frik
             return;
         }
 
-        const auto pipboyScreen = f4vr::getVRPlayerNodes()->screenNode;
+        const auto pipboyScreen = game::getVRPlayerNodes()->screenNode;
         if (!pipboyScreen) {
             return;
         }
@@ -648,7 +649,7 @@ namespace frik
      */
     void Pipboy::holdPipboyScreenInPlace(RE::NiAVObject* const pipboyScreen)
     {
-        if (vrcf::VRControllers.check(g_config.holdPipboyScreenBinding)) {
+        if (input::controllers().check(g_config.holdPipboyScreenBinding)) {
             _pipboyScreenStableFrame = pipboyScreen->world;
         } else {
             pipboyScreen->world = _pipboyScreenStableFrame;
@@ -725,7 +726,7 @@ namespace frik
 
     RE::NiNode* Pipboy::getPipboyModelOnArmNode() const
     {
-        if (f4vr::isInPowerArmor()) {
+        if (game::isInPowerArmor()) {
             return nullptr;
         }
         const auto arm = g_config.leftHandedPipBoy ? _skelly->getRightArm() : _skelly->getLeftArm();

@@ -1,9 +1,9 @@
 #pragma once
 
-#include "vrui/UIButtonPanel.h"
-#include "vrui/UIContainer.h"
-#include "vrui/UITextPanel.h"
-#include "vrui/UIToggleButtonPanel.h"
+#include "vr/vrui/UIButtonPanel.h"
+#include "vr/vrui/UIContainer.h"
+#include "vr/vrui/UITextPanel.h"
+#include "vr/vrui/UIToggleButtonPanel.h"
 
 namespace frik
 {

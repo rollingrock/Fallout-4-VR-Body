@@ -1,7 +1,7 @@
 #pragma once
 
-#include "vrui/BindingPrompt.h"
-#include "vrui/UIContainer.h"
+#include "vr/vrui/BindingPrompt.h"
+#include "vr/vrui/UIContainer.h"
 
 namespace frik
 {

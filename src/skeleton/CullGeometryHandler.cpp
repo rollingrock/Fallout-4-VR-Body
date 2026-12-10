@@ -4,7 +4,7 @@
 
 #include "Config.h"
 #include "FRIK.h"
-#include "common/CommonUtils.h"
+#include "core/common/CommonUtils.h"
 
 using namespace common;
 
@@ -86,7 +86,7 @@ namespace frik
             return;
         }
 
-        const auto rn = reinterpret_cast<RE::BSFadeNode*>(f4vr::getWorldRootNode());
+        const auto rn = reinterpret_cast<RE::BSFadeNode*>(game::getWorldRootNode());
         if (!rn) {
             return;
         }
@@ -139,7 +139,7 @@ namespace frik
         _isGeometryCulled = false;
 
         //Face and Skin
-        if (const auto rn = reinterpret_cast<RE::BSFadeNode*>(f4vr::getWorldRootNode())) {
+        if (const auto rn = reinterpret_cast<RE::BSFadeNode*>(game::getWorldRootNode())) {
             for (auto& i : rn->geomArray) {
                 RE::NiNodeUtils::SetVisible(i.geometry.get(), true);
             }
@@ -173,7 +173,7 @@ namespace frik
     /// </summary>
     void CullGeometryHandler::setEquipmentSlotByIndexVisibility(const int slotId, const bool toHide)
     {
-        const auto biped = f4vr::getPlayer()->biped.get();
+        const auto biped = game::getPlayer()->biped.get();
         if (!biped) {
             return;
         }

@@ -5,11 +5,11 @@
 #include <map>
 #include <string_view>
 
-#include "common/CommonUtils.h"
-#include "common/MatrixUtils.h"
-#include "common/Quaternion.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/common/CommonUtils.h"
+#include "core/common/MatrixUtils.h"
+#include "core/common/Quaternion.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
 #include "utils.h"
 
 using namespace common;
@@ -22,13 +22,13 @@ namespace
      *
      * Power armor is the one live read this file makes, and these functions are deliberately
      * callable through the API before FRIK has a skeleton, so a missing player resolves to the
-     * normal variant instead of dereferencing null inside f4vr::isInPowerArmor.
+     * normal variant instead of dereferencing null inside game::isInPowerArmor.
      *
-     * TODO: move the fix into f4vr::isInPowerArmor
+     * TODO: move the fix into game::isInPowerArmor
      */
     bool isInPowerArmorSafe()
     {
-        return f4vr::getPlayer() != nullptr && f4vr::isInPowerArmor();
+        return game::getPlayer() != nullptr && game::isInPowerArmor();
     }
 
     /**

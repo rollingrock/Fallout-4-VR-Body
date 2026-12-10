@@ -3,7 +3,7 @@
 #include <array>
 #include <cstdint>
 
-#include "f4vr/PlayerNodes.h"
+#include "core/game/PlayerNodes.h"
 
 namespace frik
 {

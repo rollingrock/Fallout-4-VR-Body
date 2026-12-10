@@ -4,9 +4,9 @@
 
 #include <filesystem>
 
-#include "common/CommonUtils.h"
-#include "f4vr/F4VRUtils.h"
-#include "vrcf/VRControllersManager.h"
+#include "core/common/CommonUtils.h"
+#include "core/game/GameUtils.h"
+#include "vr/input/VRControllersManager.h"
 
 using namespace common;
 
@@ -196,21 +196,21 @@ namespace frik
     float Config::getPlayerBodyOffsetUp() const
     {
         if (isPlayingSeated) {
-            return f4vr::isInPowerArmor() ? playerBodyOffsetUpSittingInPA : playerBodyOffsetUpSitting;
+            return game::isInPowerArmor() ? playerBodyOffsetUpSittingInPA : playerBodyOffsetUpSitting;
         }
-        return f4vr::isInPowerArmor() ? playerBodyOffsetUpStandingInPA : playerBodyOffsetUpStanding;
+        return game::isInPowerArmor() ? playerBodyOffsetUpStandingInPA : playerBodyOffsetUpStanding;
     }
 
     void Config::setPlayerBodyOffsetUp(const float value)
     {
         if (isPlayingSeated) {
-            if (f4vr::isInPowerArmor()) {
+            if (game::isInPowerArmor()) {
                 playerBodyOffsetUpSittingInPA = value;
             } else {
                 playerBodyOffsetUpSitting = value;
             }
         } else {
-            if (f4vr::isInPowerArmor()) {
+            if (game::isInPowerArmor()) {
                 playerBodyOffsetUpStandingInPA = value;
             } else {
                 playerBodyOffsetUpStanding = value;
@@ -221,21 +221,21 @@ namespace frik
     float Config::getPlayerBodyOffsetForward() const
     {
         if (isPlayingSeated) {
-            return f4vr::isInPowerArmor() ? playerBodyOffsetForwardSittingInPA : playerBodyOffsetForwardSitting;
+            return game::isInPowerArmor() ? playerBodyOffsetForwardSittingInPA : playerBodyOffsetForwardSitting;
         }
-        return f4vr::isInPowerArmor() ? playerBodyOffsetForwardStandingInPA : playerBodyOffsetForwardStanding;
+        return game::isInPowerArmor() ? playerBodyOffsetForwardStandingInPA : playerBodyOffsetForwardStanding;
     }
 
     void Config::setPlayerBodyOffsetForward(const float value)
     {
         if (isPlayingSeated) {
-            if (f4vr::isInPowerArmor()) {
+            if (game::isInPowerArmor()) {
                 playerBodyOffsetForwardSittingInPA = value;
             } else {
                 playerBodyOffsetForwardSitting = value;
             }
         } else {
-            if (f4vr::isInPowerArmor()) {
+            if (game::isInPowerArmor()) {
                 playerBodyOffsetForwardStandingInPA = value;
             } else {
                 playerBodyOffsetForwardStanding = value;
@@ -246,21 +246,21 @@ namespace frik
     float Config::getPlayerHMDOffsetUp() const
     {
         if (isPlayingSeated) {
-            return f4vr::isInPowerArmor() ? playerHMDOffsetUpSittingInPA : playerHMDOffsetUpSitting;
+            return game::isInPowerArmor() ? playerHMDOffsetUpSittingInPA : playerHMDOffsetUpSitting;
         }
-        return f4vr::isInPowerArmor() ? playerHMDOffsetUpStandingInPA : playerHMDOffsetUpStanding;
+        return game::isInPowerArmor() ? playerHMDOffsetUpStandingInPA : playerHMDOffsetUpStanding;
     }
 
     void Config::setPlayerHMDOffsetUp(const float value)
     {
         if (isPlayingSeated) {
-            if (f4vr::isInPowerArmor()) {
+            if (game::isInPowerArmor()) {
                 playerHMDOffsetUpSittingInPA = value;
             } else {
                 playerHMDOffsetUpSitting = value;
             }
         } else {
-            if (f4vr::isInPowerArmor()) {
+            if (game::isInPowerArmor()) {
                 playerHMDOffsetUpStandingInPA = value;
             } else {
                 playerHMDOffsetUpStanding = value;
@@ -271,21 +271,21 @@ namespace frik
     float Config::getPlayerLegSlackAdjustOffset() const
     {
         if (isPlayingSeated) {
-            return f4vr::isInPowerArmor() ? playerLegSlackAdjustOffsetSittingInPA : playerLegSlackAdjustOffsetSitting;
+            return game::isInPowerArmor() ? playerLegSlackAdjustOffsetSittingInPA : playerLegSlackAdjustOffsetSitting;
         }
-        return f4vr::isInPowerArmor() ? playerLegSlackAdjustOffsetStandingInPA : playerLegSlackAdjustOffsetStanding;
+        return game::isInPowerArmor() ? playerLegSlackAdjustOffsetStandingInPA : playerLegSlackAdjustOffsetStanding;
     }
 
     void Config::setPlayerLegSlackAdjustOffset(const float value)
     {
         if (isPlayingSeated) {
-            if (f4vr::isInPowerArmor()) {
+            if (game::isInPowerArmor()) {
                 playerLegSlackAdjustOffsetSittingInPA = value;
             } else {
                 playerLegSlackAdjustOffsetSitting = value;
             }
         } else {
-            if (f4vr::isInPowerArmor()) {
+            if (game::isInPowerArmor()) {
                 playerLegSlackAdjustOffsetStandingInPA = value;
             } else {
                 playerLegSlackAdjustOffsetStanding = value;
@@ -374,7 +374,7 @@ namespace frik
         const auto fullName = getWeaponNameWithMode(name, mode, inPA, RE::VRSettings::IsLeftHandedMode());
         _weaponsOffsets[fullName] = transform;
         _weaponsSavedOffsetKeys.insert(fullName);
-        const auto offsetFilePath = fs::path{ WEAPONS_OFFSETS_PATH } / (sanitizePathWindows(fullName) + ".json");
+        const auto offsetFilePath = std::filesystem::path{ WEAPONS_OFFSETS_PATH } / (sanitizePathWindows(fullName) + ".json");
         return saveOffsetsToJsonFile(fullName, transform, offsetFilePath.string());
     }
 
@@ -477,15 +477,15 @@ namespace frik
         pipboyOpenBinding = getInputBindingValue(config,
             CONFIG_SECTION_MAIN,
             "kPipboyOpenButton",
-            vrcf::InputBinding{ vrcf::Hand::Offhand, vrcf::ActivationType::Tap, vr::k_EButton_SteamVR_Trigger });
+            input::InputBinding{ input::Hand::Offhand, input::ActivationType::Tap, vr::k_EButton_SteamVR_Trigger });
         pipboyCloseBinding =
-            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kPipboyCloseButton", vrcf::InputBinding{ vrcf::Hand::Offhand, vrcf::ActivationType::Tap, vr::k_EButton_Grip });
+            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kPipboyCloseButton", input::InputBinding{ input::Hand::Offhand, input::ActivationType::Tap, vr::k_EButton_Grip });
         holdPipboyScreenBinding = getInputBindingValue(config,
             CONFIG_SECTION_MAIN,
             "kHoldPipboyScreenButton",
-            vrcf::InputBinding{
-                .hand = vrcf::Hand::Offhand,
-                .type = vrcf::ActivationType::HoldDown,
+            input::InputBinding{
+                .hand = input::Hand::Offhand,
+                .type = input::ActivationType::HoldDown,
                 .button = vr::k_EButton_Grip,
                 .duration = 0.3f,
             });
@@ -495,23 +495,23 @@ namespace frik
         flashlightLocation = static_cast<FlashlightLocation>(mainSection["iFlashlightLocation"].value_or(0));
         // change hand / head button (one binding per hand)
         switchTorchLeftBinding =
-            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kSwitchTorchLeftButton", vrcf::InputBinding{ vrcf::Hand::Left, vrcf::ActivationType::Tap, vr::k_EButton_Grip });
+            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kSwitchTorchLeftButton", input::InputBinding{ input::Hand::Left, input::ActivationType::Tap, vr::k_EButton_Grip });
         switchTorchRightBinding =
-            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kSwitchTorchRightButton", vrcf::InputBinding{ vrcf::Hand::Right, vrcf::ActivationType::Tap, vr::k_EButton_Grip });
+            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kSwitchTorchRightButton", input::InputBinding{ input::Hand::Right, input::ActivationType::Tap, vr::k_EButton_Grip });
 
         // Fallout London VR support: the Attaboy grab proximity gesture (anchored to the on-belt Attaboy node).
-        static const f4vr::WandActivationConfig attaboyGrabDefaults = [] {
-            f4vr::WandActivationConfig cfg;
+        static const game::WandActivationConfig attaboyGrabDefaults = [] {
+            game::WandActivationConfig cfg;
             cfg.zone.MakeIdentity();
             cfg.zone.translate = RE::NiPoint3(5.0f, -2.0f, 1.0f);
             cfg.zone.scale = 24.0f; // sphere diameter in game units (radius = scale * beltNodeWorldScale * 0.5)
-            cfg.primary = vrcf::InputBinding{ .hand = vrcf::Hand::Left, .type = vrcf::ActivationType::Tap, .button = vr::k_EButton_Grip, .suppress = true };
-            cfg.entryHaptic = vrcf::HapticPattern::Tick;
-            cfg.primaryHaptic = vrcf::HapticPattern::DoubleClick;
-            cfg.showSphere = f4vr::ActivationSphereVisibility::Never;
+            cfg.primary = input::InputBinding{ .hand = input::Hand::Left, .type = input::ActivationType::Tap, .button = vr::k_EButton_Grip, .suppress = true };
+            cfg.entryHaptic = input::HapticPattern::Tick;
+            cfg.primaryHaptic = input::HapticPattern::DoubleClick;
+            cfg.showSphere = game::ActivationSphereVisibility::Never;
             cfg.iconStyle.size = 1.5f;
             // the binding icon at the icon's lower right
-            cfg.showBindingIcon = f4vr::ActivationSphereVisibility::WhenInside;
+            cfg.showBindingIcon = game::ActivationSphereVisibility::WhenInside;
             cfg.bindingIconStyle.transform.translate = RE::NiPoint3(0.65f, -0.65f, 0.0f);
             cfg.bindingIconStyle.transform.scale = 1.2f;
             return cfg;
@@ -524,9 +524,9 @@ namespace frik
         twoHandedGripMode = gripMode >= 1 && gripMode <= 4 ? static_cast<TwoHandedGripMode>(gripMode) : TwoHandedGripMode::Mode3;
         gripLetGoThreshold = mainSection["GripLetGoThreshold"].value_or(2.5f);
         offhandGripBinding =
-            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kGripButton", vrcf::InputBinding{ vrcf::Hand::Offhand, vrcf::ActivationType::Press, vr::k_EButton_Grip });
+            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kGripButton", input::InputBinding{ input::Hand::Offhand, input::ActivationType::Press, vr::k_EButton_Grip });
         offhandGripHoldBinding =
-            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kGripHoldButton", vrcf::InputBinding{ vrcf::Hand::Offhand, vrcf::ActivationType::HoldDown, vr::k_EButton_Grip });
+            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kGripHoldButton", input::InputBinding{ input::Hand::Offhand, input::ActivationType::HoldDown, vr::k_EButton_Grip });
 
         // Dampen hands
         dampenHands = mainSection["DampenHands"].value_or(true);
@@ -547,16 +547,16 @@ namespace frik
         selfieOutFrontDistance = mainSection["selfieOutFrontDistance"].value_or(120.0f);
         selfieIgnoreHideFlags = mainSection["bSelfieIgnoreHideFlags"].value_or(true);
         toggleSelfieBinding =
-            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kToggleSelfieButton", vrcf::InputBinding{ vrcf::Hand::Primary, vrcf::ActivationType::Tap, vr::k_EButton_A });
+            getInputBindingValue(config, CONFIG_SECTION_MAIN, "kToggleSelfieButton", input::InputBinding{ input::Hand::Primary, input::ActivationType::Tap, vr::k_EButton_A });
         scopeAdjustDistance = mainSection["ScopeAdjustDistance"].value_or(15.0f);
         openMainConfigBinding = getInputBindingValue(config,
             CONFIG_SECTION_MAIN,
             "kOpenConfigButton",
-            vrcf::InputBinding{
-                .hand = vrcf::Hand::Primary,
-                .type = vrcf::ActivationType::LongPress,
+            input::InputBinding{
+                .hand = input::Hand::Primary,
+                .type = input::ActivationType::LongPress,
                 .button = vr::k_EButton_SteamVR_Touchpad,
-                .modifier = vrcf::InputModifier{ vr::k_EButton_SteamVR_Touchpad, vrcf::Hand::Offhand },
+                .modifier = input::InputModifier{ vr::k_EButton_SteamVR_Touchpad, input::Hand::Offhand },
                 .duration = 1.5f,
             });
 

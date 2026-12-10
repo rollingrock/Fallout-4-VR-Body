@@ -2,13 +2,13 @@
 
 #include "Config.h"
 #include "ConfigUIStyle.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
 #include "utils.h"
-#include "vrui/BindingPrompt.h"
-#include "vrui/UIManager.h"
-#include "vrui/UIToggleButtonPanel.h"
-#include "vrui/UIToggleGroupContainer.h"
+#include "vr/vrui/BindingPrompt.h"
+#include "vr/vrui/UIManager.h"
+#include "vr/vrui/UIToggleButtonPanel.h"
+#include "vr/vrui/UIToggleGroupContainer.h"
 
 using namespace vrui;
 using namespace common;
@@ -68,13 +68,13 @@ namespace frik
         updateVRScaleGameConfig();
 
         if (_configUI) {
-            g_uiManager->detachElement(_configUI, true);
+            vrui::uiManager().detachElement(_configUI, true);
         }
     }
 
     void BodyAdjustmentSubConfigMode::onFrameUpdate()
     {
-        _configUI->setPosition(0, 0, RE::NiNodeUtils::IsVisible(f4vr::getWeaponNode()) ? 6.0f : 0.0f);
+        _configUI->setPosition(0, 0, RE::NiNodeUtils::IsVisible(game::getWeaponNode()) ? 6.0f : 0.0f);
 
         // save/reset only make sense once an adjustment target is selected
         const bool noTarget = _configTarget == BodyAdjustmentConfigTarget::None;
@@ -239,7 +239,7 @@ namespace frik
         _nonHeightTargetBtns = { forwardToggleBtn, armsLengthToggleBtn, vrScaleToggleBtn };
 
         // no bottom padding: the last row's descender room already keeps it off the bottom edge
-        auto valuesStyle = F4VR_PANEL_STYLE;
+        auto valuesStyle = F4CF_PANEL_STYLE;
         valuesStyle.padding = { .top = 0.3f, .right = 0.3f, .bottom = 0.0f, .left = 0.3f };
         _heightValuesPanel = std::make_shared<UITextPanel>("HeightValues", 0.0f, HEIGHT_VALUES_PANEL_HEIGHT);
         _heightValuesPanel->setSizing(UIPanelSizing::FixedHeight);
@@ -292,7 +292,7 @@ namespace frik
         // One footer whose rows follow the current target. Its rows are only asked for while the UI is
         // attached, and the UI is detached before this sub-config goes.
         const auto footer = std::make_shared<UITextPanel>("Footer");
-        footer->setStyle(F4VR_PANEL_STYLE);
+        footer->setStyle(F4CF_PANEL_STYLE);
         footer->setTextHeight(CONFIG_FOOTER_TEXT_HEIGHT);
         footer->setContent([this](std::vector<TextRow>& rows) {
             appendFooterRows(rows);
@@ -304,7 +304,7 @@ namespace frik
         row4Container->addElement(createToggleSelfieMsg(footer));
 
         const auto header = std::make_shared<UITextPanel>("Title");
-        header->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color });
+        header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
         header->setContent([](std::vector<TextRow>& rows) {
             rows.emplace_back("FRIK: BODY ADJUSTMENT", std::nullopt, render::TextDecoration::Underline);
@@ -317,7 +317,7 @@ namespace frik
         _configUI->addElement(row1Container);
         _configUI->addElement(header);
 
-        g_uiManager->attachPresetToPrimaryWandTop(_configUI, { 0, 0, 0 });
+        vrui::uiManager().attachPresetToPrimaryWandTop(_configUI, { 0, 0, 0 });
     }
 
     /**
@@ -342,7 +342,7 @@ namespace frik
             if (g_config.selfieIgnoreHideFlags) {
                 msg = msg + "\nNote: The head equipment is NOT hidden in selfie mode!";
             }
-            f4vr::showNotification(msg);
+            game::showNotification(msg);
         }
     }
 
@@ -386,8 +386,8 @@ namespace frik
     void BodyAdjustmentSubConfigMode::appendFooterRows(std::vector<TextRow>& rows) const
     {
         // every adjustment reads only the sticks' up / down
-        const auto stick = [](const vrcf::Hand hand) {
-            return vrcf::InputBinding{ .hand = hand, .type = vrcf::ActivationType::AxisDirection, .axis = vrcf::Axis::Thumbstick, .direction = vrcf::Direction::UpDown };
+        const auto stick = [](const input::Hand hand) {
+            return input::InputBinding{ .hand = hand, .type = input::ActivationType::AxisDirection, .axis = input::Axis::Thumbstick, .direction = input::Direction::UpDown };
         };
 
         switch (_configTarget) {
@@ -401,25 +401,25 @@ namespace frik
             break;
         case BodyAdjustmentConfigTarget::BodyHeight:
             rows.push_back({ .spans = { { .text = "HMD UP / DOWN:  " } } });
-            appendBindingPrompt(rows.back().spans, stick(vrcf::Hand::Primary), CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, stick(input::Hand::Primary), CONFIG_FOOTER_PROMPT_STYLE);
             rows.back().spans.push_back({ .text = "  BODY UP / DOWN:  " });
-            appendBindingPrompt(rows.back().spans, stick(vrcf::Hand::Offhand), CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, stick(input::Hand::Offhand), CONFIG_FOOTER_PROMPT_STYLE);
             rows.emplace_back("ADJUST BODY SO FEET ARE ON THE GROUND");
             rows.emplace_back("THEN ADJUST HMD TO BE AT PLAYER EYE LEVEL");
             break;
         case BodyAdjustmentConfigTarget::BodyForwardOffset:
             rows.push_back({ .spans = { { .text = "MOVE BODY FORWARD / BACKWARDS:  " } } });
-            appendBindingPrompt(rows.back().spans, stick(vrcf::Hand::Primary), CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, stick(input::Hand::Primary), CONFIG_FOOTER_PROMPT_STYLE);
             rows.emplace_back("SET THE BODY JUST UNDER YOU");
             rows.emplace_back("TRY HIDE HEAD GEAR TO REMOVE CLIPPING");
             break;
         case BodyAdjustmentConfigTarget::BodyArmsLength:
             rows.push_back({ .spans = { { .text = "ADJUST ARMS LENGTH:  " } } });
-            appendBindingPrompt(rows.back().spans, stick(vrcf::Hand::Primary), CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, stick(input::Hand::Primary), CONFIG_FOOTER_PROMPT_STYLE);
             break;
         case BodyAdjustmentConfigTarget::VRScale:
             rows.push_back({ .spans = { { .text = "ADJUST VR SCALE:  " } } });
-            appendBindingPrompt(rows.back().spans, stick(vrcf::Hand::Primary), CONFIG_FOOTER_PROMPT_STYLE);
+            appendBindingPrompt(rows.back().spans, stick(input::Hand::Primary), CONFIG_FOOTER_PROMPT_STYLE);
             rows.emplace_back("AFFECTS THE GAME VR SCALE");
             rows.emplace_back("MAKING THE WORLD BIGGER / SMALLER");
             break;
@@ -428,11 +428,11 @@ namespace frik
 
     void BodyAdjustmentSubConfigMode::handleHeightAdjustment()
     {
-        const auto primAxisY = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary).y;
+        const auto primAxisY = input::controllers().getThumbstickValue(input::Hand::Primary).y;
         g_config.setPlayerHMDOffsetUp(g_config.getPlayerHMDOffsetUp() + correctAdjustmentValue(primAxisY, 4));
         g_config.setPlayerBodyOffsetUp(g_config.getPlayerBodyOffsetUp() + 0.2f * correctAdjustmentValue(primAxisY, 4));
 
-        const auto offAxisY = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Offhand).y;
+        const auto offAxisY = input::controllers().getThumbstickValue(input::Hand::Offhand).y;
         g_config.setPlayerBodyOffsetUp(g_config.getPlayerBodyOffsetUp() - correctAdjustmentValue(offAxisY, 4));
         g_config.setPlayerLegSlackAdjustOffset(g_config.getPlayerLegSlackAdjustOffset() + 3 * correctAdjustmentValue(offAxisY, 4));
 
@@ -446,26 +446,26 @@ namespace frik
 
     void BodyAdjustmentSubConfigMode::handleForwardAdjustment()
     {
-        const auto axisY = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary).y;
+        const auto axisY = input::controllers().getThumbstickValue(input::Hand::Primary).y;
         g_config.setPlayerBodyOffsetForward(g_config.getPlayerBodyOffsetForward() + correctAdjustmentValue(axisY, 4));
     }
 
     void BodyAdjustmentSubConfigMode::handleArmsLengthAdjustment()
     {
-        const auto axisY = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary).y;
+        const auto axisY = input::controllers().getThumbstickValue(input::Hand::Primary).y;
         g_config.armLength += correctAdjustmentValue(axisY, 5);
     }
 
     void BodyAdjustmentSubConfigMode::handleVRScaleAdjustment()
     {
-        const auto axisY = vrcf::VRControllers.getThumbstickValue(vrcf::Hand::Primary).y;
+        const auto axisY = input::controllers().getThumbstickValue(input::Hand::Primary).y;
         g_config.fVrScale += correctAdjustmentValue(axisY, 5);
         updateVRScaleGameConfig();
     }
 
     void BodyAdjustmentSubConfigMode::saveConfig()
     {
-        f4vr::showNotification("Saved all body adjustment configs");
+        game::showNotification("Saved all body adjustment configs");
         g_config.saveBodyAdjustment();
         clearConfigTarget();
     }
@@ -483,26 +483,26 @@ namespace frik
 
         switch (_configTarget) {
         case BodyAdjustmentConfigTarget::BodyHeight:
-            f4vr::showNotification("Reset height body adjustment config");
+            game::showNotification("Reset height body adjustment config");
             g_config.setPlayerHMDOffsetUp(defaultConfig.getPlayerHMDOffsetUp());
             g_config.setPlayerLegSlackAdjustOffset(defaultConfig.getPlayerLegSlackAdjustOffset());
             g_config.setPlayerBodyOffsetUp(defaultConfig.getPlayerBodyOffsetUp());
             break;
         case BodyAdjustmentConfigTarget::BodyForwardOffset:
-            f4vr::showNotification("Reset forward body adjustment config");
+            game::showNotification("Reset forward body adjustment config");
             g_config.setPlayerBodyOffsetForward(defaultConfig.getPlayerBodyOffsetForward());
             break;
         case BodyAdjustmentConfigTarget::BodyArmsLength:
-            f4vr::showNotification("Reset arms length body adjustment config");
+            game::showNotification("Reset arms length body adjustment config");
             g_config.armLength = defaultConfig.armLength;
             break;
         case BodyAdjustmentConfigTarget::VRScale:
-            f4vr::showNotification("Reset VR Scale body adjustment config");
+            game::showNotification("Reset VR Scale body adjustment config");
             g_config.fVrScale = defaultConfig.fVrScale;
             updateVRScaleGameConfig();
             break;
         case BodyAdjustmentConfigTarget::None:
-            f4vr::showNotification("Please select body adjustment to reset");
+            game::showNotification("Please select body adjustment to reset");
             break;
         }
     }

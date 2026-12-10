@@ -1,6 +1,6 @@
 #pragma once
 
-#include "common/Quaternion.h"
+#include "core/common/Quaternion.h"
 #include "skeleton/RotationSmoothing.h"
 
 namespace frik

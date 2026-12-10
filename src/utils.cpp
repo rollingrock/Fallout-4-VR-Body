@@ -1,8 +1,8 @@
 #include "utils.h"
 
 #include "FRIK.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
 
 using namespace common;
 
@@ -10,7 +10,7 @@ namespace frik
 {
     void turnPlayerRadioOn(const bool isActive)
     {
-        f4vr::callPapyrusGlobalFunction("Game", "TurnPlayerRadioOn", isActive);
+        game::callPapyrusGlobalFunction("Game", "TurnPlayerRadioOn", isActive);
     }
 
     /**
@@ -33,13 +33,13 @@ namespace frik
      */
     bool isArmorHasHeadLamp()
     {
-        const auto biped = f4vr::getPlayer()->biped.get();
+        const auto biped = game::getPlayer()->biped.get();
         if (!biped) {
             return false;
         }
         if (const auto equippedItem = biped->object[0].parent.object) {
             if (const auto torchEnabledArmor = equippedItem->As<RE::TESObjectARMO>()) {
-                return f4vr::hasKeyword(torchEnabledArmor, 0xB34A6);
+                return game::hasKeyword(torchEnabledArmor, 0xB34A6);
             }
         }
         return false;
@@ -60,7 +60,7 @@ namespace frik
      */
     RE::MuzzleFlash* getMuzzleFlashNodes()
     {
-        if (const auto equipWeaponData = f4vr::getEquippedWeaponData()) {
+        if (const auto equipWeaponData = game::getEquippedWeaponData()) {
             const auto vfunc = reinterpret_cast<uint64_t*>(equipWeaponData);
             if ((*vfunc & 0xFFFF) == (RE::VTABLE::EquippedWeaponData[0].address() & 0xFFFF)) {
                 const auto muzzle = equipWeaponData->muzzleFlash;

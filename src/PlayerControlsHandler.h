@@ -2,9 +2,9 @@
 
 #include "config-mode/MainConfigMode.h"
 #include "config-mode/PipboyConfigMode.h"
-#include "f4vr/F4VRThumbstickControls.h"
-#include "perf/Perf.h"
+#include "core/perf/Perf.h"
 #include "pipboy/Pipboy.h"
+#include "vr/game/ThumbstickControls.h"
 #include "weapon-position/WeaponPositionAdjuster.h"
 
 namespace frik
@@ -46,7 +46,7 @@ namespace frik
         if (_weaponHidden) {
             _weaponHidden = false;
             logger::info("reset weapon visibility for Pipboy operation with finger");
-            RE::NiNodeUtils::SetVisible(RE::NiNodeUtils::GetFirstChild(f4vr::getWeaponNode()), true);
+            RE::NiNodeUtils::SetVisible(RE::NiNodeUtils::GetFirstChild(game::getWeaponNode()), true);
         }
 
         if (_disabledInput) {
@@ -63,7 +63,7 @@ namespace frik
         // Fix: Reset thumbstick controls to enabled state on game session load
         // Without this, if controls were disabled when the previous session ended,
         // the thumbstick deadzone remains at 1.0 preventing sprint from working
-        f4vr::F4VRThumbstickControls::setControlsThumbstickEnableState(true);
+        game::ThumbstickControls::setControlsThumbstickEnableState(true);
     }
 
     /**
@@ -97,17 +97,17 @@ namespace frik
             pipboy->isOperatingWithFinger()) {
             if (weaponPosition->inThrowableWeaponRepositionMode()) {
                 enableControls();
-                f4vr::F4VRThumbstickControls::setControlsThumbstickEnableState(false);
+                game::ThumbstickControls::setControlsThumbstickEnableState(false);
                 return;
             }
 
             disableControls();
-            f4vr::F4VRThumbstickControls::setControlsThumbstickEnableState(true);
+            game::ThumbstickControls::setControlsThumbstickEnableState(true);
             return;
         }
 
         enableControls();
-        f4vr::F4VRThumbstickControls::setControlsThumbstickEnableState(true);
+        game::ThumbstickControls::setControlsThumbstickEnableState(true);
     }
 
     /**
@@ -121,12 +121,12 @@ namespace frik
             if (!_weaponHidden) {
                 _weaponHidden = true;
                 logger::debug("Hide weapon for Pipboy operation with finger");
-                RE::NiNodeUtils::SetVisible(RE::NiNodeUtils::GetFirstChild(f4vr::getWeaponNode()), false);
+                RE::NiNodeUtils::SetVisible(RE::NiNodeUtils::GetFirstChild(game::getWeaponNode()), false);
             }
         } else if (_weaponHidden) {
             _weaponHidden = false;
             logger::debug("Show weapon for Pipboy operation with finger");
-            RE::NiNodeUtils::SetVisible(RE::NiNodeUtils::GetFirstChild(f4vr::getWeaponNode()), true);
+            RE::NiNodeUtils::SetVisible(RE::NiNodeUtils::GetFirstChild(game::getWeaponNode()), true);
         }
     }
 

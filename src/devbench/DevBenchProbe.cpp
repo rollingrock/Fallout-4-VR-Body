@@ -14,11 +14,12 @@
 #include "FRIK.h"
 #include "ScopeAuthority.h"
 #include "api/ApiCore.h"
-#include "common/MatrixUtils.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
+#include "core/common/MatrixUtils.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
+#include "vr/game/VRPlayerNodes.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace frik::devbench
 {
@@ -102,7 +103,7 @@ namespace frik::devbench
         // the Weapon node's local and its parent's world, when it has a parent
         bool weaponFrames(RE::NiTransform& outLocal, RE::NiTransform& outParentWorld)
         {
-            const auto weapon = f4vr::getWeaponNode();
+            const auto weapon = game::getWeaponNode();
             if (!weapon || !weapon->parent) {
                 return false;
             }
@@ -198,7 +199,7 @@ namespace frik::devbench
             const auto f = g_probe.traceFrames;
             const float r = wandDistance(false, core::TrackedHandKind::FirstPersonHand);
             const float l = wandDistance(true, core::TrackedHandKind::FirstPersonHand);
-            const auto weapon = f4vr::getWeaponNode();
+            const auto weapon = game::getWeaponNode();
             RE::NiTransform rightWand;
             const float w = weapon && core::getTrackedHandTransform(false, core::TrackedHandKind::Wand, rightWand)
                                 ? common::MatrixUtils::vec3Len(rightWand.translate - weapon->world.translate)
@@ -320,7 +321,7 @@ namespace frik::devbench
                 for (const bool isLeft : { false, true }) {
                     core::getTrackedHandTransform(isLeft, core::TrackedHandKind::FirstPersonHand, g_probe.afterArmSolveHand[isLeft ? 1 : 0]);
                 }
-                if (const auto weapon = f4vr::getWeaponNode(); weapon && g_probe.carryPending) {
+                if (const auto weapon = game::getWeaponNode(); weapon && g_probe.carryPending) {
                     g_probe.carryStaging.weaponAfterArmSolve = weapon->world;
                     handNodeWorld(true, g_probe.carryStaging.leftHandAfterArmSolve);
                     g_probe.carryStaging.leftRevisionAfterCallbacks = g_externalAuthority.getHandClaimRevision(true);
@@ -330,7 +331,7 @@ namespace frik::devbench
 
             if (phase == static_cast<std::uint32_t>(FramePhase::BeforeArmSolve) && g_frik.isWeaponInLeftHand()) {
                 auto& carry = g_probe.carryStaging;
-                if (const auto weapon = f4vr::getWeaponNode()) {
+                if (const auto weapon = game::getWeaponNode()) {
                     carry.weaponBeforeArmSolve = weapon->world;
                 }
                 weaponFrames(carry.localBeforeArmSolve, carry.parentBeforeArmSolve);
@@ -342,7 +343,7 @@ namespace frik::devbench
                 g_probe.carryPending = false;
                 auto& carry = g_probe.carryStaging;
                 carry.frame = g_probe.frame;
-                if (const auto weapon = f4vr::getWeaponNode()) {
+                if (const auto weapon = game::getWeaponNode()) {
                     carry.weaponAfterWorldFinal = weapon->world;
                 }
                 handNodeWorld(true, carry.leftHandWorldFinal);
@@ -380,26 +381,26 @@ namespace frik::devbench
             if (phase == static_cast<std::uint32_t>(FramePhase::FrameEnd)) {
                 loadTrace();
                 // grip held on a hand plus an edge on A (yes), B / menu (no) or trigger (repeat); the same hand acknowledges with a haptic
-                for (const auto hand : { vrcf::Hand::Right, vrcf::Hand::Left }) {
-                    if (!vrcf::VRControllers.isPressHeldDown(hand, vr::k_EButton_Grip)) {
+                for (const auto hand : { input::Hand::Right, input::Hand::Left }) {
+                    if (!input::controllers().isPressHeldDown(hand, vr::k_EButton_Grip)) {
                         continue;
                     }
                     const char* chord = nullptr;
-                    auto pattern = vrcf::HapticPattern::Click;
-                    if (vrcf::VRControllers.isPressed(hand, vr::k_EButton_A)) {
+                    auto pattern = input::HapticPattern::Click;
+                    if (input::controllers().isPressed(hand, vr::k_EButton_A)) {
                         chord = "yes";
-                    } else if (vrcf::VRControllers.isPressed(hand, vr::k_EButton_ApplicationMenu)) {
+                    } else if (input::controllers().isPressed(hand, vr::k_EButton_ApplicationMenu)) {
                         chord = "no";
-                        pattern = vrcf::HapticPattern::DoubleClick;
-                    } else if (vrcf::VRControllers.isPressed(hand, vr::k_EButton_SteamVR_Trigger)) {
+                        pattern = input::HapticPattern::DoubleClick;
+                    } else if (input::controllers().isPressed(hand, vr::k_EButton_SteamVR_Trigger)) {
                         chord = "repeat";
-                        pattern = vrcf::HapticPattern::TripleClick;
+                        pattern = input::HapticPattern::TripleClick;
                     }
                     if (chord) {
                         ++g_probe.chordSeq;
                         g_probe.chordLast = chord;
                         g_probe.chordFrame = g_probe.frame;
-                        vrcf::VRHaptics.trigger(hand, pattern);
+                        input::haptics().trigger(hand, pattern);
                         break;
                     }
                 }
@@ -422,7 +423,7 @@ namespace frik::devbench
         // runs first in AfterArmSolve, to latch what the other callbacks of that phase read
         void __cdecl probeEarlyCallback(const std::uint32_t, void*) noexcept
         {
-            const auto weapon = f4vr::getWeaponNode();
+            const auto weapon = game::getWeaponNode();
             g_probe.carryPending = weapon && g_frik.isWeaponInLeftHand();
             if (!g_probe.carryPending) {
                 return;
@@ -665,7 +666,7 @@ namespace frik::devbench
             RE::NiTransform world;
             out["treeWorld"] = core::getBoneWorldTransform(name.c_str(), &world) ? transformJson(world) : json(nullptr);
             if (const auto* skeleton = g_frik.getSkeleton(); skeleton) {
-                if (auto* node = RE::NiNodeUtils::FindObject(f4vr::getCommonNode(), name.c_str())) {
+                if (auto* node = RE::NiNodeUtils::FindObject(game::getCommonNode(), name.c_str())) {
                     out["node"] = { { "parent", node->parent ? node->parent->name.c_str() : "" },
                         { "local", transformJson(node->local) },
                         { "world", transformJson(node->world) } };
@@ -697,7 +698,7 @@ namespace frik::devbench
                     { "hasDebugSphere", s.hasDebugSphere } });
             }
             json nodes = json::array();
-            collectDebugSpheres(f4vr::getWorldRootNode(), 0, nodes);
+            collectDebugSpheres(game::getWorldRootNode(), 0, nodes);
             return json{ { "ok", true }, { "sphere", sphere }, { "registered", registered }, { "debugSphereNodes", nodes } };
         }
 
@@ -713,12 +714,12 @@ namespace frik::devbench
                     { "scale", node->local.scale },
                     { "worldZ", node->world.translate.z } };
             };
-            const auto player = f4vr::getPlayer();
+            const auto player = game::getPlayer();
             const RE::NiAVObject* body = player && player->loadedData ? player->loadedData->data3D.get() : nullptr;
             out["body"] = flagsOf(body);
-            out["root"] = flagsOf(f4vr::getRootNode());
-            out["firstPerson"] = flagsOf(f4vr::getFirstPersonSkeleton());
-            out["common"] = flagsOf(f4vr::getCommonNode());
+            out["root"] = flagsOf(game::getRootNode());
+            out["firstPerson"] = flagsOf(game::getFirstPersonSkeleton());
+            out["common"] = flagsOf(game::getCommonNode());
             out["hideBodyInScope"] = g_frik.shouldHideBodyInScope();
             out["lookingThrough"] = g_frik.isLookingThroughScope();
             out["inScopeMenu"] = g_frik.isInScopeMenu();
@@ -752,7 +753,7 @@ namespace frik::devbench
         if (op == "weaponUpdate") {
             // run the engine's transform-and-bounds update over the weapon subtree; if a rifle that loaded invisible appears on this
             // call, its geometry bounds were never computed after the 3D attach (ROCK-021)
-            const auto weapon = f4vr::getWeaponNode();
+            const auto weapon = game::getWeaponNode();
             if (!weapon) {
                 return json{ { "ok", false }, { "error", "no weapon node" } };
             }
@@ -775,7 +776,7 @@ namespace frik::devbench
             }
             using Override = WeaponPositionAdjuster::ScopeRigOverride;
             adjuster->setScopeRigOverride(under == "weapon" ? Override::Weapon : under == "wand" ? Override::Wand : under == "offwand" ? Override::OffhandWand : Override::None);
-            const auto pn = f4vr::getVRPlayerNodes();
+            const auto pn = game::getVRPlayerNodes();
             return json{ { "ok", true },
                 { "under", under },
                 { "scopeParentParent", pn && pn->scopeParentNode && pn->scopeParentNode->parent ? pn->scopeParentNode->parent->name.c_str() : "" },
@@ -816,8 +817,8 @@ namespace frik::devbench
         }
 
         if (op == "nodes") {
-            const auto weapon = f4vr::getWeaponNode();
-            const auto root = f4vr::getRootNode();
+            const auto weapon = game::getWeaponNode();
+            const auto root = game::getRootNode();
             RE::NiTransform spine;
             const bool spineOk = core::getBoneWorldTransform("SPINE2", &spine);
             // a node's world plus its parent chain, so a probe can tell which hand the engine's scope rig hangs on
@@ -846,8 +847,8 @@ namespace frik::devbench
                             { "centerToWorld", common::MatrixUtils::vec3Len(node->worldBound.center - node->world.translate) } } },
                     { "culled", node->GetAppCulled() } };
             };
-            const auto pn = f4vr::getVRPlayerNodes();
-            const auto fp = f4vr::getFirstPersonSkeleton();
+            const auto pn = game::getVRPlayerNodes();
+            const auto fp = game::getFirstPersonSkeleton();
             return json{ { "ok", true },
                 { "weapon", nodeJson(weapon) },
                 { "scopeParent", nodeJson(pn ? pn->scopeParentNode : nullptr) },
@@ -924,7 +925,7 @@ namespace frik::devbench
                 { "weaponWorld", weapon ? transformJson(weapon->world) : json(nullptr) },
                 { "rootScale", root ? root->local.scale : 0.0f },
                 { "spine2", spineOk ? transformJson(spine) : json(nullptr) },
-                { "camera", { f4vr::getCameraPosition().x, f4vr::getCameraPosition().y, f4vr::getCameraPosition().z } } };
+                { "camera", { game::getCameraPosition().x, game::getCameraPosition().y, game::getCameraPosition().z } } };
         }
 
         if (op == "carry") {

@@ -8,7 +8,7 @@
 #include <string_view>
 
 #include "ApiCore.h"
-#include "common/MatrixUtils.h"
+#include "core/common/MatrixUtils.h"
 
 namespace
 {
@@ -202,19 +202,19 @@ namespace frik::api
         // Five separate causes used to collapse into one bare false, leaving a client with no way
         // to tell "you called me from inside your own callback" from "the registry is full".
         if (g_invokingRecoilController) {
-            logger::sample("registerWeaponHandRecoilController REJECTED tag:'{}' - called from inside a controller callback", normalizedTag.value_or("?"));
+            logger::sampleInfo("registerWeaponHandRecoilController REJECTED tag:'{}' - called from inside a controller callback", normalizedTag.value_or("?"));
             return false;
         }
         if (!normalizedTag) {
-            logger::sample("registerWeaponHandRecoilController REJECTED - tag is null or blank");
+            logger::sampleInfo("registerWeaponHandRecoilController REJECTED - tag is null or blank");
             return false;
         }
         if (!controller) {
-            logger::sample("registerWeaponHandRecoilController REJECTED tag:'{}' - controller is null", *normalizedTag);
+            logger::sampleInfo("registerWeaponHandRecoilController REJECTED tag:'{}' - controller is null", *normalizedTag);
             return false;
         }
         if (priority < 0) {
-            logger::sample("registerWeaponHandRecoilController REJECTED tag:'{}' - priority {} is negative", *normalizedTag, priority);
+            logger::sampleInfo("registerWeaponHandRecoilController REJECTED tag:'{}' - priority {} is negative", *normalizedTag, priority);
             return false;
         }
 
@@ -224,7 +224,7 @@ namespace frik::api
             entry = findFreeEntry();
         }
         if (!entry) {
-            logger::sample("registerWeaponHandRecoilController REJECTED tag:'{}' - registry is full at {} controllers", *normalizedTag, MAX_RECOIL_CONTROLLERS);
+            logger::sampleInfo("registerWeaponHandRecoilController REJECTED tag:'{}' - registry is full at {} controllers", *normalizedTag, MAX_RECOIL_CONTROLLERS);
             return false;
         }
 
@@ -252,11 +252,11 @@ namespace frik::api
     {
         const auto normalizedTag = core::normalizeTag(tag);
         if (g_invokingRecoilController) {
-            logger::sample("unregisterWeaponHandRecoilController REJECTED tag:'{}' - called from inside a controller callback", normalizedTag.value_or("?"));
+            logger::sampleInfo("unregisterWeaponHandRecoilController REJECTED tag:'{}' - called from inside a controller callback", normalizedTag.value_or("?"));
             return false;
         }
         if (!normalizedTag) {
-            logger::sample("unregisterWeaponHandRecoilController REJECTED - tag is null or blank");
+            logger::sampleInfo("unregisterWeaponHandRecoilController REJECTED - tag is null or blank");
             return false;
         }
 
@@ -313,7 +313,7 @@ namespace frik::api
                 continue;
             }
             if (!isValidResponse(response)) {
-                logger::sample("Rejected invalid weapon-hand recoil response from controller '{}'", ordered[index]->tag);
+                logger::sampleInfo("Rejected invalid weapon-hand recoil response from controller '{}'", ordered[index]->tag);
                 continue;
             }
 

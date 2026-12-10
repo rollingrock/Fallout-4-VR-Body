@@ -4,16 +4,17 @@
 #include "ExternalAuthority.h"
 #include "FRIK.h"
 #include "ScopeAuthority.h"
-#include "common/Quaternion.h"
-#include "f4vr/DebugDump.h"
-#include "f4vr/F4VRSkelly.h"
-#include "f4vr/F4VRUtils.h"
-#include "perf/Perf.h"
+#include "core/common/Quaternion.h"
+#include "core/game/DebugDump.h"
+#include "core/game/GameUtils.h"
+#include "core/perf/Perf.h"
 #include "skeleton/HandPose.h"
 #include "skeleton/Skeleton.h"
 #include "utils.h"
-#include "vrcf/VRControllersHaptic.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/game/Skelly.h"
+#include "vr/game/VRPlayerNodes.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
 
 using namespace common;
 
@@ -43,7 +44,7 @@ namespace frik
     {
         // FRIK's last scope camera offset would otherwise persist into the takeover; the rotation keeps following the weapon
         if (!g_scopeAuthority.hasCapability(ScopeCapability::OwnsScopeCamera)) {
-            if (const auto scopeCamera = f4vr::getVRPlayerNodes()->primaryWeaponScopeCamera) {
+            if (const auto scopeCamera = game::getVRPlayerNodes()->primaryWeaponScopeCamera) {
                 scopeCamera->local.translate = RE::NiPoint3();
             }
         }
@@ -139,7 +140,7 @@ namespace frik
      */
     void WeaponPositionAdjuster::handlePrimaryWeapon()
     {
-        const auto weapon = f4vr::getWeaponNode();
+        const auto weapon = game::getWeaponNode();
         if (!RE::NiNodeUtils::IsVisible(weapon)) {
             if (_configMode) {
                 _configMode->onFrameUpdate(nullptr);
@@ -272,7 +273,7 @@ namespace frik
         auto backOfHandOffsetLookup = g_config.getWeaponOffsets(weaponName, WeaponOffsetsMode::BackOfHandUI, inPA);
         if (!backOfHandOffsetLookup.has_value()) {
             // Use empty hand offset as a global default that the player can adjust so they won't have to adjust it for every weapon.
-            backOfHandOffsetLookup = g_config.getWeaponOffsets(f4vr::EquippedWeaponHandler::EMPTY_HAND, WeaponOffsetsMode::BackOfHandUI, inPA);
+            backOfHandOffsetLookup = g_config.getWeaponOffsets(game::EquippedWeaponHandler::EMPTY_HAND, WeaponOffsetsMode::BackOfHandUI, inPA);
         }
         if (backOfHandOffsetLookup.has_value()) {
             _backOfHandUIOffsetTransform = backOfHandOffsetLookup.value();
@@ -308,7 +309,7 @@ namespace frik
             return;
         }
 
-        const auto scopeCamera = f4vr::getVRPlayerNodes()->primaryWeaponScopeCamera;
+        const auto scopeCamera = game::getVRPlayerNodes()->primaryWeaponScopeCamera;
 
         // Apply the position offset is weird because of different coordinate system
         const auto weaponPosDiff = weapon->local.translate - _weaponOriginalTransform.translate;
@@ -332,7 +333,7 @@ namespace frik
             return;
         }
 
-        const auto scopeCamera = f4vr::getVRPlayerNodes()->primaryWeaponScopeCamera;
+        const auto scopeCamera = game::getVRPlayerNodes()->primaryWeaponScopeCamera;
 
         // need to update default transform for later world rotation use
         const auto& baseMatrix = _scopeRigCarried ? _scopeCameraCarryBaseMatrix : _scopeCameraBaseMatrix;
@@ -367,8 +368,8 @@ namespace frik
      */
     void WeaponPositionAdjuster::carryScopeRigWithWeapon()
     {
-        const auto pn = f4vr::getVRPlayerNodes();
-        const auto weapon = f4vr::getWeaponNode();
+        const auto pn = game::getVRPlayerNodes();
+        const auto weapon = game::getWeaponNode();
         const auto scopeParent = pn->scopeParentNode;
         const auto scopeCamera = pn->primaryWeaponScopeCamera;
         if (!weapon || !scopeParent || !scopeCamera || !pn->primaryUIAttachNode || !pn->primaryWeaponOffsetNode) {
@@ -428,7 +429,7 @@ namespace frik
      */
     void WeaponPositionAdjuster::restoreScopeRig()
     {
-        const auto pn = f4vr::getVRPlayerNodes();
+        const auto pn = game::getVRPlayerNodes();
         if (!pn) {
             return;
         }
@@ -495,14 +496,14 @@ namespace frik
                 break;
             case TwoHandedGripMode::Mode2:
             case TwoHandedGripMode::Mode4:
-                if (vrcf::VRControllers.check(g_config.offhandGripBinding)) {
+                if (input::controllers().check(g_config.offhandGripBinding)) {
                     // Auto grip stays released until the hand leaves the cone in mode 2.
                     _grip.releaseByButton(mode == TwoHandedGripMode::Mode2);
                     HandPose::setOffhandGripHandPose(false);
                 }
                 break;
             case TwoHandedGripMode::Mode3:
-                if (!vrcf::VRControllers.check(g_config.offhandGripHoldBinding)) {
+                if (!input::controllers().check(g_config.offhandGripHoldBinding)) {
                     setOffhandGripping(false);
                 }
                 break;
@@ -530,7 +531,7 @@ namespace frik
             break;
         case TwoHandedGripMode::Mode3:
         case TwoHandedGripMode::Mode4:
-            if (!g_frik.isPipboyOn() && vrcf::VRControllers.check(g_config.offhandGripBinding)) {
+            if (!g_frik.isPipboyOn() && input::controllers().check(g_config.offhandGripBinding)) {
                 setOffhandGripping(true);
             }
             break;
@@ -661,8 +662,8 @@ namespace frik
         static int fc = 0;
         const auto offHandBone = RE::VRSettings::IsLeftHandedMode() ? "RArm_Finger31" : "LArm_Finger31";
 
-        const auto currentPos = f4vr::getCameraPosition();
-        const float handFrameMovement = MatrixUtils::vec3Len(f4vr::Skelly::getBoneWorldTransform(offHandBone).translate - offhandFingerBonePos);
+        const auto currentPos = game::getCameraPosition();
+        const float handFrameMovement = MatrixUtils::vec3Len(game::Skelly::getBoneWorldTransform(offHandBone).translate - offhandFingerBonePos);
         const float bodyFrameMovement = MatrixUtils::vec3Len(currentPos - bodyPos);
         avgHandV[fc] = abs(handFrameMovement - bodyFrameMovement);
         fc = (fc + 1) % 3;
@@ -674,7 +675,7 @@ namespace frik
         const float handV = sum / 3;
 
         bodyPos = currentPos;
-        offhandFingerBonePos = f4vr::Skelly::getBoneWorldTransform(offHandBone).translate;
+        offhandFingerBonePos = game::Skelly::getBoneWorldTransform(offHandBone).translate;
 
         return handV > g_config.gripLetGoThreshold;
     }
@@ -694,7 +695,7 @@ namespace frik
     RE::NiPoint3 WeaponPositionAdjuster::getOffhandPosition()
     {
         const auto offHandBone = RE::VRSettings::IsLeftHandedMode() ? "RArm_Finger31" : "LArm_Finger31";
-        return f4vr::Skelly::getBoneWorldTransform(offHandBone).translate;
+        return game::Skelly::getBoneWorldTransform(offHandBone).translate;
     }
 
     /**
@@ -703,7 +704,7 @@ namespace frik
      */
     void WeaponPositionAdjuster::handleBetterScopes(RE::NiNode* weapon)
     {
-        if (!vrcf::VRControllers.isPressed(vrcf::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
+        if (!input::controllers().isPressed(input::Hand::Offhand, vr::EVRButtonId::k_EButton_A)) {
             // fast return not to make additional calculations, checking button is cheap
             return;
         }
@@ -721,7 +722,7 @@ namespace frik
             // Zoom toggling
             logger::info("Zoom Toggle pressed; sending message to switch zoom state");
             g_frik.dispatchMessageToExternalMod(BETTER_SCOPES_VR_MOD_NAME, 16, nullptr, 0);
-            vrcf::VRHaptics.trigger(vrcf::Hand::Offhand, vrcf::HapticPattern::DoubleClick);
+            input::haptics().trigger(input::Hand::Offhand, input::HapticPattern::DoubleClick);
         }
     }
 
@@ -751,7 +752,7 @@ namespace frik
      */
     RE::NiNode* WeaponPositionAdjuster::getBackOfHandUINode()
     {
-        return f4vr::getPrimaryWandNode();
+        return game::getPrimaryWandNode();
     }
 
     void WeaponPositionAdjuster::debugPrintWeaponPositionData(RE::NiNode* weapon)
@@ -761,11 +762,11 @@ namespace frik
         }
 
         logger::info("Weapon: {}, InPA: {}", _equippedWeapon.weaponNameExtended().c_str(), _equippedWeapon.inPowerArmor());
-        f4vr::DebugDump::printTransform("Weapon Original: ", _weaponOriginalTransform);
-        f4vr::DebugDump::printTransform("Weapon Offset  : ", _weaponOffsetTransform);
-        f4vr::DebugDump::printTransform("Back of Hand UI: ", _backOfHandUIOffsetTransform);
-        f4vr::DebugDump::printTransform("Scope Offset   : ", f4vr::getVRPlayerNodes()->primaryWeaponScopeCamera->local);
-        f4vr::DebugDump::printNodes(weapon);
-        f4vr::DebugDump::printNodesTransform(weapon);
+        game::DebugDump::printTransform("Weapon Original: ", _weaponOriginalTransform);
+        game::DebugDump::printTransform("Weapon Offset  : ", _weaponOffsetTransform);
+        game::DebugDump::printTransform("Back of Hand UI: ", _backOfHandUIOffsetTransform);
+        game::DebugDump::printTransform("Scope Offset   : ", game::getVRPlayerNodes()->primaryWeaponScopeCamera->local);
+        game::DebugDump::printNodes(weapon);
+        game::DebugDump::printNodesTransform(weapon);
     }
 }
