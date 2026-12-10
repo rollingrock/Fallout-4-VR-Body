@@ -9,6 +9,7 @@
 
 TEST_CASE("Texts: each translation has the English's keys, values and tags")
 {
+    REQUIRE_FALSE(f4cf::test::translationFiles(FRIK_STRINGS_EN).empty());
     for (const auto& problem : f4cf::test::translationProblems(FRIK_STRINGS_EN)) {
         FAIL_CHECK(problem);
     }

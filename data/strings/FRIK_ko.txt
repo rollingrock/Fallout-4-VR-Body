@@ -1,0 +1,485 @@
+; FRIK's Korean texts (한국어), translated by machine from its English: a better wording is welcome, on GitHub
+; (https://github.com/rollingrock/Fallout-4-VR-Body/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The words several config screens share: the line under a config button, and the save, reset, exit and back buttons
+$frikText.common.config	설정
+$frikText.common.save	저장
+$frikText.common.reset	초기화
+$frikText.common.exit	종료
+$frikText.common.back	뒤로
+
+; The footers' words in front of the controller icons: what the sticks do, and what holding a button turns them to.
+; A space or two follows each in the footer, before its icon.
+$frikText.footer.adjust	조정:
+$frikText.footer.rotation	+회전:
+$frikText.footer.scale	+크기:
+$frikText.footer.pitch	+기울기:
+$frikText.footer.modsConfigSave	변경 사항은 MODS CONFIG에서 저장하세요
+
+; The box beside a footer telling how to toggle selfie mode, on two lines, the button's icon to their right
+$frikText.selfie.top	셀카
+$frikText.selfie.bottom	전환
+
+; The main config: its title, its buttons' lines over and under their icons, and its footer, the binding's icon after
+; its second line
+$frikText.main.title	FRIK: 설정
+$frikText.main.body	몸
+$frikText.main.dampenHands.top	손
+$frikText.main.dampenHands.bottom	안정화
+$frikText.main.gripMode.top	양손
+$frikText.main.gripMode.bottom	잡기 모드 {}
+$frikText.main.pipboy	PIPBOY
+$frikText.main.weapon	무기
+$frikText.main.open	열기
+$frikText.main.configFile	설정 파일
+$frikText.main.helpWiki	도움말 위키
+$frikText.main.tip.top	팁: 이 설정 열기
+$frikText.main.tip.with	버튼:
+
+; The main config's HUD messages: what a two-handed grip mode does, picked on its button, and what opened on the PC
+$frikText.notify.gripMode1	모드 1: 범위 안에 들면 보조 손이 총열에 자동으로 붙습니다. 놓으려면 손을 빠르게 움직이세요
+$frikText.notify.gripMode2	모드 2: 범위 안에 들면 보조 손이 총열에 자동으로 붙습니다. 놓으려면 그립 버튼을 누르세요
+$frikText.notify.gripMode3	모드 3: 그립 버튼을 누르고 있으면 총열을 잡고, 버튼을 떼면 놓습니다
+$frikText.notify.gripMode4	모드 4: 그립 버튼을 누르면 총열을 잡고, 다시 누르면 놓습니다
+$frikText.notify.configFileOpened	PC의 메모장에서 설정 파일을 열었습니다.\n모니터로 전환해 고급 설정을 편집하세요.\n저장한 변경 사항은 바로 적용됩니다.
+$frikText.notify.helpWikiOpened	FRIK 도움말 위키를 브라우저에서 열었습니다.\n모니터로 전환해 읽으세요.
+
+; The body adjustment: its title and its buttons' lines over and under their icons
+$frikText.body.title	FRIK: 몸 조정
+$frikText.body.playSeated.top	앉아서
+$frikText.body.playSeated.bottom	플레이
+$frikText.body.hideHead.top	머리 장비
+$frikText.body.hideHead.bottom	숨기기
+$frikText.body.height.top	HMD / 몸
+$frikText.body.height.bottom	위 / 아래
+$frikText.body.forward.top	몸
+$frikText.body.forward.bottom	앞 / 뒤
+$frikText.body.armsLength.top	팔
+$frikText.body.armsLength.bottom	길이
+$frikText.body.vrScale.top	VR
+$frikText.body.vrScale.bottom	배율
+
+; The values the height adjustment changes, each followed by its number
+$frikText.body.value.hmdHeight	HMD 높이
+$frikText.body.value.bodyOffset	몸 오프셋
+$frikText.body.value.legSlack	다리 여유
+
+; The body adjustment's footer, by the adjustment selected: with none, three lines; with one, what the stick moves
+; (its icon after it), and how to set it
+$frikText.body.footer.none1	몸 조정은 앉은 / 선 자세와
+$frikText.body.footer.none2	파워 아머 착용 / 미착용에 따라
+$frikText.body.footer.none3	각각 따로 저장됩니다
+$frikText.body.footer.hmdUpDown	HMD 위 / 아래:
+$frikText.body.footer.bodyUpDown	몸 위 / 아래:
+$frikText.body.footer.height1	발이 땅에 닿도록 몸을 조정한 뒤
+$frikText.body.footer.height2	HMD를 플레이어의 눈높이에 맞추세요
+$frikText.body.footer.forward	몸 앞 / 뒤로 이동:
+$frikText.body.footer.forward1	몸이 바로 아래에 오게 하세요
+$frikText.body.footer.forward2	겹쳐 보이면 머리 장비 숨기기를 써 보세요
+$frikText.body.footer.armsLength	팔 길이 조정:
+$frikText.body.footer.vrScale	VR 배율 조정:
+$frikText.body.footer.vrScale1	게임의 VR 배율을 바꿔
+$frikText.body.footer.vrScale2	월드를 크게 / 작게 만듭니다
+
+; The body adjustment's HUD messages
+$frikText.notify.body.saved	모든 몸 조정 설정을 저장했습니다
+$frikText.notify.body.reset.height	몸 높이 조정을 초기화했습니다
+$frikText.notify.body.reset.forward	몸 앞뒤 조정을 초기화했습니다
+$frikText.notify.body.reset.armsLength	팔 길이 조정을 초기화했습니다
+$frikText.notify.body.reset.vrScale	VR 배율 조정을 초기화했습니다
+$frikText.notify.body.reset.none	초기화할 몸 조정을 선택하세요
+$frikText.notify.body.headGearHidden	이제 플레이어의 머리 장비가 숨겨집니다
+$frikText.notify.body.headGearInSelfie	참고: 셀카 모드에서는 머리 장비가 숨겨지지 않습니다!
+
+; The Pip-Boy config: its title, its buttons' lines over and under their icons, and the dampen button's modes
+$frikText.pipboy.title	FRIK: PIPBOY 설정
+$frikText.pipboy.adjustScreen.top	화면
+$frikText.pipboy.adjustScreen.bottom	조정
+$frikText.pipboy.scaleModel.top	모델
+$frikText.pipboy.scaleModel.bottom	크기
+$frikText.pipboy.swapModel.top	모델
+$frikText.pipboy.swapModel.bottom	교체
+$frikText.pipboy.openLookAt.top	바라보면
+$frikText.pipboy.openLookAt.bottom	열기
+$frikText.pipboy.closeLookAway.top	눈 돌리면
+$frikText.pipboy.closeLookAway.bottom	닫기
+$frikText.pipboy.dampen.top	화면 안정화
+$frikText.pipboy.dampen.off	끔
+$frikText.pipboy.dampen.smooth	부드럽게
+$frikText.pipboy.dampen.hold	고정
+$frikText.pipboy.notOnWrist	모든 기능을 쓰려면 손목 PIPBOY를 켜세요
+
+; The Pip-Boy config's footer before an adjustment is selected, on two lines
+$frikText.pipboy.footer.none1	시작하려면 화면 조정이나
+$frikText.pipboy.footer.none2	모델 크기를 선택하세요
+
+; The Pip-Boy config's HUD messages; {} is the delay in seconds, as 1.5
+$frikText.notify.pipboy.savedScreen	Pip-Boy 화면 위치를 저장했습니다
+$frikText.notify.pipboy.savedScale	Pip-Boy 모델 크기를 저장했습니다
+$frikText.notify.pipboy.resetScreen	Pip-Boy 화면 위치를 기본값으로 초기화했습니다
+$frikText.notify.pipboy.resetScale	Pip-Boy 모델 크기를 기본값으로 초기화했습니다
+$frikText.notify.pipboy.openLookAt	Pip-Boy를 {}초 동안 바라보면 자동으로 열립니다
+$frikText.notify.pipboy.closeLookAway	Pip-Boy에서 {}초 동안 눈을 돌리면 자동으로 닫힙니다
+$frikText.notify.pipboy.dampenSmooth	움직임을 부드럽게 해 Pip-Boy 화면을 안정화합니다
+$frikText.notify.pipboy.dampenHold	Pip-Boy 화면을 열린 자리에 고정해 안정화합니다.\nPip-Boy를 찬 손의 그립을 누르고 있으면 화면이 팔을 따라 움직입니다.
+
+; The weapon adjustment: its title, its buttons' lines over and under their icons, and the boxes in place of the buttons
+; while there is nothing to adjust, on two and three lines
+$frikText.weapon.title	FRIK: 무기 조정
+$frikText.weapon.weapon.top	무기
+$frikText.weapon.weapon.bottom	위치
+$frikText.weapon.primaryHand.top	주 손
+$frikText.weapon.primaryHand.bottom	그립
+$frikText.weapon.offhand.top	보조 손
+$frikText.weapon.offhand.bottom	그립
+$frikText.weapon.throwable.top	투척 무기
+$frikText.weapon.throwable.bottom	위치
+$frikText.weapon.backOfHand.top	손등
+$frikText.weapon.backOfHand.bottom	UI
+$frikText.weapon.betterScopes.top	BETTER
+$frikText.weapon.betterScopes.bottom	SCOPES VR
+$frikText.weapon.emptyHands.top	무기를 장착해
+$frikText.weapon.emptyHands.bottom	조정하세요
+$frikText.weapon.throwableNotHeld.top	투척 무기를
+$frikText.weapon.throwableNotHeld.middle	준비해 들고
+$frikText.weapon.throwableNotHeld.bottom	조정하세요
+$frikText.weapon.footer.cancelThrow	팁: 투척을 취소하려면 "일시 정지" 메뉴를 여세요
+
+; The weapon adjustment's HUD messages, by what is adjusted
+$frikText.notify.weapon.reset.weapon	무기 위치를 기본값으로 초기화했습니다
+$frikText.notify.weapon.saved.weapon	무기 위치를 저장했습니다
+$frikText.notify.weapon.failed.weapon	무기 위치를 저장하지 못했습니다 - FRIK.log를 확인하세요
+$frikText.notify.weapon.reset.primaryHand	주 손 위치를 기본값으로 초기화했습니다
+$frikText.notify.weapon.saved.primaryHand	주 손 위치를 저장했습니다
+$frikText.notify.weapon.failed.primaryHand	주 손 위치를 저장하지 못했습니다 - FRIK.log를 확인하세요
+$frikText.notify.weapon.reset.offhand	보조 손 위치를 기본값으로 초기화했습니다
+$frikText.notify.weapon.saved.offhand	보조 손 위치를 저장했습니다
+$frikText.notify.weapon.failed.offhand	보조 손 위치를 저장하지 못했습니다 - FRIK.log를 확인하세요
+$frikText.notify.weapon.reset.throwable	투척 무기 위치를 기본값으로 초기화했습니다
+$frikText.notify.weapon.saved.throwable	투척 무기 위치를 저장했습니다
+$frikText.notify.weapon.failed.throwable	투척 무기 위치를 저장하지 못했습니다 - FRIK.log를 확인하세요
+$frikText.notify.weapon.reset.backOfHand	손등 UI 위치를 기본값으로 초기화했습니다
+$frikText.notify.weapon.saving.backOfHand	손등 UI 위치를 저장하는 중
+$frikText.notify.weapon.reset.betterScopes	BetterScopesVR 조준경 오프셋을 기본값으로 초기화했습니다
+$frikText.notify.weapon.saving.betterScopes	BetterScopesVR 조준경 오프셋을 저장하는 중
+
+; The Mods Config FO4 VR page (data/mod/ModsConfigFO4/Config/FRIK/spec.json). A setting is config.<its key>, its help
+; <key>.help, and an option <key>.<option>. A short text more settings share is one config.label.* key. A section's
+; help is config.section.<page>.<section>.help, as more pages have a section of the same name.
+
+; The front page: what FRIK is, the help texts, and the developer's settings
+$frikText.config.help	VR 속 당신의 온몸: 몸의 크기와 자세, Pip-Boy, 손전등, 양손 무기, 부드러운 이동.
+$frikText.config.version	<font color='#AAAAAA' size=13>버전: {clientState:modVersion}</font>
+$frikText.config.section.about	정보
+$frikText.config.about	FRIK은 Fallout 4 VR에 온몸을 가져옵니다. 전신 역운동학(IK)이 헤드셋과 컨트롤러의 위치에 따라 팔과 다리를 움직이므로, 파워 아머 안에서도 자신의 몸을 볼 수 있습니다.
+$frikText.config.section.help	도움말
+$frikText.config.frikWiki	FRIK 위키
+$frikText.config.frikWiki.help	FRIK 위키를 브라우저에서 엽니다. 헤드셋을 벗고 모니터에서 읽으세요.
+$frikText.config.button.open	열기
+$frikText.config.guide.yourBody	<font color='#10FA78'>내 몸:</font> 몸 페이지에서 "게임에서 몸 조정"을 선택해 가상의 몸을 헤드셋에 맞추세요. 조정하는 동안 주 손의 A(왼손잡이는 X)를 누르면 셀카 모드로 자신을 볼 수 있습니다.
+$frikText.config.guide.wristPipBoy	<font color='#10FA78'>손목 Pip-Boy:</font> 게임의 Pip-Boy 위치를 손목으로 설정하세요. 손목을 바라보면 열리고, 바라보는 동안 보조 손 트리거를 짧게 눌러도 열립니다. 눈을 돌리거나 보조 손 그립을 짧게 누르면 닫힙니다.
+$frikText.config.guide.weaponAlignment	<font color='#10FA78'>무기 정렬:</font> 무기를 꺼낸 뒤 무기 페이지에서 "게임에서 무기 조정"을 선택해, 손에 쥔 무기의 위치와 보조 손으로 잡는 곳을 세밀하게 맞추세요. 설정은 무기마다 따로 저장됩니다.
+$frikText.config.guide.twoHandedWeapons	<font color='#10FA78'>양손 무기:</font> 보조 손을 무기의 총열로 가져가 그립 버튼을 누르고 있으면 두 손으로 조준합니다. 버튼을 떼면 놓습니다.
+$frikText.config.guide.flashlight	<font color='#10FA78'>손전등:</font> 조명이 켜진 상태에서 진동이 느껴질 때까지 손을 머리로 가져간 뒤, 그 손의 그립 버튼을 짧게 눌러 조명을 가져옵니다. 다시 머리로 가져가 그립을 짧게 누르면 돌려놓습니다.
+$frikText.config.guide.cameraSmoothing	<font color='#10FA78'>카메라 보정:</font> 계단이나 고르지 않은 땅을 걸을 때 카메라 흔들림을 줄입니다. 부드러운 이동 페이지에서 조정하거나 끌 수 있습니다.
+$frikText.config.section.developer	개발자
+$frikText.config.logLevel	로그 수준
+$frikText.config.logLevel.help	FRIK이 FRIK.log에 쓰는 양.
+$frikText.config.logLevel.info	정보
+$frikText.config.logLevel.info.help	기본 로그.
+$frikText.config.logLevel.debug	디버그
+$frikText.config.logLevel.debug.help	문제를 찾기 위한 더 많은 로그.
+$frikText.config.logLevel.trace	추적
+$frikText.config.logLevel.trace.help	매 프레임 아주 많은 로그. 게임이 느려집니다.
+$frikText.config.vruiDevLayout	VR UI 개발 레이아웃
+$frikText.config.vruiDevLayout.help	게임이 실행되는 동안 개발 레이아웃 파일로 FRIK 월드 설정 UI의 배치를 조정합니다.
+$frikText.config.openDevLayoutFile	개발 레이아웃 파일
+$frikText.config.openDevLayoutFile.help	개발 레이아웃 파일을 바탕 화면에서 엽니다. 편집하려면 헤드셋을 벗으세요. 저장한 변경은 게임에 바로 나타납니다.
+
+; The menu's quick launch entry, which opens FRIK's own config, and the answers of the page's buttons that open a
+; config in the game when it can't
+$frikText.config.quickLaunch	FRIK 설정
+$frikText.config.quickLaunch.help	FRIK 자체 설정을 월드에서 엽니다: 몸 높이, 팔 길이, 무기와 Pip-Boy의 위치.
+$frikText.config.openConfig.noGame	FRIK 설정은 게임을 불러온 뒤에 열립니다.
+$frikText.config.openConfig.pipboyOff	다른 모드가 FRIK의 Pip-Boy를 껐습니다.
+$frikText.config.openConfig.weaponPositionOff	다른 모드가 FRIK의 무기 위치 조정을 껐습니다.
+
+; The Body page
+$frikText.config.page.body	몸
+$frikText.config.page.body.help	헤드셋 아래의 몸: 자세, 숨기는 부분, 팔, 월드 배율.
+$frikText.config.isPlayingSeated	앉아서 플레이
+$frikText.config.isPlayingSeated.help	선 자세 대신 아래의 앉은 자세 값을 사용합니다. 앉아서 플레이할 때 켜세요.
+$frikText.config.section.posture	자세
+$frikText.config.section.body.posture.help	헤드셋 아래에서 몸이 있는 위치. 선 자세, 앉은 자세, 그리고 각각의 파워 아머 착용 상태가 저마다 값을 따로 가집니다.
+$frikText.config.openBodyAdjustmentConfig	게임에서 몸 조정
+$frikText.config.openBodyAdjustmentConfig.help	게임에서 FRIK의 몸 조정을 열어, 몸을 보면서 지금 자세를 설정합니다.
+$frikText.config.section.standing	선 자세
+$frikText.config.label.headsetUp	헤드셋 위로
+$frikText.config.label.headsetUp.help	헤드셋이 몸보다 얼마나 위에 있는지. 높을수록 몸이 시야 아래로 내려갑니다.
+$frikText.config.label.bodyUp	몸 위로
+$frikText.config.label.bodyUp.help	헤드셋 아래에서 몸을 올리거나 내립니다.
+$frikText.config.label.legSlack	다리 여유
+$frikText.config.label.legSlack.help	무릎이 굽는 정도. 높을수록 더 굽습니다.
+$frikText.config.label.bodyForward	몸 앞으로
+$frikText.config.label.bodyForward.help	몸을 앞이나 뒤로 옮깁니다. 낮을수록 뒤로 가서 가슴 안쪽이 보이지 않습니다.
+$frikText.config.section.standingInPowerArmor	파워 아머에서 선 자세
+$frikText.config.section.seated	앉은 자세
+$frikText.config.section.seatedInPowerArmor	파워 아머에서 앉은 자세
+$frikText.config.section.advanced	고급
+$frikText.config.section.body.postureAdvanced.help	몸의 키, 몸 조정이 목표로 하는 무릎 굽힘, 컴포트 잠입.
+$frikText.config.playerHeight	키
+$frikText.config.playerHeight.help	몸의 키. 골격의 크기를 바꾸므로, 바꾸면 무기가 맞춰진 위치에서 손이 벗어납니다.
+$frikText.config.playerHeight.warning	무기는 기본 키에 맞춰져 있습니다.
+$frikText.config.skeletonLegSlackTarget	다리 여유 목표
+$frikText.config.skeletonLegSlackTarget.help	몸 조정이 다리 여유를 설정할 때 유지하는 무릎 굽힘으로, 다리가 완전히 펴지지 않게 합니다.
+$frikText.config.comfortSneakHackStaticBodyPitchAngle	컴포트 잠입 몸 기울기
+$frikText.config.comfortSneakHackStaticBodyPitchAngle.help	컴포트 잠입이 시점을 낮추는 동안 몸을 이 기울기로 유지해, 몸과 몸에 달린 것이 제자리에 있게 합니다. 0이면 평소 기울기.
+$frikText.config.unit.degrees	°
+$frikText.config.label.head	머리
+$frikText.config.section.body.head.help	시야를 가리지 않도록 머리에서 숨기거나 옮기는 것. 숨겨도 공격받는 위치는 바뀌지 않습니다.
+$frikText.config.hidePlayerHeadEquipment	머리 장비 숨기기
+$frikText.config.hidePlayerHeadEquipment.help	모자나 헬멧처럼 머리에 쓴 것을 Mesh_Hide\slots.ini에 지정된 슬롯에 따라 숨깁니다.
+$frikText.config.selfieIgnoreHideFlags	셀카 모드에서 모두 보기
+$frikText.config.selfieIgnoreHideFlags.help	셀카 모드에서는 이 섹션의 설정이 숨기거나 옮긴 것을 보여 줍니다.
+$frikText.config.section.body.headAdvanced.help	머리와 피부 숨기기, 머리를 뒤로 옮기기.
+$frikText.config.hidePlayerHead	머리 숨기기
+$frikText.config.hidePlayerHead.help	Mesh_Hide\face.ini에 지정된 부위대로 머리를 숨깁니다. 그러면 그림자에도 머리가 없습니다. 머리 뒤로 오프셋은 그림자를 유지합니다.
+$frikText.config.hidePlayerSkin	피부와 옷 숨기기
+$frikText.config.hidePlayerSkin.help	Mesh_Hide\skins.ini에 지정된 피부와 옷을 숨깁니다.
+$frikText.config.headBackPositionOffset	머리 뒤로 오프셋
+$frikText.config.headBackPositionOffset.help	시야를 가리지 않도록 머리를 뒤로 옮깁니다. 숨기기와 달리 머리의 그림자가 남습니다.
+$frikText.config.section.arms	팔
+$frikText.config.section.body.arms.help	팔의 길이, 팔꿈치가 굽는 방식, 어깨가 손을 따라가는 방식.
+$frikText.config.armLength	팔 길이
+$frikText.config.armLength.help	팔의 길이. 실제 팔을 펼 때 게임 속 팔도 펴지도록 설정하세요.
+$frikText.config.section.body.armsAdvanced.help	팔 솔버가 팔꿈치를 굽히고, 어깨를 옮기고, 아래팔을 비트는 방식.
+$frikText.config.armElbowMinFlexionDeg	최소 팔꿈치 굽힘
+$frikText.config.armElbowMinFlexionDeg.help	팔을 끝까지 뻗어도 팔꿈치가 최소한 이만큼 굽어 있어, 팔이 펴졌을 때 돌아가지 않습니다. 6~14를 시도해 보세요.
+$frikText.config.armElbowMaxFlexionDeg	최대 팔꿈치 굽힘
+$frikText.config.armElbowMaxFlexionDeg.help	손이 어깨에 가까워질 때 팔꿈치가 굽는 최대치. 그 이상이면 위팔이 짧아져 팔이 뒤집히지 않습니다.
+$frikText.config.armTwistWindowMinDeg	팔꿈치 비틀림 범위
+$frikText.config.armTwistWindowMinDeg.help	손목의 비틀림이 팔꿈치를 조종하는 범위의 최소 폭으로, 총을 내린 경계 자세나 재장전 중에도 작동하게 합니다.
+$frikText.config.armSmoothBlends	부드러운 전환
+$frikText.config.armSmoothBlends.help	팔꿈치의 규칙이 바뀌는 곳에서 부드럽게 섞어, 튀지 않게 합니다.
+$frikText.config.armShoulderReachFraction	어깨 뻗기
+$frikText.config.armShoulderReachFraction.help	팔을 끝까지 뻗을 때 어깨가 손 쪽으로 움직이는 거리(팔 길이에 대한 비율). 원래 값은 0.08, Skyrim VRIK은 0.225.
+$frikText.config.armShoulderDownwardDamp	어깨 아래쪽 뻗기
+$frikText.config.armShoulderDownwardDamp.help	어깨가 손 쪽으로 아래로 움직이는 거리의 배율. 원래 값은 1, Skyrim VRIK은 0.4.
+$frikText.config.armUpperTwistSplit	위팔 비틀림 분배
+$frikText.config.armUpperTwistSplit.help	실험적: 위팔 회전 중 어깨의 비틀림 뼈로 옮기는 비율. 테스트하는 게 아니라면 0으로 두세요.
+$frikText.config.armUpperTwistSplit.warning	실험적: 다른 모드가 읽는 몸의 정보를 어지럽힐 수 있습니다.
+$frikText.config.armForearmTwistWeight1	팔꿈치 쪽 아래팔 비틀림
+$frikText.config.armForearmTwistWeight1.help	아래팔 회전 중 팔꿈치 쪽 뼈가 맡는 비율. 0.1, 0.35, 0.55처럼 팔꿈치에서부터 점점 늘리면 피부가 더 고르게 비틀립니다.
+$frikText.config.armForearmTwistWeight2	가운데 아래팔 비틀림
+$frikText.config.armForearmTwistWeight2.help	아래팔 회전 중 가운데 뼈가 맡는 비율.
+$frikText.config.armForearmTwistWeight3	손목 쪽 아래팔 비틀림
+$frikText.config.armForearmTwistWeight3.help	아래팔 회전 중 손목 쪽 뼈가 맡는 비율.
+$frikText.config.armFrameRateIndependentSmoothing	프레임 속도와 무관한 보정
+$frikText.config.armFrameRateIndependentSmoothing.help	손 안정화와 팔꿈치 보정이 어떤 프레임 속도에서도 똑같이 느껴집니다. 끄면 리프로젝션으로 프레임 속도가 절반이 될 때 더 늦게 따라옵니다.
+$frikText.config.label.worldScale	월드 배율
+$frikText.config.section.body.worldScale.help	월드가 얼마나 크게 보이는지로, FRIK이 게임 시작 시 설정합니다.
+$frikText.config.setScale	월드 배율 설정
+$frikText.config.setScale.help	게임이 시작될 때 아래의 월드 배율을 설정합니다. 끄면 fVrScale을 Fallout4Custom.ini의 값대로 둡니다.
+$frikText.config.vrScale.help	월드가 얼마나 크게 보이는지(fVrScale). 높을수록 월드가 작아 보입니다.
+$frikText.config.section.other	기타
+$frikText.config.section.body.other.help	셀카 모드와 파워 아머 HUD.
+$frikText.config.selfieOutFrontDistance	셀카 거리
+$frikText.config.selfieOutFrontDistance.help	셀카 모드에서 몸이 앞에 놓이는 거리.
+$frikText.config.showPAHUD	파워 아머 HUD
+$frikText.config.showPAHUD.help	파워 아머의 HUD를 보여 줍니다. 끄면 숨깁니다.
+
+; The Pip-Boy page
+$frikText.config.page.pipBoy	Pip-Boy
+$frikText.config.page.pipBoy.help	손목의 Pip-Boy: 모델과 화면, 여닫는 방식, 조작 방법.
+$frikText.config.section.wristModel	손목 모델
+$frikText.config.section.pipBoy.wristModel.help	손목에 있는 Pip-Boy 모델.
+$frikText.config.pipboyScale	모델 크기
+$frikText.config.pipboyScale.help	손목에 있는 Pip-Boy 모델의 크기.
+$frikText.config.section.pipBoy.wristModelAdvanced.help	모델 숨기기, 홀로 화면과 함께 유지할 모델.
+$frikText.config.hidePipboy	모델 숨기기
+$frikText.config.hidePipboy.help	손목의 Pip-Boy 모델을 숨깁니다.
+$frikText.config.holoPipBoyKeepWristModel	일반 모델 유지
+$frikText.config.holoPipBoyKeepWristModel.help	홀로 화면에서 홀로 이미터 대신 일반 Pip-Boy 모델을 손목에 둡니다. 홀로 화면은 그대로 열립니다.
+$frikText.config.gamePipBoyLocation	게임의 Pip-Boy 위치
+$frikText.config.gamePipBoyLocation.help	Pip-Boy가 열리는 곳. 게임 자체의 VR 설정을 여기서 대신 설정합니다. FRIK의 Pip-Boy는 손목에 있는 것입니다.
+$frikText.config.gamePipBoyLocation.wrist	손목
+$frikText.config.gamePipBoyLocation.wrist.help	손목에서 열리며, FRIK의 화면, 손가락 조작, 아래 설정을 씁니다.
+$frikText.config.gamePipBoyLocation.inFront	정면
+$frikText.config.gamePipBoyLocation.inFront.help	Pip-Boy 전체가 앞에 열립니다.
+$frikText.config.gamePipBoyLocation.projected	투사
+$frikText.config.gamePipBoyLocation.projected.help	Pip-Boy의 화면만 앞에 열립니다.
+$frikText.config.gamePipBoyLocation.note	FRIK의 Pip-Boy 설정은 손목의 Pip-Boy용입니다. 바꾸려면 위치를 손목으로 설정하세요.
+$frikText.config.section.screen	화면
+$frikText.config.section.pipBoy.screen.help	열렸을 때 Pip-Boy 화면의 위치.
+$frikText.config.holoPipBoyEnabled	화면 종류
+$frikText.config.holoPipBoyEnabled.help	일반은 Pip-Boy에 있는 화면입니다. 홀로는 손목 위에 떠 있는 더 큰 화면입니다.
+$frikText.config.holoPipBoyEnabled.regular	일반
+$frikText.config.holoPipBoyEnabled.holo	홀로
+$frikText.config.openPipboyScreenAdjustmentConfig	게임에서 화면 조정
+$frikText.config.openPipboyScreenAdjustmentConfig.help	게임에서 FRIK의 Pip-Boy 설정을 열어 화면을 옮기고 모델 크기를 바꿉니다. 먼저 손목의 Pip-Boy를 여세요.
+$frikText.config.section.openingAndClosing	열기와 닫기
+$frikText.config.section.pipBoy.openingAndClosing.help	Pip-Boy가 열리고 닫히는 때: 바라볼 때, 또는 버튼으로.
+$frikText.config.pipBoyOpenWhenLookAt	바라보면 열기
+$frikText.config.pipBoyOpenWhenLookAt.help	손목의 Pip-Boy를 바라보면 엽니다.
+$frikText.config.pipBoyCloseWhenLookAway	눈 돌리면 닫기
+$frikText.config.pipBoyCloseWhenLookAway.help	Pip-Boy에서 눈을 돌리면 닫습니다.
+$frikText.config.pipBoyOpenWithButtonOnlyWhenLookingAt	바라볼 때만 열기 버튼 사용
+$frikText.config.pipBoyOpenWithButtonOnlyWhenLookingAt.help	Pip-Boy를 바라보는 동안에만 열기 버튼이 작동해, 실수로 열리지 않습니다.
+$frikText.config.allowMovementWhenNotLookingAtPipboy	움직여서 닫기
+$frikText.config.allowMovementWhenNotLookingAtPipboy.help	Pip-Boy를 바라보지 않을 때 움직이면 닫기 지연 없이 바로 닫힙니다.
+$frikText.config.section.pipBoy.openingAndClosingAdvanced.help	Pip-Boy가 열리고 닫히려면 얼마나 똑바로, 얼마나 오래 바라봐야 하는지.
+$frikText.config.pipBoyLookAtThreshold	바라보기 임계값
+$frikText.config.pipBoyLookAtThreshold.help	Pip-Boy가 열리려면 얼마나 똑바로 바라봐야 하는지. 높을수록 더 똑바로 봐야 합니다.
+$frikText.config.pipBoyLookAwayThreshold	눈 돌리기 임계값
+$frikText.config.pipBoyLookAwayThreshold.help	Pip-Boy가 닫히려면 얼마나 멀리 눈을 돌려야 하는지. 낮을수록 더 멀리 돌려야 합니다.
+$frikText.config.pipBoyOnDelay	열기 지연
+$frikText.config.pipBoyOnDelay.help	Pip-Boy가 열리기 전에 바라보는 시간.
+$frikText.config.unit.ms	ms
+$frikText.config.pipBoyOffDelay	닫기 지연
+$frikText.config.pipBoyOffDelay.help	Pip-Boy가 닫히기 전에 눈을 돌리고 있는 시간.
+$frikText.config.pipBoyButtonLookAtThreshold	열기 버튼 바라보기 임계값
+$frikText.config.pipBoyButtonLookAtThreshold.help	열기 버튼이 작동하려면 Pip-Boy를 얼마나 똑바로 바라봐야 하는지. 바라보기 임계값보다 낮게 두세요.
+$frikText.config.section.screenDampening	화면 안정화
+$frikText.config.section.pipBoy.screenDampening.help	팔이 떨려도 Pip-Boy 화면을 안정시킵니다.
+$frikText.config.dampenPipboyScreenMode	모드
+$frikText.config.dampenPipboyScreenMode.help	화면을 안정시키는 방식.
+$frikText.config.dampenPipboyScreenMode.off	끔
+$frikText.config.dampenPipboyScreenMode.off.help	화면이 떨림까지 그대로 손목을 따라 움직입니다.
+$frikText.config.dampenPipboyScreenMode.smooth	부드럽게
+$frikText.config.dampenPipboyScreenMode.smooth.help	화면이 떨림을 줄여 손목을 따라갑니다.
+$frikText.config.dampenPipboyScreenMode.holdInPlace	제자리 고정
+$frikText.config.dampenPipboyScreenMode.holdInPlace.help	화면이 열린 자리에 머뭅니다. 옮기려면 고정 버튼을 누르고 있으세요.
+$frikText.config.dampenPipboyThreshold	스냅 거리
+$frikText.config.dampenPipboyThreshold.help	Pip-Boy가 한 프레임에 이보다 많이 움직이면, 화면이 뒤처지지 않고 바로 따라 이동합니다.
+$frikText.config.dampenPipboyMultiplier	강도
+$frikText.config.dampenPipboyMultiplier.help	화면의 움직임을 얼마나 부드럽게 하는지. 높을수록 안정적이지만 더 늦게 따라옵니다.
+$frikText.config.section.operating	조작
+$frikText.config.section.pipBoy.operating.help	주 손으로 Pip-Boy 사용하기: 컨트롤러 또는 손가락으로.
+$frikText.config.pipboyUIPrimaryController	주 손 컨트롤러
+$frikText.config.pipboyUIPrimaryController.help	주 손의 컨트롤러로 Pip-Boy에서 스크롤하고 선택합니다. 보조 손은 어느 쪽이든 작동합니다.
+$frikText.config.holsterWeaponForOperation	손가락 조작 시 무기 집어넣기
+$frikText.config.holsterWeaponForOperation.help	손가락이 범위 안에 있을 때 Pip-Boy를 바라보면 무기를 집어넣습니다. 끄면 직접 집어넣어야 하지만, 바라볼 필요는 없습니다.
+$frikText.config.holsterWeaponForOperation.warning	전투 중에도 무기가 실수로 집어넣어진다는 보고가 있습니다.
+$frikText.config.pipboyOperationFingerDetectionRange	손가락 감지 범위
+$frikText.config.pipboyOperationFingerDetectionRange.help	손가락으로 가리켜 Pip-Boy를 터치하려면 주 손이 얼마나 가까이 와야 하는지. 0이면 끕니다.
+
+; The Weapons page
+$frikText.config.page.weapons	무기
+$frikText.config.page.weapons.help	손에 무기가 놓이는 위치, 두 손으로 무기 잡기, 손 안정화, 조준경.
+$frikText.config.openWeaponAdjustmentConfig	게임에서 무기 조정
+$frikText.config.openWeaponAdjustmentConfig.help	게임에서 FRIK의 무기 조정을 열어, 들고 있는 무기를 손에 놓을 위치와 보조 손으로 잡는 곳을 정합니다. 무기마다 위치를 따로 가집니다. 먼저 무기를 꺼내세요.
+$frikText.config.section.twoHandedGrip	양손 잡기
+$frikText.config.section.weapons.twoHandedGrip.help	보조 손으로 무기의 총열 잡기.
+$frikText.config.label.enabled	사용
+$frikText.config.enableOffHandGripping.help	보조 손으로 무기를 잡아 두 손으로 조준합니다.
+$frikText.config.twoHandedGripMode	잡기 모드
+$frikText.config.twoHandedGripMode.help	보조 손이 총열을 잡고 놓는 방식.
+$frikText.config.twoHandedGripMode.mode1	1: 자동 / 손 떼기
+$frikText.config.twoHandedGripMode.mode1.help	총열 가까이 가면 손이 자동으로 잡습니다. 놓으려면 손을 빠르게 떼세요.
+$frikText.config.twoHandedGripMode.mode2	2: 자동 / 누르기
+$frikText.config.twoHandedGripMode.mode2.help	총열 가까이 가면 손이 자동으로 잡습니다. 놓으려면 그립 버튼을 누르세요.
+$frikText.config.twoHandedGripMode.mode3	3: 누르고 있기 / 떼기
+$frikText.config.twoHandedGripMode.mode3.help	그립 버튼을 누르고 있으면 총열을 잡습니다. 버튼을 떼면 놓습니다.
+$frikText.config.twoHandedGripMode.mode4	4: 누르기 / 누르기
+$frikText.config.twoHandedGripMode.mode4.help	그립 버튼을 누르면 총열을 잡습니다. 다시 누르면 놓습니다.
+$frikText.config.gripLetGoThreshold	놓기 임계값
+$frikText.config.gripLetGoThreshold.help	놓으려면 손이 총열에서 얼마나 빠르게 멀어져야 하는지. 높을수록 더 빨리 움직여야 합니다.
+$frikText.config.section.dampenHands	손 안정화
+$frikText.config.section.weapons.dampenHands.help	손을 안정시켜 무기가 덜 흔들리게 합니다.
+$frikText.config.dampenHands.help	손의 움직임을 안정시킵니다.
+$frikText.config.dampenHandsInVanillaScope	조준경에서도
+$frikText.config.dampenHandsInVanillaScope.help	게임의 조준경에서도 손을 안정시킵니다. 그러면 정밀 조준이 더 어려워집니다.
+$frikText.config.section.weapons.dampenHandsAdvanced.help	조준경 밖과 안에서 손을 얼마나 강하게 안정시키는지. 0은 없음.
+$frikText.config.dampenHandsRotation	회전
+$frikText.config.dampenHandsRotation.help	손의 회전을 얼마나 강하게 안정시키는지. 높을수록 안정적이지만 더 늦게 따라옵니다.
+$frikText.config.dampenHandsTranslation	이동
+$frikText.config.dampenHandsTranslation.help	손의 이동을 얼마나 강하게 안정시키는지. 높을수록 안정적이지만 더 늦게 따라옵니다.
+$frikText.config.dampenHandsRotationInVanillaScope	조준경에서 회전
+$frikText.config.dampenHandsRotationInVanillaScope.help	게임의 조준경에서 손의 회전을 얼마나 강하게 안정시키는지.
+$frikText.config.dampenHandsTranslationInVanillaScope	조준경에서 이동
+$frikText.config.dampenHandsTranslationInVanillaScope.help	게임의 조준경에서 손의 이동을 얼마나 강하게 안정시키는지.
+$frikText.config.section.scopes	조준경
+$frikText.config.section.weapons.scopes.help	게임 자체 조준경으로 보기.
+$frikText.config.hideBodyInVanillaScope	조준경에서 몸 숨기기
+$frikText.config.hideBodyInVanillaScope.help	게임의 조준경을 들여다볼 때 몸을 숨깁니다. True Scopes처럼 몸을 보이게 두는 조준경 모드가 이 설정보다 우선합니다.
+$frikText.config.scopeAdjustDistance	BetterScopesVR 줌 범위
+$frikText.config.scopeAdjustDistance.help	A나 X로 조준경의 줌을 바꾸려면 보조 손이 조준경에 얼마나 가까이 와야 하는지.
+
+; The Flashlight page
+$frikText.config.page.flashlight	손전등
+$frikText.config.page.flashlight.help	FRIK의 손전등: 사용 여부와 몸에서의 위치.
+$frikText.config.removeFlashlight	FRIK 손전등 제거
+$frikText.config.removeFlashlight.help	게임 자체 손전등이나 다른 손전등 모드를 쓰도록 FRIK의 손전등을 끕니다.
+$frikText.config.flashlightLocation	위치
+$frikText.config.flashlightLocation.help	손전등이 있는 곳. 게임에서 손을 정수리 가까이 두고 그립을 누르면 그 손으로 옮깁니다.
+$frikText.config.flashlightLocation.leftArm	왼팔
+$frikText.config.flashlightLocation.rightArm	오른팔
+
+; The Smooth movement page
+$frikText.config.page.smoothMovement	부드러운 이동
+$frikText.config.page.smoothMovement.help	이동할 때 위아래와 좌우로 생기는 카메라 끊김을 부드럽게 합니다.
+$frikText.config.disableSmoothMovement	부드러운 이동 끄기
+$frikText.config.disableSmoothMovement.help	카메라가 보정 없이 게임의 움직임을 그대로 따릅니다.
+$frikText.config.section.upAndDown	위아래
+$frikText.config.section.smoothMovement.upAndDown.help	계단이나 고르지 않은 땅에서처럼 높이 변화를 보정합니다.
+$frikText.config.label.smoothing	보정
+$frikText.config.smoothAmount.help	높을수록 끊김을 더 숨기지만, 원래 높이로 돌아오는 데 더 오래 걸립니다.
+$frikText.config.label.damping	감쇠
+$frikText.config.damping.help	높을수록 원래 높이로 돌아오는 데 더 오래 걸립니다.
+$frikText.config.label.stopping	멈춤
+$frikText.config.stoppingMultiplier.help	멈췄을 때 원래 높이로 돌아오는 빠르기. 낮을수록 빠릅니다.
+$frikText.config.label.offIndoors	실내에서 끄기
+$frikText.config.disableInteriorSmoothing.help	일부 플레이어에게 떨림이 더 보이는 실내에서는 끕니다.
+$frikText.config.section.sideToSide	좌우
+$frikText.config.section.smoothMovement.sideToSide.help	좌우로 움직일 때의 보정.
+$frikText.config.smoothAmountHorizontal.help	높을수록 끊김을 더 숨기지만, 옆걸음할 때 더 미끄러집니다.
+$frikText.config.dampingHorizontal.help	높을수록 제자리로 돌아오는 데 더 오래 걸립니다. 0이면 좌우 보정을 끕니다.
+$frikText.config.stoppingMultiplierHorizontal.help	멈췄을 때 제자리로 돌아오는 빠르기. 낮을수록 빠릅니다.
+$frikText.config.disableInteriorSmoothingHorizontal.help	실내에서는 끕니다.
+
+; The Fallout London VR page
+$frikText.config.page.falloutLondonVr	Fallout London VR
+$frikText.config.page.falloutLondonVr.help	Fallout London VR에서는 FRIK이 설정을 FRIK_FOLVR.toml에 두고, 여기 페이지들은 그 파일을 편집합니다. Fallout London VR 무시는 FRIK.toml에 남습니다.
+$frikText.config.ignoreFalloutLondonVR	Fallout London VR 무시
+$frikText.config.ignoreFalloutLondonVR.help	Fallout 4로 플레이합니다: FRIK의 Pip-Boy가 작동하고, FRIK이 FRIK_FOLVR.toml 대신 FRIK.toml을 읽습니다. 이 설정은 FRIK.toml에 저장됩니다.
+$frikText.config.frikAttaboyActivationSphere	Attaboy 잡기
+$frikText.config.frikAttaboyActivationSphere.help	벨트의 Attaboy로 손을 뻗어 Pip-Boy를 열고 닫습니다.
+$frikText.config.grabButton	잡기 버튼
+$frikText.config.grabButton.help	손이 영역 안에 있을 때 눌러 Pip-Boy를 열거나 닫습니다. 끄면 어디서든 열기 버튼으로 Attaboy가 열립니다.
+
+; The Input bindings page: the controller buttons
+$frikText.config.page.inputBindings	입력 바인딩
+$frikText.config.page.inputBindings.help	FRIK이 사용하는 컨트롤러 버튼.
+$frikText.config.section.inputBindings.pipBoy.help	손목 Pip-Boy를 열고, 닫고, 설정하기.
+$frikText.config.pipboyOpenButton	열기 버튼
+$frikText.config.pipboyOpenButton.help	Pip-Boy를 엽니다.
+$frikText.config.pipboyCloseButton	닫기 버튼
+$frikText.config.pipboyCloseButton.help	Pip-Boy를 닫습니다.
+$frikText.config.holdPipboyScreenButton	고정 버튼
+$frikText.config.holdPipboyScreenButton.help	화면 안정화가 화면을 제자리에 고정하는 동안, 누르고 있으면 화면을 옮깁니다.
+$frikText.config.section.inputBindings.twoHandedGrip.help	보조 손으로 무기의 총열 잡기.
+$frikText.config.gripButton	그립 버튼
+$frikText.config.gripButton.help	눌러서 총열을 잡고, 잡기 모드 2와 4에서는 눌러서 놓습니다.
+$frikText.config.gripHoldButton	그립 유지 버튼
+$frikText.config.gripHoldButton.help	잡기 모드 3에서 누르고 있으면 계속 잡습니다.
+$frikText.config.section.inputBindings.flashlight.help	손전등을 머리와 손 사이에서 옮기기.
+$frikText.config.switchTorchLeftButton	왼손으로 옮기기
+$frikText.config.switchTorchLeftButton.help	왼손을 머리 가까이 두고 누르면 손전등을 머리와 그 손 사이에서 옮깁니다.
+$frikText.config.switchTorchRightButton	오른손으로 옮기기
+$frikText.config.switchTorchRightButton.help	오른손을 머리 가까이 두고 누르면 손전등을 머리와 그 손 사이에서 옮깁니다.
+$frikText.config.section.inputBindings.other.help	FRIK 설정 열기와 셀카 모드.
+$frikText.config.openConfigButton	설정 버튼
+$frikText.config.openConfigButton.help	게임에서 FRIK 자체 설정을 엽니다. Mods Config FO4 VR이 설치되어 있는 동안에는 이 버튼을 그 메뉴가 씁니다.
+$frikText.config.toggleSelfieButton	셀카 버튼
+$frikText.config.toggleSelfieButton.help	FRIK 자체 설정이 열려 있고 Pip-Boy가 닫혀 있는 동안 셀카 모드를 켜고 끕니다.
+
+; The framework's own texts
+$f4cf.switcher.off	끔
+$f4cf.switcher.on	켬
+$f4cf.keyboard.space	스페이스
+$f4cf.keyboard.clear	지우기
+$f4cf.keyboard.done	완료
+$f4cf.wrist.restore	복원
+$f4cf.wrist.exit	종료

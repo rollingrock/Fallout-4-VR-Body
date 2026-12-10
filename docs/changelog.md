@@ -1,3 +1,7 @@
+## v0.80.4
+
+- Translations: FRIK's in-VR configs, HUD messages and Mods Config FO4 VR page are translatable, and ship in German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Korean and Chinese (Simplified and Traditional), translated by machine. They follow the game's language, or the one picked in Mods Config FO4 VR. To translate FRIK, see [Translating FRIK](translating.md).
+
 ## v0.80.2
 
 - Config: A setting another mod overrides, as ROCK sets the Pip-Boy button, is marked in Mods Config FO4 VR, with the mod and the value in effect. A change of it is saved, and applies once the override ends.

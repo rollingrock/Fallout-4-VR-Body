@@ -1,0 +1,485 @@
+; FRIK's Russian texts (Русский), translated by machine from its English: a better wording is welcome, on GitHub
+; (https://github.com/rollingrock/Fallout-4-VR-Body/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The words several config screens share: the line under a config button, and the save, reset, exit and back buttons
+$frikText.common.config	НАСТРОЙКА
+$frikText.common.save	СОХРАНИТЬ
+$frikText.common.reset	СБРОС
+$frikText.common.exit	ВЫЙТИ
+$frikText.common.back	НАЗАД
+
+; The footers' words in front of the controller icons: what the sticks do, and what holding a button turns them to.
+; A space or two follows each in the footer, before its icon.
+$frikText.footer.adjust	НАСТРОЙКА:
+$frikText.footer.rotation	+ПОВОРОТ:
+$frikText.footer.scale	+МАСШТАБ:
+$frikText.footer.pitch	+НАКЛОН:
+$frikText.footer.modsConfigSave	ИЗМЕНЕНИЯ ИДУТ В MODS CONFIG: СОХРАНИТЕ ТАМ
+
+; The box beside a footer telling how to toggle selfie mode, on two lines, the button's icon to their right
+$frikText.selfie.top	ВКЛ/ВЫКЛ
+$frikText.selfie.bottom	СЕЛФИ
+
+; The main config: its title, its buttons' lines over and under their icons, and its footer, the binding's icon after
+; its second line
+$frikText.main.title	FRIK: НАСТРОЙКИ
+$frikText.main.body	ТЕЛО
+$frikText.main.dampenHands.top	СТАБИЛИЗАЦИЯ
+$frikText.main.dampenHands.bottom	РУК
+$frikText.main.gripMode.top	ХВАТ 2 РУК
+$frikText.main.gripMode.bottom	РЕЖИМ {}
+$frikText.main.pipboy	ПИП-БОЙ
+$frikText.main.weapon	ОРУЖИЕ
+$frikText.main.open	ОТКРЫТЬ
+$frikText.main.configFile	ФАЙЛ НАСТРОЕК
+$frikText.main.helpWiki	ВИКИ-СПРАВКА
+$frikText.main.tip.top	СОВЕТ: ЭТО МЕНЮ ОТКРЫВАЕТСЯ
+$frikText.main.tip.with	КНОПКОЙ
+
+; The main config's HUD messages: what a two-handed grip mode does, picked on its button, and what opened on the PC
+$frikText.notify.gripMode1	Режим 1: вторая рука сама берётся за ствол рядом с ним; чтобы отпустить, быстро отведите руку
+$frikText.notify.gripMode2	Режим 2: вторая рука сама берётся за ствол рядом с ним; чтобы отпустить, нажмите кнопку захвата
+$frikText.notify.gripMode3	Режим 3: удерживайте кнопку захвата, чтобы держать ствол; отпустите её, чтобы отпустить ствол
+$frikText.notify.gripMode4	Режим 4: нажмите кнопку захвата, чтобы взяться за ствол; нажмите её снова, чтобы отпустить
+$frikText.notify.configFileOpened	Файл настроек открыт в Блокноте на вашем ПК.\nПерейдите к монитору, чтобы изменить расширенные настройки.\nСохранённые изменения применяются сразу.
+$frikText.notify.helpWikiOpened	Вики-справка FRIK открыта в вашем браузере.\nПерейдите к монитору, чтобы её прочитать.
+
+; The body adjustment: its title and its buttons' lines over and under their icons
+$frikText.body.title	FRIK: НАСТРОЙКА ТЕЛА
+$frikText.body.playSeated.top	ИГРА
+$frikText.body.playSeated.bottom	СИДЯ
+$frikText.body.hideHead.top	СКРЫТЬ
+$frikText.body.hideHead.bottom	ГОЛОВН. УБОР
+$frikText.body.height.top	ШЛЕМ / ТЕЛО
+$frikText.body.height.bottom	ВВЕРХ / ВНИЗ
+$frikText.body.forward.top	ТЕЛО
+$frikText.body.forward.bottom	ВПЕРЁД/НАЗАД
+$frikText.body.armsLength.top	ДЛИНА
+$frikText.body.armsLength.bottom	РУК
+$frikText.body.vrScale.top	МАСШТАБ
+$frikText.body.vrScale.bottom	VR
+
+; The values the height adjustment changes, each followed by its number
+$frikText.body.value.hmdHeight	ВЫСОТА ШЛЕМА
+$frikText.body.value.bodyOffset	СМЕЩЕНИЕ ТЕЛА
+$frikText.body.value.legSlack	СГИБ НОГ
+
+; The body adjustment's footer, by the adjustment selected: with none, three lines; with one, what the stick moves
+; (its icon after it), and how to set it
+$frikText.body.footer.none1	НАСТРОЙКИ ТЕЛА СОХРАНЯЮТСЯ ОТДЕЛЬНО
+$frikText.body.footer.none2	ДЛЯ ИГРЫ СИДЯ / СТОЯ
+$frikText.body.footer.none3	И В СИЛОВОЙ БРОНЕ / БЕЗ НЕЁ
+$frikText.body.footer.hmdUpDown	ШЛЕМ ВВЕРХ / ВНИЗ:
+$frikText.body.footer.bodyUpDown	ТЕЛО ВВЕРХ / ВНИЗ:
+$frikText.body.footer.height1	НАСТРОЙТЕ ТЕЛО, ЧТОБЫ НОГИ СТОЯЛИ НА ЗЕМЛЕ
+$frikText.body.footer.height2	ЗАТЕМ ВЫСТАВЬТЕ ШЛЕМ НА УРОВЕНЬ ГЛАЗ ПЕРСОНАЖА
+$frikText.body.footer.forward	ТЕЛО ВПЕРЁД / НАЗАД:
+$frikText.body.footer.forward1	ПОСТАВЬТЕ ТЕЛО ПРЯМО ПОД СОБОЙ
+$frikText.body.footer.forward2	ПРИ ПЕРЕСЕЧЕНИЯХ СКРОЙТЕ ГОЛОВНОЙ УБОР
+$frikText.body.footer.armsLength	ДЛИНА РУК:
+$frikText.body.footer.vrScale	МАСШТАБ VR:
+$frikText.body.footer.vrScale1	МЕНЯЕТ МАСШТАБ VR В ИГРЕ
+$frikText.body.footer.vrScale2	МИР СТАНОВИТСЯ БОЛЬШЕ / МЕНЬШЕ
+
+; The body adjustment's HUD messages
+$frikText.notify.body.saved	Все настройки тела сохранены
+$frikText.notify.body.reset.height	Настройка высоты тела сброшена
+$frikText.notify.body.reset.forward	Настройка положения тела вперёд-назад сброшена
+$frikText.notify.body.reset.armsLength	Настройка длины рук сброшена
+$frikText.notify.body.reset.vrScale	Настройка масштаба VR сброшена
+$frikText.notify.body.reset.none	Выберите настройку тела для сброса
+$frikText.notify.body.headGearHidden	Головной убор игрока теперь скрыт
+$frikText.notify.body.headGearInSelfie	Внимание: в режиме селфи головной убор НЕ скрыт!
+
+; The Pip-Boy config: its title, its buttons' lines over and under their icons, and the dampen button's modes
+$frikText.pipboy.title	FRIK: НАСТРОЙКА ПИП-БОЯ
+$frikText.pipboy.adjustScreen.top	НАСТРОИТЬ
+$frikText.pipboy.adjustScreen.bottom	ЭКРАН
+$frikText.pipboy.scaleModel.top	МАСШТАБ
+$frikText.pipboy.scaleModel.bottom	МОДЕЛИ
+$frikText.pipboy.swapModel.top	СМЕНИТЬ
+$frikText.pipboy.swapModel.bottom	МОДЕЛЬ
+$frikText.pipboy.openLookAt.top	ОТКРЫВАТЬ
+$frikText.pipboy.openLookAt.bottom	ВЗГЛЯДОМ
+$frikText.pipboy.closeLookAway.top	ЗАКРЫВАТЬ
+$frikText.pipboy.closeLookAway.bottom	ОТВЕДЯ ГЛАЗА
+$frikText.pipboy.dampen.top	СТАБ. ЭКРАНА
+$frikText.pipboy.dampen.off	ВЫКЛ
+$frikText.pipboy.dampen.smooth	ПЛАВНО
+$frikText.pipboy.dampen.hold	НА МЕСТЕ
+$frikText.pipboy.notOnWrist	ДЛЯ ВСЕХ ВОЗМОЖНОСТЕЙ ВКЛЮЧИТЕ ПИП-БОЙ НА ЗАПЯСТЬЕ
+
+; The Pip-Boy config's footer before an adjustment is selected, on two lines
+$frikText.pipboy.footer.none1	ВЫБЕРИТЕ «НАСТРОИТЬ ЭКРАН»
+$frikText.pipboy.footer.none2	ИЛИ «МАСШТАБ МОДЕЛИ», ЧТОБЫ НАЧАТЬ
+
+; The Pip-Boy config's HUD messages; {} is the delay in seconds, as 1.5
+$frikText.notify.pipboy.savedScreen	Положение экрана Пип-Боя сохранено
+$frikText.notify.pipboy.savedScale	Масштаб модели Пип-Боя сохранён
+$frikText.notify.pipboy.resetScreen	Положение экрана Пип-Боя сброшено по умолчанию
+$frikText.notify.pipboy.resetScale	Масштаб модели Пип-Боя сброшен по умолчанию
+$frikText.notify.pipboy.openLookAt	Пип-Бой будет открываться сам, если смотреть на него {} с
+$frikText.notify.pipboy.closeLookAway	Пип-Бой будет закрываться сам, если не смотреть на него {} с
+$frikText.notify.pipboy.dampenSmooth	Экран Пип-Боя стабилизируется сглаживанием движения
+$frikText.notify.pipboy.dampenHold	Экран Пип-Боя удерживается на месте, где он открылся.\nУдерживайте кнопку захвата руки с Пип-Боем, чтобы двигать экран вместе с рукой.
+
+; The weapon adjustment: its title, its buttons' lines over and under their icons, and the boxes in place of the buttons
+; while there is nothing to adjust, on two and three lines
+$frikText.weapon.title	FRIK: НАСТРОЙКА ОРУЖИЯ
+$frikText.weapon.weapon.top	СМЕЩЕНИЕ
+$frikText.weapon.weapon.bottom	ОРУЖИЯ
+$frikText.weapon.primaryHand.top	ХВАТ
+$frikText.weapon.primaryHand.bottom	ОСН. РУКИ
+$frikText.weapon.offhand.top	ХВАТ
+$frikText.weapon.offhand.bottom	ВТОРОЙ РУКИ
+$frikText.weapon.throwable.top	СМЕЩЕНИЕ
+$frikText.weapon.throwable.bottom	МЕТАТЕЛЬНОГО
+$frikText.weapon.backOfHand.top	ИНТЕРФЕЙС
+$frikText.weapon.backOfHand.bottom	НА ТЫЛЕ РУКИ
+$frikText.weapon.betterScopes.top	BETTER
+$frikText.weapon.betterScopes.bottom	SCOPES VR
+$frikText.weapon.emptyHands.top	ВОЗЬМИТЕ ОРУЖИЕ
+$frikText.weapon.emptyHands.bottom	ДЛЯ НАСТРОЙКИ
+$frikText.weapon.throwableNotHeld.top	ВЗВЕДИТЕ И ДЕРЖИТЕ
+$frikText.weapon.throwableNotHeld.middle	МЕТАТЕЛЬНОЕ
+$frikText.weapon.throwableNotHeld.bottom	ДЛЯ НАСТРОЙКИ
+$frikText.weapon.footer.cancelThrow	СОВЕТ: ОТКРОЙТЕ МЕНЮ ПАУЗЫ, ЧТОБЫ ОТМЕНИТЬ БРОСОК
+
+; The weapon adjustment's HUD messages, by what is adjusted
+$frikText.notify.weapon.reset.weapon	Положение оружия сброшено по умолчанию
+$frikText.notify.weapon.saved.weapon	Положение оружия сохранено
+$frikText.notify.weapon.failed.weapon	Не удалось сохранить положение оружия, см. FRIK.log
+$frikText.notify.weapon.reset.primaryHand	Положение основной руки сброшено по умолчанию
+$frikText.notify.weapon.saved.primaryHand	Положение основной руки сохранено
+$frikText.notify.weapon.failed.primaryHand	Не удалось сохранить положение основной руки, см. FRIK.log
+$frikText.notify.weapon.reset.offhand	Положение второй руки сброшено по умолчанию
+$frikText.notify.weapon.saved.offhand	Положение второй руки сохранено
+$frikText.notify.weapon.failed.offhand	Не удалось сохранить положение второй руки, см. FRIK.log
+$frikText.notify.weapon.reset.throwable	Положение метательного оружия сброшено по умолчанию
+$frikText.notify.weapon.saved.throwable	Положение метательного оружия сохранено
+$frikText.notify.weapon.failed.throwable	Не удалось сохранить положение метательного оружия, см. FRIK.log
+$frikText.notify.weapon.reset.backOfHand	Положение интерфейса на тыле руки сброшено по умолчанию
+$frikText.notify.weapon.saving.backOfHand	Сохранение положения интерфейса на тыле руки
+$frikText.notify.weapon.reset.betterScopes	Смещение прицела BetterScopesVR сброшено по умолчанию
+$frikText.notify.weapon.saving.betterScopes	Сохранение смещения прицелов BetterScopesVR
+
+; The Mods Config FO4 VR page (data/mod/ModsConfigFO4/Config/FRIK/spec.json). A setting is config.<its key>, its help
+; <key>.help, and an option <key>.<option>. A short text more settings share is one config.label.* key. A section's
+; help is config.section.<page>.<section>.help, as more pages have a section of the same name.
+
+; The front page: what FRIK is, the help texts, and the developer's settings
+$frikText.config.help	Ваше полное тело в VR: его размер и поза, Пип-Бой, фонарь, двуручное оружие и плавное движение.
+$frikText.config.version	<font color='#AAAAAA' size=13>Версия: {clientState:modVersion}</font>
+$frikText.config.section.about	О моде
+$frikText.config.about	FRIK даёт вам полное тело в Fallout 4 VR. Инверсная кинематика всего тела двигает руки и ноги по положению шлема VR и контроллеров, так что вы видите собственное тело, в том числе в силовой броне.
+$frikText.config.section.help	Справка
+$frikText.config.frikWiki	Вики FRIK
+$frikText.config.frikWiki.help	Открывает вики FRIK в браузере. Снимите шлем VR, чтобы прочитать её на мониторе.
+$frikText.config.button.open	Открыть
+$frikText.config.guide.yourBody	<font color='#10FA78'>Ваше тело:</font> на странице Тело выберите «Настроить тело в игре», чтобы совместить виртуальное тело со шлемом VR. Во время настройки нажмите A на основной руке (X, если вы левша), чтобы увидеть себя в режиме селфи.
+$frikText.config.guide.wristPipBoy	<font color='#10FA78'>Пип-Бой на запястье:</font> выберите в игре место Пип-Боя «Запястье». Посмотрите на запястье, чтобы открыть его, или коротко нажмите триггер второй руки, глядя на него. Отведите взгляд или коротко нажмите кнопку захвата второй руки, чтобы закрыть его.
+$frikText.config.guide.weaponAlignment	<font color='#10FA78'>Положение оружия:</font> достаньте оружие, затем выберите «Настроить оружие в игре» на странице Оружие, чтобы точно настроить его положение в руке и место, где его держит вторая рука. Настройки сохраняются отдельно для каждого оружия.
+$frikText.config.guide.twoHandedWeapons	<font color='#10FA78'>Двуручное оружие:</font> поднесите вторую руку к стволу оружия и удерживайте кнопку захвата, чтобы целиться двумя руками. Отпустите кнопку, чтобы отпустить ствол.
+$frikText.config.guide.flashlight	<font color='#10FA78'>Фонарь:</font> при включённом свете поднесите руку к голове, пока не почувствуете вибрацию, затем коротко нажмите кнопку захвата этой руки, чтобы взять свет. Поднесите руку обратно к голове и снова нажмите кнопку захвата, чтобы вернуть его.
+$frikText.config.guide.cameraSmoothing	<font color='#10FA78'>Сглаживание камеры:</font> уменьшает тряску камеры при ходьбе по лестницам и неровной земле. Настройте его или выключите на странице Плавное движение.
+$frikText.config.section.developer	Разработчик
+$frikText.config.logLevel	Уровень журнала
+$frikText.config.logLevel.help	Сколько FRIK пишет в FRIK.log.
+$frikText.config.logLevel.info	Info
+$frikText.config.logLevel.info.help	Основной журнал.
+$frikText.config.logLevel.debug	Debug
+$frikText.config.logLevel.debug.help	Больше журнала, чтобы найти проблему.
+$frikText.config.logLevel.trace	Trace
+$frikText.config.logLevel.trace.help	Очень много журнала, каждый кадр. Замедляет игру.
+$frikText.config.vruiDevLayout	Макет разработки VR UI
+$frikText.config.vruiDevLayout.help	Настраивает размещение UI настроек FRIK в мире через файл макета разработки, пока игра запущена.
+$frikText.config.openDevLayoutFile	Файл макета разработки
+$frikText.config.openDevLayoutFile.help	Открывает файл макета разработки на рабочем столе. Снимите шлем VR, чтобы его отредактировать; сохранённое изменение сразу видно в игре.
+
+; The menu's quick launch entry, which opens FRIK's own config, and the answers of the page's buttons that open a
+; config in the game when it can't
+$frikText.config.quickLaunch	Настройка FRIK
+$frikText.config.quickLaunch.help	Открывает собственную настройку FRIK в мире: рост тела, длину рук и положение оружия и Пип-Боя.
+$frikText.config.openConfig.noGame	Настройка FRIK откроется, когда игра будет загружена.
+$frikText.config.openConfig.pipboyOff	Пип-Бой FRIK отключён другим модом.
+$frikText.config.openConfig.weaponPositionOff	Позиционирование оружия FRIK отключено другим модом.
+
+; The Body page
+$frikText.config.page.body	Тело
+$frikText.config.page.body.help	Ваше тело под шлемом VR: его поза, что из него скрыто, руки и масштаб мира.
+$frikText.config.isPlayingSeated	Игра сидя
+$frikText.config.isPlayingSeated.help	Использует позы сидя ниже вместо поз стоя. Включите, если играете сидя.
+$frikText.config.section.posture	Поза
+$frikText.config.section.body.posture.help	Где ваше тело под шлемом VR. Стоя, сидя и оба варианта в силовой броне хранят свои значения.
+$frikText.config.openBodyAdjustmentConfig	Настроить тело в игре
+$frikText.config.openBodyAdjustmentConfig.help	Открывает настройку тела FRIK в игре, чтобы задать вашу текущую позу, видя своё тело.
+$frikText.config.section.standing	Стоя
+$frikText.config.label.headsetUp	Шлем VR выше
+$frikText.config.label.headsetUp.help	Насколько шлем VR выше тела. Больше — тело ниже под вашим взглядом.
+$frikText.config.label.bodyUp	Тело выше
+$frikText.config.label.bodyUp.help	Поднимает или опускает тело под шлемом VR.
+$frikText.config.label.legSlack	Сгиб ног
+$frikText.config.label.legSlack.help	Насколько сгибаются колени. Больше — сильнее.
+$frikText.config.label.bodyForward	Тело вперёд
+$frikText.config.label.bodyForward.help	Сдвигает тело вперёд или назад. Меньше — тело дальше назад, чтобы вы не видели свою грудь изнутри.
+$frikText.config.section.standingInPowerArmor	Стоя в силовой броне
+$frikText.config.section.seated	Сидя
+$frikText.config.section.seatedInPowerArmor	Сидя в силовой броне
+$frikText.config.section.advanced	Дополнительно
+$frikText.config.section.body.postureAdvanced.help	Рост тела, сгиб колен, к которому стремится настройка тела, и комфортная скрытность.
+$frikText.config.playerHeight	Рост тела
+$frikText.config.playerHeight.help	Рост вашего тела. Он масштабирует скелет, так что изменение уводит кисти от места, под которое выровнено оружие.
+$frikText.config.playerHeight.warning	Оружие выровнено под рост по умолчанию.
+$frikText.config.skeletonLegSlackTarget	Целевой сгиб ног
+$frikText.config.skeletonLegSlackTarget.help	Сгиб колен, который настройка тела сохраняет, задавая сгиб ног, чтобы ноги никогда не были прямыми.
+$frikText.config.comfortSneakHackStaticBodyPitchAngle	Наклон тела при комфортной скрытности
+$frikText.config.comfortSneakHackStaticBodyPitchAngle.help	Держит тело под этим наклоном, пока комфортная скрытность опускает вас, чтобы тело и всё на нём оставались на месте. 0 — обычный наклон.
+$frikText.config.unit.degrees	°
+$frikText.config.label.head	Голова
+$frikText.config.section.body.head.help	Что из вашей головы скрыто или сдвинуто, чтобы не загораживать обзор. Скрытие части не меняет, куда в вас можно попасть.
+$frikText.config.hidePlayerHeadEquipment	Скрыть головной убор
+$frikText.config.hidePlayerHeadEquipment.help	Скрывает то, что надето на голове, например шляпы и шлемы, по слотам, указанным в Mesh_Hide\slots.ini.
+$frikText.config.selfieIgnoreHideFlags	Показывать всё в режиме селфи
+$frikText.config.selfieIgnoreHideFlags.help	В режиме селфи показывает то, что настройки этого раздела скрывают или сдвигают.
+$frikText.config.section.body.headAdvanced.help	Скрытие головы и кожи и сдвиг головы назад.
+$frikText.config.hidePlayerHead	Скрыть голову
+$frikText.config.hidePlayerHead.help	Скрывает голову, части которой указаны в Mesh_Hide\face.ini. Тогда у вашей тени нет головы: Сдвиг головы назад её сохраняет.
+$frikText.config.hidePlayerSkin	Скрыть кожу и одежду
+$frikText.config.hidePlayerSkin.help	Скрывает кожу и одежду, указанные в Mesh_Hide\skins.ini.
+$frikText.config.headBackPositionOffset	Сдвиг головы назад
+$frikText.config.headBackPositionOffset.help	Сдвигает голову назад, чтобы она не загораживала обзор. В отличие от скрытия, тень головы остаётся.
+$frikText.config.section.arms	Руки
+$frikText.config.section.body.arms.help	Длина рук, как сгибается локоть и как плечо следует за кистью.
+$frikText.config.armLength	Длина рук
+$frikText.config.armLength.help	Длина рук. Задайте её так, чтобы руки в игре выпрямлялись, когда выпрямляются ваши.
+$frikText.config.section.body.armsAdvanced.help	Как решатель рук сгибает локоть, сдвигает плечо и скручивает предплечье.
+$frikText.config.armElbowMinFlexionDeg	Наименьший сгиб локтя
+$frikText.config.armElbowMinFlexionDeg.help	При полностью вытянутой руке локоть сохраняет хотя бы этот сгиб, чтобы не вращаться, когда рука прямая. Попробуйте от 6 до 14.
+$frikText.config.armElbowMaxFlexionDeg	Наибольший сгиб локтя
+$frikText.config.armElbowMaxFlexionDeg.help	Локоть сгибается не больше этого, когда кисть приближается к плечу. Дальше укорачивается верхняя часть руки, чтобы рука не выворачивалась.
+$frikText.config.armTwistWindowMinDeg	Окно скручивания локтя
+$frikText.config.armTwistWindowMinDeg.help	Наименьшая ширина диапазона, в котором скручивание запястья направляет локоть, чтобы это работало и с опущенным оружием, и при перезарядке.
+$frikText.config.armSmoothBlends	Плавные переходы
+$frikText.config.armSmoothBlends.help	Плавно смешивает положение локтя там, где меняются его правила, чтобы он не прыгал.
+$frikText.config.armShoulderReachFraction	Вынос плеча
+$frikText.config.armShoulderReachFraction.help	Насколько плечо сдвигается к кисти при полностью вытянутой руке, как доля длины руки. 0.08 — исходное значение, 0.225 — как в Skyrim VRIK.
+$frikText.config.armShoulderDownwardDamp	Вынос плеча вниз
+$frikText.config.armShoulderDownwardDamp.help	Масштабирует, насколько плечо опускается к кисти. 1 — исходное значение, 0.4 — как в Skyrim VRIK.
+$frikText.config.armUpperTwistSplit	Перенос скручивания плеча
+$frikText.config.armUpperTwistSplit.help	Экспериментально: доля вращения верхней части руки, передаваемая кости скручивания плеча. Оставьте 0, если не тестируете это.
+$frikText.config.armUpperTwistSplit.warning	Экспериментально: может мешать тому, что другие моды считывают с тела.
+$frikText.config.armForearmTwistWeight1	Скручивание предплечья у локтя
+$frikText.config.armForearmTwistWeight1.help	Доля вращения предплечья, которую берёт кость у локтя. Нарастание от локтя, например 0.1, 0.35, 0.55, скручивает кожу равномернее.
+$frikText.config.armForearmTwistWeight2	Скручивание предплечья посередине
+$frikText.config.armForearmTwistWeight2.help	Доля вращения предплечья, которую берёт средняя кость.
+$frikText.config.armForearmTwistWeight3	Скручивание предплечья у запястья
+$frikText.config.armForearmTwistWeight3.help	Доля вращения предплечья, которую берёт кость у запястья.
+$frikText.config.armFrameRateIndependentSmoothing	Сглаживание при любой частоте кадров
+$frikText.config.armFrameRateIndependentSmoothing.help	Стабилизация рук и сглаживание локтя ощущаются одинаково при любой частоте кадров. Если выключено, они отстают сильнее, когда репроекция вдвое снижает частоту кадров.
+$frikText.config.label.worldScale	Масштаб мира
+$frikText.config.section.body.worldScale.help	Насколько большим вам кажется мир; FRIK задаёт это при запуске игры.
+$frikText.config.setScale	Задавать масштаб мира
+$frikText.config.setScale.help	Задаёт масштаб мира ниже при запуске игры. Если выключено, fVrScale остаётся таким, как в Fallout4Custom.ini.
+$frikText.config.vrScale.help	Насколько большим выглядит мир, как fVrScale. Больше — мир выглядит меньше.
+$frikText.config.section.other	Прочее
+$frikText.config.section.body.other.help	Режим селфи и интерфейс силовой брони.
+$frikText.config.selfieOutFrontDistance	Расстояние селфи
+$frikText.config.selfieOutFrontDistance.help	Как далеко перед вами находится ваше тело в режиме селфи.
+$frikText.config.showPAHUD	Интерфейс в силовой броне
+$frikText.config.showPAHUD.help	Показывает интерфейс силовой брони. Если выключено, он скрыт.
+
+; The Pip-Boy page
+$frikText.config.page.pipBoy	Пип-Бой
+$frikText.config.page.pipBoy.help	Пип-Бой на вашем запястье: его модель и экран, как он открывается и закрывается и как вы им управляете.
+$frikText.config.section.wristModel	Модель на запястье
+$frikText.config.section.pipBoy.wristModel.help	Модель Пип-Боя на вашем запястье.
+$frikText.config.pipboyScale	Масштаб модели
+$frikText.config.pipboyScale.help	Размер модели Пип-Боя на вашем запястье.
+$frikText.config.section.pipBoy.wristModelAdvanced.help	Скрытие модели и модель, которая остаётся с голоэкраном.
+$frikText.config.hidePipboy	Скрыть модель
+$frikText.config.hidePipboy.help	Скрывает модель Пип-Боя на вашем запястье.
+$frikText.config.holoPipBoyKeepWristModel	Оставить обычную модель
+$frikText.config.holoPipBoyKeepWristModel.help	С голоэкраном оставляет на запястье обычную модель Пип-Боя вместо голоизлучателя. Голоэкран всё равно открывается.
+$frikText.config.gamePipBoyLocation	Место Пип-Боя в игре
+$frikText.config.gamePipBoyLocation.help	Где открывается Пип-Бой. Это собственная настройка VR игры, которую здесь задают за вас. Пип-Бой FRIK — тот, что на запястье.
+$frikText.config.gamePipBoyLocation.wrist	Запястье
+$frikText.config.gamePipBoyLocation.wrist.help	На вашем запястье, с экраном FRIK, управлением пальцем и настройками ниже.
+$frikText.config.gamePipBoyLocation.inFront	Перед вами
+$frikText.config.gamePipBoyLocation.inFront.help	Весь Пип-Бой открывается перед вами.
+$frikText.config.gamePipBoyLocation.projected	Проекция
+$frikText.config.gamePipBoyLocation.projected.help	Перед вами открывается только экран Пип-Боя.
+$frikText.config.gamePipBoyLocation.note	Настройки Пип-Боя FRIK относятся к Пип-Бою на запястье. Выберите место «Запястье», чтобы их изменить.
+$frikText.config.section.screen	Экран
+$frikText.config.section.pipBoy.screen.help	Где находится экран Пип-Боя, когда он открывается.
+$frikText.config.holoPipBoyEnabled	Тип экрана
+$frikText.config.holoPipBoyEnabled.help	Обычный — экран на самом Пип-Бое. Голо — экран побольше, парящий над запястьем.
+$frikText.config.holoPipBoyEnabled.regular	Обычный
+$frikText.config.holoPipBoyEnabled.holo	Голо
+$frikText.config.openPipboyScreenAdjustmentConfig	Настроить экран в игре
+$frikText.config.openPipboyScreenAdjustmentConfig.help	Открывает настройку Пип-Боя FRIK в игре, чтобы сдвинуть экран и изменить масштаб модели. Сначала откройте Пип-Бой на запястье.
+$frikText.config.section.openingAndClosing	Открытие и закрытие
+$frikText.config.section.pipBoy.openingAndClosing.help	Когда Пип-Бой открывается и закрывается: по взгляду или кнопкой.
+$frikText.config.pipBoyOpenWhenLookAt	Открывать взглядом
+$frikText.config.pipBoyOpenWhenLookAt.help	Открывает Пип-Бой, когда вы смотрите на него на запястье.
+$frikText.config.pipBoyCloseWhenLookAway	Закрывать, отведя взгляд
+$frikText.config.pipBoyCloseWhenLookAway.help	Закрывает Пип-Бой, когда вы отводите от него взгляд.
+$frikText.config.pipBoyOpenWithButtonOnlyWhenLookingAt	Кнопка открытия только при взгляде
+$frikText.config.pipBoyOpenWithButtonOnlyWhenLookingAt.help	Кнопка открытия работает, только пока вы смотрите на Пип-Бой, чтобы он не открылся случайно.
+$frikText.config.allowMovementWhenNotLookingAtPipboy	Закрывать движением
+$frikText.config.allowMovementWhenNotLookingAtPipboy.help	Движение, когда вы не смотрите на Пип-Бой, сразу закрывает его, без задержки закрытия.
+$frikText.config.section.pipBoy.openingAndClosingAdvanced.help	Насколько прямо и как долго нужно смотреть, чтобы Пип-Бой открылся и закрылся.
+$frikText.config.pipBoyLookAtThreshold	Порог взгляда
+$frikText.config.pipBoyLookAtThreshold.help	Насколько прямо нужно смотреть на Пип-Бой, чтобы он открылся. Больше — нужен более прямой взгляд.
+$frikText.config.pipBoyLookAwayThreshold	Порог отвода взгляда
+$frikText.config.pipBoyLookAwayThreshold.help	Насколько далеко нужно отвести взгляд от Пип-Боя, чтобы он закрылся. Меньше — нужно отвести взгляд дальше.
+$frikText.config.pipBoyOnDelay	Задержка открытия
+$frikText.config.pipBoyOnDelay.help	Как долго нужно смотреть на Пип-Бой, прежде чем он откроется.
+$frikText.config.unit.ms	ms
+$frikText.config.pipBoyOffDelay	Задержка закрытия
+$frikText.config.pipBoyOffDelay.help	Как долго нужно не смотреть на Пип-Бой, прежде чем он закроется.
+$frikText.config.pipBoyButtonLookAtThreshold	Порог взгляда для кнопки открытия
+$frikText.config.pipBoyButtonLookAtThreshold.help	Насколько прямо нужно смотреть на Пип-Бой, чтобы работала кнопка открытия. Держите его ниже порога взгляда.
+$frikText.config.section.screenDampening	Стабилизация экрана
+$frikText.config.section.pipBoy.screenDampening.help	Удерживает экран Пип-Боя ровно, гася дрожь руки.
+$frikText.config.dampenPipboyScreenMode	Режим
+$frikText.config.dampenPipboyScreenMode.help	Как стабилизируется экран.
+$frikText.config.dampenPipboyScreenMode.off	Выкл.
+$frikText.config.dampenPipboyScreenMode.off.help	Экран движется с запястьем, со всей его дрожью.
+$frikText.config.dampenPipboyScreenMode.smooth	Плавно
+$frikText.config.dampenPipboyScreenMode.smooth.help	Экран следует за запястьем с меньшей дрожью.
+$frikText.config.dampenPipboyScreenMode.holdInPlace	На месте
+$frikText.config.dampenPipboyScreenMode.holdInPlace.help	Экран остаётся там, где открылся. Удерживайте кнопку удержания, чтобы сдвинуть его.
+$frikText.config.dampenPipboyThreshold	Порог перескока
+$frikText.config.dampenPipboyThreshold.help	Когда Пип-Бой сдвигается за кадр больше этого, экран перескакивает к нему, а не отстаёт.
+$frikText.config.dampenPipboyMultiplier	Сила
+$frikText.config.dampenPipboyMultiplier.help	Насколько сглаживается движение экрана. Больше — устойчивее, но с большим отставанием.
+$frikText.config.section.operating	Управление
+$frikText.config.section.pipBoy.operating.help	Управление Пип-Боем основной рукой: её контроллером или пальцем.
+$frikText.config.pipboyUIPrimaryController	Контроллер основной руки
+$frikText.config.pipboyUIPrimaryController.help	Прокрутка и выбор в Пип-Бое контроллером основной руки. Вторая рука работает в любом случае.
+$frikText.config.holsterWeaponForOperation	Убирать оружие для пальца
+$frikText.config.holsterWeaponForOperation.help	Убирает оружие, когда вы смотрите на Пип-Бой, а палец рядом. Если выключено, уберите оружие сами, и смотреть не нужно.
+$frikText.config.holsterWeaponForOperation.warning	Игроки сообщают, что оружие убирается случайно, в том числе в бою.
+$frikText.config.pipboyOperationFingerDetectionRange	Дальность обнаружения пальца
+$frikText.config.pipboyOperationFingerDetectionRange.help	Как близко основная рука должна подойти к Пип-Бою, чтобы вытянуть палец и коснуться его. 0 — выключено.
+
+; The Weapons page
+$frikText.config.page.weapons	Оружие
+$frikText.config.page.weapons.help	Где оружие находится в руках, хват оружия двумя руками, стабилизация рук и прицелы.
+$frikText.config.openWeaponAdjustmentConfig	Настроить оружие в игре
+$frikText.config.openWeaponAdjustmentConfig.help	Открывает настройку оружия FRIK в игре, чтобы разместить оружие в руке и задать, где его держит вторая рука. У каждого оружия своё положение. Сначала достаньте оружие.
+$frikText.config.section.twoHandedGrip	Двуручный хват
+$frikText.config.section.weapons.twoHandedGrip.help	Хват ствола оружия второй рукой.
+$frikText.config.label.enabled	Включено
+$frikText.config.enableOffHandGripping.help	Держите оружие второй рукой, чтобы целиться двумя руками.
+$frikText.config.twoHandedGripMode	Режим хвата
+$frikText.config.twoHandedGripMode.help	Как вторая рука берётся за ствол и отпускает его.
+$frikText.config.twoHandedGripMode.mode1	1: Авто / отвести
+$frikText.config.twoHandedGripMode.mode1.help	Рука сама берётся за ствол рядом с ним. Быстро отведите её, чтобы отпустить.
+$frikText.config.twoHandedGripMode.mode2	2: Авто / нажать
+$frikText.config.twoHandedGripMode.mode2.help	Рука сама берётся за ствол рядом с ним. Нажмите кнопку захвата, чтобы отпустить.
+$frikText.config.twoHandedGripMode.mode3	3: Держать / отпустить
+$frikText.config.twoHandedGripMode.mode3.help	Удерживайте кнопку захвата, чтобы держать ствол. Отпустите её, чтобы отпустить ствол.
+$frikText.config.twoHandedGripMode.mode4	4: Нажать / нажать
+$frikText.config.twoHandedGripMode.mode4.help	Нажмите кнопку захвата, чтобы взяться за ствол. Нажмите её снова, чтобы отпустить.
+$frikText.config.gripLetGoThreshold	Порог отпускания
+$frikText.config.gripLetGoThreshold.help	Насколько быстро рука должна отойти от ствола, чтобы отпустить его. Больше — нужно более быстрое движение.
+$frikText.config.section.dampenHands	Стабилизация рук
+$frikText.config.section.weapons.dampenHands.help	Удерживает руки ровнее, чтобы оружие меньше дрожало.
+$frikText.config.dampenHands.help	Стабилизирует движение ваших рук.
+$frikText.config.dampenHandsInVanillaScope	Также в прицеле
+$frikText.config.dampenHandsInVanillaScope.help	Стабилизирует руки и в прицеле игры. Точное прицеливание тогда сложнее.
+$frikText.config.section.weapons.dampenHandsAdvanced.help	Насколько сильно стабилизируются руки, вне прицела и в нём. 0 — без стабилизации.
+$frikText.config.dampenHandsRotation	Поворот
+$frikText.config.dampenHandsRotation.help	Насколько сильно стабилизируется поворот рук. Больше — устойчивее, но с большим отставанием.
+$frikText.config.dampenHandsTranslation	Перемещение
+$frikText.config.dampenHandsTranslation.help	Насколько сильно стабилизируется перемещение рук. Больше — устойчивее, но с большим отставанием.
+$frikText.config.dampenHandsRotationInVanillaScope	Поворот в прицеле
+$frikText.config.dampenHandsRotationInVanillaScope.help	Насколько сильно стабилизируется поворот рук в прицеле игры.
+$frikText.config.dampenHandsTranslationInVanillaScope	Перемещение в прицеле
+$frikText.config.dampenHandsTranslationInVanillaScope.help	Насколько сильно стабилизируется перемещение рук в прицеле игры.
+$frikText.config.section.scopes	Прицелы
+$frikText.config.section.weapons.scopes.help	Взгляд через собственные прицелы игры.
+$frikText.config.hideBodyInVanillaScope	Скрывать тело в прицеле
+$frikText.config.hideBodyInVanillaScope.help	Скрывает ваше тело, когда вы смотрите в прицел игры. Мод прицелов, который оставляет тело видимым, например True Scopes, переопределяет это.
+$frikText.config.scopeAdjustDistance	Дальность зума BetterScopesVR
+$frikText.config.scopeAdjustDistance.help	Как близко вторая рука должна подойти к прицелу, чтобы A или X меняли его увеличение.
+
+; The Flashlight page
+$frikText.config.page.flashlight	Фонарь
+$frikText.config.page.flashlight.help	Фонарь FRIK: используется ли он и где он на вас.
+$frikText.config.removeFlashlight	Убрать фонарь FRIK
+$frikText.config.removeFlashlight.help	Отключает фонарь FRIK ради собственного фонаря игры или другого мода фонаря.
+$frikText.config.flashlightLocation	Положение
+$frikText.config.flashlightLocation.help	Где находится фонарь. В игре поднесите руку к макушке и нажмите кнопку захвата, чтобы переместить его в эту руку.
+$frikText.config.flashlightLocation.leftArm	Левая рука
+$frikText.config.flashlightLocation.rightArm	Правая рука
+
+; The Smooth movement page
+$frikText.config.page.smoothMovement	Плавное движение
+$frikText.config.page.smoothMovement.help	Сглаживает рывки камеры при движении вверх-вниз и из стороны в сторону.
+$frikText.config.disableSmoothMovement	Выключить плавное движение
+$frikText.config.disableSmoothMovement.help	Камера следует за движением игры как есть, без сглаживания.
+$frikText.config.section.upAndDown	Вверх и вниз
+$frikText.config.section.smoothMovement.upAndDown.help	Сглаживание вашей высоты, например на лестницах и неровной земле.
+$frikText.config.label.smoothing	Сглаживание
+$frikText.config.smoothAmount.help	Больше — скрывает больше рывков, но дольше возвращается к вашей высоте.
+$frikText.config.label.damping	Затухание
+$frikText.config.damping.help	Больше — дольше возвращается к вашей высоте.
+$frikText.config.label.stopping	Остановка
+$frikText.config.stoppingMultiplier.help	Как быстро вы возвращаетесь к своей высоте, когда останавливаетесь. Меньше — быстрее.
+$frikText.config.label.offIndoors	Выкл. в помещениях
+$frikText.config.disableInteriorSmoothing.help	Выключает сглаживание в помещениях, где некоторые игроки видят больше дрожания.
+$frikText.config.section.sideToSide	Из стороны в сторону
+$frikText.config.section.smoothMovement.sideToSide.help	Сглаживание при движении из стороны в сторону.
+$frikText.config.smoothAmountHorizontal.help	Больше — скрывает больше рывков, но сильнее заносит при стрейфе.
+$frikText.config.dampingHorizontal.help	Больше — дольше возвращается на линию. 0 выключает сглаживание из стороны в сторону.
+$frikText.config.stoppingMultiplierHorizontal.help	Как быстро вы возвращаетесь на линию, когда останавливаетесь. Меньше — быстрее.
+$frikText.config.disableInteriorSmoothingHorizontal.help	Выключает сглаживание в помещениях.
+
+; The Fallout London VR page
+$frikText.config.page.falloutLondonVr	Fallout London VR
+$frikText.config.page.falloutLondonVr.help	С Fallout London VR FRIK хранит настройки в FRIK_FOLVR.toml, и страницы здесь редактируют этот файл. «Игнорировать Fallout London VR» остаётся в FRIK.toml.
+$frikText.config.ignoreFalloutLondonVR	Игнорировать Fallout London VR
+$frikText.config.ignoreFalloutLondonVR.help	Игра как в Fallout 4: Пип-Бой FRIK работает, и FRIK читает FRIK.toml вместо FRIK_FOLVR.toml. Эта настройка хранится в FRIK.toml.
+$frikText.config.frikAttaboyActivationSphere	Взять Attaboy
+$frikText.config.frikAttaboyActivationSphere.help	Потянитесь рукой к Attaboy на поясе, чтобы открыть и закрыть Пип-Бой.
+$frikText.config.grabButton	Кнопка взятия
+$frikText.config.grabButton.help	Нажимается, когда рука в зоне, чтобы открыть или закрыть Пип-Бой. Если выключено, Attaboy открывается кнопкой открытия где угодно.
+
+; The Input bindings page: the controller buttons
+$frikText.config.page.inputBindings	Привязки кнопок
+$frikText.config.page.inputBindings.help	Кнопки контроллера, которые отслеживает FRIK.
+$frikText.config.section.inputBindings.pipBoy.help	Открытие, закрытие и настройка Пип-Боя на запястье.
+$frikText.config.pipboyOpenButton	Кнопка открытия
+$frikText.config.pipboyOpenButton.help	Открывает Пип-Бой.
+$frikText.config.pipboyCloseButton	Кнопка закрытия
+$frikText.config.pipboyCloseButton.help	Закрывает Пип-Бой.
+$frikText.config.holdPipboyScreenButton	Кнопка удержания
+$frikText.config.holdPipboyScreenButton.help	Удерживается, чтобы двигать экран, пока стабилизация экрана держит его на месте.
+$frikText.config.section.inputBindings.twoHandedGrip.help	Хват ствола оружия второй рукой.
+$frikText.config.gripButton	Кнопка захвата
+$frikText.config.gripButton.help	Нажимается, чтобы взяться за ствол, а в режимах хвата 2 и 4 — чтобы отпустить.
+$frikText.config.gripHoldButton	Кнопка удержания хвата
+$frikText.config.gripHoldButton.help	Удерживается, чтобы сохранять хват в режиме хвата 3.
+$frikText.config.section.inputBindings.flashlight.help	Перемещение фонаря между головой и рукой.
+$frikText.config.switchTorchLeftButton	Перемещение левой рукой
+$frikText.config.switchTorchLeftButton.help	Нажимается левой рукой у головы, чтобы перемещать фонарь между головой и этой рукой.
+$frikText.config.switchTorchRightButton	Перемещение правой рукой
+$frikText.config.switchTorchRightButton.help	Нажимается правой рукой у головы, чтобы перемещать фонарь между головой и этой рукой.
+$frikText.config.section.inputBindings.other.help	Открытие настройки FRIK и режим селфи.
+$frikText.config.openConfigButton	Кнопка настройки
+$frikText.config.openConfigButton.help	Открывает собственную настройку FRIK в игре. Пока установлен Mods Config FO4 VR, эту кнопку занимает он.
+$frikText.config.toggleSelfieButton	Кнопка селфи
+$frikText.config.toggleSelfieButton.help	Включает и выключает режим селфи, пока открыта собственная настройка FRIK и закрыт Пип-Бой.
+
+; The framework's own texts
+$f4cf.switcher.off	Выкл.
+$f4cf.switcher.on	Вкл.
+$f4cf.keyboard.space	Пробел
+$f4cf.keyboard.clear	Очистить
+$f4cf.keyboard.done	Готово
+$f4cf.wrist.restore	ПОКАЗАТЬ
+$f4cf.wrist.exit	ВЫЙТИ
